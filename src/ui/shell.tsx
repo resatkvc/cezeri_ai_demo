@@ -1,11 +1,11 @@
 import { router, usePathname } from 'expo-router';
 import React, { useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { APP } from '@/brand';
 import type { Role } from '@/domain/types';
-import { useT, type Key } from '@/i18n';
+import { useT } from '@/i18n';
 import { stopVoice } from '@/services/voice';
 import { useMe, useStore } from '@/store';
 import { c, font, radius } from '@/theme/tokens';
@@ -13,9 +13,8 @@ import { c, font, radius } from '@/theme/tokens';
 import { Avatar, Icon, IconBtn, Tap, Txt, useWide } from './kit';
 import { Logo } from './brand';
 import { KeyboardRoom, useKeyboardUp } from './keyboard';
-import { RoleSwitcher } from './RoleSwitcher';
+import { AccountMenu, type MenuItem as Item } from './AccountMenu';
 
-type Item = { href: string; key: Key; icon: string };
 export const NAV: Record<Role, { main: Item[]; more: Item[] }> = {
   student: {
     main: [{ href: '/student', key: 'nav.home', icon: 'home-variant' }, { href: '/student/courses', key: 'nav.courses', icon: 'book-open-page-variant' }, { href: '/tutor', key: 'nav.tutor', icon: 'human-male-board' }, { href: '/student/tasks', key: 'nav.tasks', icon: 'clipboard-check' }, { href: '/student/progress', key: 'nav.progress', icon: 'chart-line' }],
@@ -34,6 +33,7 @@ export const NAV: Record<Role, { main: Item[]; more: Item[] }> = {
     more: [],
   },
 };
+const ACCOUNT: Item[] = [{ href: '/profile', key: 'nav.profile', icon: 'account-circle' }, { href: '/settings', key: 'nav.settings', icon: 'cog' }];
 /** Icons without an outline twin in the set. */
 const SOLID_ONLY = new Set(['human-male-board', 'chart-line', 'creation', 'finance', 'bookshelf']);
 export const homeOf = (r: Role) => NAV[r].main[0].href;
@@ -66,6 +66,19 @@ export function LangSwitch({ dark }: { dark?: boolean }) {
   );
 }
 
+/** One small button for the header; the full switch is on the sign-in page and in the settings. */
+function LangBtn() {
+  const { lang, t } = useT();
+  const setLang = useStore((s) => s.setLang);
+  return (
+    <Tap label={t('shell.lang')} onPress={() => { stopVoice(); setLang(lang === 'tr' ? 'en' : 'tr'); }} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
+      <View style={{ paddingHorizontal: 7, height: 28, borderRadius: 8, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.45)', justifyContent: 'center' }}>
+        <Text style={{ fontFamily: font.bold, fontSize: 14, color: c.white }}>{lang.toUpperCase()}</Text>
+      </View>
+    </Tap>
+  );
+}
+
 function Bell() {
   const { t } = useT();
   const me = useMe();
@@ -88,11 +101,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const { t } = useT();
   const path = usePathname();
   const me = useMe();
-  const [sw, setSw] = useState(false);
+  const { width } = useWindowDimensions();
+  const [menu, setMenu] = useState(false);
   const typing = useKeyboardUp();
   if (!me) return null;
   const nav = NAV[me.role];
   const all = [...nav.main, ...nav.more];
+  /** Phones have no sidebar, so the menu also lists the secondary pages. */
+  const account = [...ACCOUNT, ...(wide ? [] : nav.more)];
   const root = all.some((x) => x.href === path);
   const back = () => {
     stopVoice();
@@ -115,12 +131,12 @@ export function Shell({ children }: { children: React.ReactNode }) {
       {wide && (
         <View accessibilityLabel={t('nav.main')} style={{ width: 252, backgroundColor: c.deep, paddingTop: inset.top + 22, paddingBottom: 18 }}>
           <View style={{ paddingHorizontal: 22, paddingBottom: 24 }}>
-            <Logo size={38} />
+            <Tap onPress={() => go(homeOf(me.role))} label={t('shell.home')}><Logo size={38} /></Tap>
           </View>
           <ScrollView contentContainerStyle={{ paddingHorizontal: 14, gap: 4 }}>
             {nav.main.map(side)}
             <View style={{ height: 1, backgroundColor: c.navyLine, margin: 12 }} />
-            {[...nav.more, { href: '/profile', key: 'nav.profile' as Key, icon: 'account-circle' }, { href: '/settings', key: 'nav.settings' as Key, icon: 'cog' }].map(side)}
+            {[...nav.more, ...ACCOUNT].map(side)}
           </ScrollView>
           <Txt v="small" color={c.onNavySoft} style={{ paddingHorizontal: 28 }}>{`${APP.name} ${APP.display}`}</Txt>
         </View>
@@ -128,19 +144,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <View style={{ flex: 1, minWidth: 0 }}>
         <View style={{ paddingTop: inset.top + (wide ? 10 : 4), paddingBottom: wide ? 10 : 6, paddingLeft: wide ? 24 : 12, paddingRight: wide ? 24 : 8, flexDirection: 'row', alignItems: 'center', gap: wide ? 10 : 4, backgroundColor: c.navy }}>
           {!root && <IconBtn icon="arrow-left" label={t('back')} onPress={back} color={c.white} />}
-          {!wide && <Logo size={32} compact={!root} />}
+          {!wide && <Tap onPress={() => go(homeOf(me.role))} label={t('shell.home')} style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: root ? 4 : 0 }}><Logo size={32} compact={!root && width < 350} /></Tap>}
           <View style={{ flex: 1 }} />
-          <LangSwitch dark />
-          {wide ? (
-            <Tap onPress={() => setSw(true)} label={t('shell.switch')} style={{ flexDirection: 'row', gap: 8, alignItems: 'center', minHeight: 44, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: c.gold }}>
-              <Icon name="account-switch" color={c.goldBright} />
-              <Text style={{ fontFamily: font.bold, fontSize: 15, color: c.white }}>{t('shell.switch')}</Text>
-            </Tap>
-          ) : (
-            <IconBtn icon="account-switch" label={t('shell.switch')} onPress={() => setSw(true)} color={c.goldBright} />
-          )}
+          <LangBtn />
           <Bell />
-          <Tap onPress={() => go('/profile')} label={`${t('nav.profile')}: ${me.name}`} style={{ minWidth: 44, minHeight: 44, flexDirection: 'row', gap: 10, alignItems: 'center', justifyContent: 'center' }}>
+          <Tap onPress={() => setMenu(true)} label={`${t('shell.account')}: ${me.name}`} style={{ minWidth: 44, minHeight: 44, flexDirection: 'row', gap: 10, alignItems: 'center', justifyContent: 'center' }}>
             <Avatar name={me.name} size={34} color={c.burgundy} />
             {wide && (
               <View>
@@ -167,7 +175,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </View>
         )}
       </View>
-      <RoleSwitcher open={sw} onClose={() => setSw(false)} />
+      <AccountMenu open={menu} onClose={() => setMenu(false)} items={account} />
     </KeyboardRoom>
   );
 }

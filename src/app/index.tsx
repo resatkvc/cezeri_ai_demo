@@ -1,6 +1,6 @@
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import React, { useCallback, useEffect, useRef } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { Easing, FadeIn, FadeInUp, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSequence, withTiming } from 'react-native-reanimated';
 import Svg, { Circle, Path } from 'react-native-svg';
 
@@ -8,13 +8,26 @@ import { APP, MarkShape } from '@/brand';
 import { useT } from '@/i18n';
 import { useStore } from '@/store';
 import { c, font } from '@/theme/tokens';
-import { Blueprint } from '@/ui/brand';
+import { Blueprint, Slogan } from '@/ui/brand';
 import { homeOf } from '@/ui/shell';
 
 const S = 172;
+/** The opening never keeps anyone waiting longer than three seconds. */
+const SHOWN_MS = 2800;
+
+const firstPage = () => {
+  const s = useStore.getState();
+  const me = s.users.find((u) => u.id === s.userId);
+  return (me ? homeOf(me.role) : s.onboarded ? '/login' : '/onboarding') as never;
+};
+
+/** The animated opening belongs to the mobile app; a browser goes straight to the page. */
+export default function Start() {
+  return Platform.OS === 'web' ? <Redirect href={firstPage()} /> : <Splash />;
+}
 
 /** The gear winds up, one drop falls from the tank and the name appears. Tap to skip. */
-export default function Splash() {
+function Splash() {
   const { t } = useT();
   const still = useReducedMotion();
   const spin = useSharedValue(still ? 0 : -200);
@@ -26,19 +39,17 @@ export default function Splash() {
   const leave = useCallback(() => {
     if (left.current) return;
     left.current = true;
-    const s = useStore.getState();
-    const me = s.users.find((u) => u.id === s.userId);
-    router.replace((me ? homeOf(me.role) : s.onboarded ? '/login' : '/onboarding') as never);
+    router.replace(firstPage());
   }, []);
 
   useEffect(() => {
     if (!still) {
-      spin.value = withTiming(0, { duration: 1150, easing: Easing.out(Easing.cubic) });
-      size.value = withTiming(1, { duration: 900, easing: Easing.out(Easing.back(1.4)) });
-      fall.value = withDelay(650, withSequence(withTiming(10, { duration: 420, easing: Easing.in(Easing.quad) }), withTiming(0, { duration: 180 })));
-      ring.value = withDelay(1060, withTiming(1, { duration: 900, easing: Easing.out(Easing.quad) }));
+      spin.value = withTiming(0, { duration: 850, easing: Easing.out(Easing.cubic) });
+      size.value = withTiming(1, { duration: 700, easing: Easing.out(Easing.back(1.4)) });
+      fall.value = withDelay(350, withSequence(withTiming(10, { duration: 420, easing: Easing.in(Easing.quad) }), withTiming(0, { duration: 180 })));
+      ring.value = withDelay(760, withTiming(1, { duration: 900, easing: Easing.out(Easing.quad) }));
     }
-    const h = setTimeout(leave, still ? 1200 : 2900);
+    const h = setTimeout(leave, still ? 2000 : SHOWN_MS);
     return () => clearTimeout(h);
   }, [still, spin, size, fall, ring, leave]);
 
@@ -67,11 +78,11 @@ export default function Splash() {
             </Svg>
           </Animated.View>
         </View>
-        <Animated.View entering={FadeInUp.delay(1150).duration(450)} style={{ alignItems: 'center', marginTop: 26, paddingHorizontal: 30 }}>
+        <Animated.View entering={FadeInUp.delay(700).duration(400)} style={{ alignItems: 'center', marginTop: 26, paddingHorizontal: 30 }}>
           <Text accessibilityRole="header" style={{ fontFamily: font.heavy, fontSize: 46, letterSpacing: -1, color: c.white }}>Cezeri AI</Text>
-          <Text style={{ fontFamily: font.semi, fontSize: 17, color: c.onNavySoft, marginTop: 6, textAlign: 'center' }}>{t('splash.tag')}</Text>
+          <View style={{ marginTop: 12 }}><Slogan size={19} center /></View>
         </Animated.View>
-        <Animated.View entering={FadeIn.delay(1500)} style={{ position: 'absolute', bottom: 40 }}>
+        <Animated.View entering={FadeIn.delay(1000)} style={{ position: 'absolute', bottom: 40 }}>
           <Text style={{ fontFamily: font.semi, fontSize: 14, color: c.gold }}>{APP.display}</Text>
         </Animated.View>
       </Blueprint>

@@ -9,7 +9,7 @@ import { useStore } from '@/store';
 import { c, radius } from '@/theme/tokens';
 import { Blueprint, Logo, TeamPhoto } from '@/ui/brand';
 import { Btn, Icon, Txt, useWide } from '@/ui/kit';
-import { ROLE_COLOR, ROLE_ICON } from '@/ui/RoleSwitcher';
+import { ROLE_COLOR, ROLE_ICON } from '@/ui/roles';
 import { LangSwitch } from '@/ui/shell';
 import { WaterClock } from '@/ui/WaterClock';
 

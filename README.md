@@ -41,16 +41,9 @@ Yayına almak ürün sahibinin onayına bağlıdır.
 
 ## Demo hesapları
 
-En hızlı yol giriş ekranındaki rol kartlarıdır. Bütün şifreler `1234`, SMS kodu `246810`.
+Öğrenci, öğretmen, veli ve yönetici hesaplarının bilgileri: [docs/GIRIS_BILGILERI.md](docs/GIRIS_BILGILERI.md)
 
-| Rol | Kişi | E-posta | Telefon |
-|---|---|---|---|
-| Öğrenci (6-A) | Elif Demir, no `6101` | ogrenci@cezeri.demo | 5550000001 |
-| Öğretmen | Murat Kaya | ogretmen@cezeri.demo | 5550000002 |
-| Veli | Selin Demir | veli@cezeri.demo | 5550000003 |
-| Okul yöneticisi | Kemal Arslan | yonetici@cezeri.demo | 5550000004 |
-
-Uygulama içinde üst çubuktaki **Rol değiştir** düğmesi rolleri değiştirir. Aynı pencerede **Demo verisini sıfırla** bulunur.
+Hesap değiştirmek için sağ üstteki profil resmi → **Çıkış yap**. Demo verisi **Ayarlar** sayfasından sıfırlanır. Her hesap yalnızca kendi sayfalarını açar.
 
 ## Neler var?
 
@@ -68,7 +61,7 @@ Sunum akışı: [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md)
 - Fotoğraftan soru: basılı, tek satırlık metni cihazın üzerinde okur (Tesseract). Fotoğraf hiçbir yere gönderilmez. El yazısı ve üst üste yazılmış kesirler güvenilir okunmaz; bu yüzden öğrenci metni gönderilmeden önce onaylar.
 - AI öğretmen kural tabanlıdır. Kesir, yüzde, oran, dört işlem ve basit denklem sorularını çözer, içerikteki konuları anlatır; bunların dışındaki sorularda bunu söyler.
 - Derslerin ve sık sorulan soruların sesi önceden yapay zekâ ile kaydedilmiştir (Supertonic 3). Yeni sorulan bir sorunun cevabı ve "Elif" dışındaki isimler cihazın kendi sesiyle okunur; Türkçe ses kurulu değilse yalnızca altyazı görünür.
-- Sesle soru sormak Expo Go'da çalışmaz; yazılı giriş açılır. Web'de tarayıcının desteği gerekir, tarayıcı ses tanımayı kendi bulut servisiyle yapabilir.
+- Sesle soru sormak web'de Chrome ve Safari'de (yalnızca `https` bağlantısında), Android'de yüklenen uygulamada çalışır; tarayıcı sesi kendi bulut servisinde yazıya çevirir. Expo Go'da ses tanıma yoktur, orada klavyenin mikrofon tuşu kullanılır.
 - Veriler yalnızca o cihazda saklanır; iki telefon arasında eşitlenmez.
 - Öğretmenin elle yazdığı metinler çevrilmez, iki dilde de yazıldığı gibi görünür.
 - Bildirimler uygulama içindedir, anlık bildirim (push) yoktur.

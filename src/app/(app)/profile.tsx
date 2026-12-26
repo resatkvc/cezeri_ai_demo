@@ -9,15 +9,16 @@ import { useLearner } from '@/features/insight/useLearner';
 import { useT } from '@/i18n';
 import { classes, useMe, useStore } from '@/store';
 import { c, radius } from '@/theme/tokens';
+import { signOut } from '@/ui/AccountMenu';
 import { Blueprint } from '@/ui/brand';
 import { Avatar, Btn, Card, Cols, Icon, Page, Row, Tag, Txt } from '@/ui/kit';
-import { ROLE_COLOR } from '@/ui/RoleSwitcher';
+import { ROLE_COLOR } from '@/ui/roles';
 import { NAV } from '@/ui/shell';
 
 export default function Profile() {
   const { t, l } = useT();
   const me = useMe()!;
-  const { users, purchases, logout } = useStore();
+  const { users, purchases } = useStore();
   const student = me.role === 'student' ? me : users.find((u) => u.id === me.childId);
   const x = useLearner(student?.id ?? '');
   const owned = student ? packages.filter((p) => ownsPackage(p.id, purchases, student.id)) : [];
@@ -43,7 +44,7 @@ export default function Profile() {
         {/* Phones have no sidebar, so the secondary pages are reached from here. */}
         {NAV[me.role].more.map((k) => <Btn key={k.href} kind="outline" icon={k.icon} title={t(k.key)} onPress={() => router.push(k.href as never)} style={{ flexGrow: 1 }} />)}
         <Btn kind="outline" icon="cog-outline" title={t('nav.settings')} onPress={() => router.push('/settings')} style={{ flexGrow: 1 }} />
-        <Btn kind="danger" icon="logout" title={t('profile.logout')} onPress={() => { logout(); router.replace('/login'); }} style={{ flexGrow: 1 }} />
+        <Btn kind="danger" icon="logout" title={t('profile.logout')} onPress={signOut} style={{ flexGrow: 1 }} />
       </View>
     </>
   );

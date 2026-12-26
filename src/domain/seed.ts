@@ -10,7 +10,7 @@ export const classes: SchoolClass[] = [
   { id: '7a', name: '7-A', grade: 7 },
 ];
 
-/** All people are fictional. */
+/** All people are fictional. Sign-in details for the presentation: docs/GIRIS_BILGILERI.md */
 export const DEMO = { student: 'st-elif', teacher: 'te-murat', parent: 'pa-selin', admin: 'ad-kemal' } as const;
 
 const names: Record<string, string[]> = {
@@ -23,17 +23,17 @@ export function seedUsers(): User[] {
   const st = classes.flatMap((k) =>
     names[k.id].map((name, i): User => {
       const elif = k.id === '6a' && i === 0;
-      return { id: elif ? DEMO.student : `st-${k.id}-${i}`, role: 'student', name, number: `${k.grade}${k.id.endsWith('a') ? 1 : 2}${String(i + 1).padStart(2, '0')}`, email: elif ? 'ogrenci@cezeri.demo' : `${k.id}.${i + 1}@cezeri.demo`, password: '1234', phone: elif ? '5550000001' : undefined, classId: k.id, active: true };
+      return { id: elif ? DEMO.student : `st-${k.id}-${i}`, role: 'student', name, number: `${k.grade}${k.id.endsWith('a') ? 1 : 2}${String(i + 1).padStart(2, '0')}`, email: elif ? 'ogrenci@cezeri.demo' : `${k.id}.${i + 1}@cezeri.demo`, password: elif ? 'elif2026' : '1234', phone: elif ? '5550000001' : undefined, classId: k.id, active: true };
     }),
   );
   const staff: User[] = [
-    { id: DEMO.teacher, role: 'teacher', name: 'Murat Kaya', email: 'ogretmen@cezeri.demo', phone: '5550000002', password: '1234', subjectId: 'math', active: true },
+    { id: DEMO.teacher, role: 'teacher', name: 'Murat Kaya', email: 'ogretmen@cezeri.demo', phone: '5550000002', password: 'murat2026', subjectId: 'math', active: true },
     { id: 'te-2', role: 'teacher', name: 'Ayla Sezer', email: 'ayla@cezeri.demo', password: '1234', subjectId: 'science', active: true },
     { id: 'te-3', role: 'teacher', name: 'Onur Bilgin', email: 'onur@cezeri.demo', password: '1234', subjectId: 'turkish', active: true },
     { id: 'te-4', role: 'teacher', name: 'Sena Ulu', email: 'sena@cezeri.demo', password: '1234', subjectId: 'english', active: true },
     { id: 'te-5', role: 'teacher', name: 'Tolga Er', email: 'tolga@cezeri.demo', password: '1234', subjectId: 'social', active: true },
-    { id: DEMO.parent, role: 'parent', name: 'Selin Demir', email: 'veli@cezeri.demo', phone: '5550000003', password: '1234', childId: DEMO.student, active: true },
-    { id: DEMO.admin, role: 'admin', name: 'Kemal Arslan', email: 'yonetici@cezeri.demo', phone: '5550000004', password: '1234', active: true },
+    { id: DEMO.parent, role: 'parent', name: 'Selin Demir', email: 'veli@cezeri.demo', phone: '5550000003', password: 'selin2026', childId: DEMO.student, active: true },
+    { id: DEMO.admin, role: 'admin', name: 'Kemal Arslan', email: 'yonetici@cezeri.demo', phone: '5550000004', password: 'kemal2026', active: true },
   ];
   // every other student gets a parent so teachers can write to anyone
   const parents = st.filter((x) => x.id !== DEMO.student).map((x): User => ({ id: `pa-${x.id}`, role: 'parent', name: `${['Aylin', 'Hakan', 'Gül', 'Serkan', 'Nil', 'Barış', 'Ebru', 'Cem'][Number(x.number!.slice(-1)) % 8]} ${x.name.split(' ').pop()}`, email: `veli.${x.number}@cezeri.demo`, password: '1234', childId: x.id, active: true }));

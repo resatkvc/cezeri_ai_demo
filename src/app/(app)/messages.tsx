@@ -1,4 +1,4 @@
-import { Redirect, router, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { ScrollView, View, type ScrollViewInstance } from 'react-native';
 
@@ -17,7 +17,7 @@ export default function Messages() {
   const { users, messages } = useStore();
   const [picking, setPicking] = useState(false);
   const [q, setQ] = useState('');
-  if (me.role !== 'teacher' && me.role !== 'parent') return <Redirect href="/" />;
+  if (me.role !== 'teacher' && me.role !== 'parent') return null;
 
   const about = (u: User) => (u.role === 'parent' ? t('chat.parentOf', { x: users.find((k) => k.id === u.childId)?.name ?? '' }) : u.subjectId ? t('chat.teacherOf', { x: l(getSubject(u.subjectId).title) }) : t(`role.${u.role}`));
   const mine = messages.filter((m) => m.from === me.id || m.to === me.id).sort((a, b) => b.at - a.at);

@@ -37,7 +37,7 @@ export default function Reports() {
   return (
     <Page>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, justifyContent: 'space-between', alignItems: 'center' }}>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, alignItems: 'center', maxWidth: '100%' }}>
           <Txt v="h1">{t('rp.t')}</Txt>
           <View><Tag text={t('rp.sample')} tone="gold" /></View>
         </View>
