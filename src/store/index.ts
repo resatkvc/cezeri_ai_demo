@@ -41,7 +41,7 @@ type Actions = {
   set: (p: Partial<Pick<Settings, 'onboarded' | 'autoSpeak' | 'rate' | 'hydrated'>>) => void;
   login: (userId: string) => void;
   logout: () => void;
-  submitQuiz: (p: { studentId: string; topicId: string; questions: Question[]; picks: (number | null)[]; assignmentId?: string }) => Attempt;
+  submitQuiz: (p: { studentId: string; topicId: string; questions: Question[]; picks: (number | null)[]; assignmentId?: string; title?: L }) => Attempt;
   createAssignment: (p: { kind: Assignment['kind']; title: L; note?: L; topicId: string; classId: string; questions: Question[]; dueInDays: number; minutes?: number; teacherId: string }) => Assignment;
   sendMessage: (from: string, to: string, text: L) => void;
   readMessages: (me: string, other: string) => void;
@@ -98,12 +98,12 @@ export const useStore = create<State>()(
       }),
       logout: () => set({ userId: null }),
 
-      submitQuiz: ({ studentId, topicId, questions, picks, assignmentId }) => {
+      submitQuiz: ({ studentId, topicId, questions, picks, assignmentId, title }) => {
         const st = get();
         const topic = getTopic(topicId)!;
         const as = st.assignments.find((a) => a.id === assignmentId);
         const r = grade(questions, picks);
-        const attempt: Attempt = { id: uid('at'), studentId, topicId, subjectId: topic.subjectId, kind: as?.kind ?? 'quiz', title: as?.title ?? topic.title, ...r, at: Date.now(), assignmentId };
+        const attempt: Attempt = { id: uid('at'), studentId, topicId, subjectId: topic.subjectId, kind: as?.kind ?? 'quiz', title: as?.title ?? title ?? topic.title, ...r, at: Date.now(), assignmentId };
         const student = st.users.find((u) => u.id === studentId);
         const parent = st.users.find((u) => u.childId === studentId);
         const first = student?.name.split(' ')[0] ?? '';

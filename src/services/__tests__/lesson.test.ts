@@ -31,3 +31,27 @@ it('measures how far the voice has come', () => {
   expect(voiceProgress({ index: 1, total: 4, at: 1000, ms: 1000 }, 1500)).toBeCloseTo(0.375);
   expect(voiceProgress({ index: 3, total: 4, at: 1000, ms: 1000 }, 9000)).toBe(1);
 });
+
+describe('the fractions model lesson', () => {
+  const topic = topics.find((t) => t.id === 'm6-frac-add')!;
+  const beats = buildLesson(topic, 'Elif', 11);
+
+  it('grows one pizza picture and asks two questions', () => {
+    const cut = beats.find((b) => b.to !== undefined)!;
+    expect(cut.visual).toMatchObject({ kind: 'pizzas' });
+    expect(cut.to).toBeLessThan(1);
+    expect(beats.filter((b) => b.ask)).toHaveLength(2);
+    expect(beats[0].ask).toBeUndefined();
+  });
+
+  it('answers why denominators are made equal with pizza and a check question', () => {
+    const r = think('Paydaları neden eşitliyoruz?', { teacherId: 'mizan', topicId: 'm6-frac-add', simplerCount: 0, seed: 5 });
+    expect(r.intent).toBe('why');
+    expect(r.blocks.map((b) => b.t)).toEqual(['text', 'visual', 'quiz']);
+    expect(r.say.tr).toContain('pizza');
+    const quiz = r.blocks.find((b) => b.t === 'quiz')!;
+    if (quiz.t !== 'quiz') throw new Error('no quiz');
+    expect(quiz.q.options[quiz.q.answer].tr).toBe('Dörtte bir');
+    expect(quiz.q.steps.length).toBeGreaterThan(0);
+  });
+});

@@ -1,6 +1,5 @@
 import { getSubject, getTeacher, getTopic, topics, type L, type TeacherId, type Topic } from '@/content';
-import { s } from '@/content/build';
-import type { VisualSpec } from '@/visuals/types';
+import { question, s } from '@/content/build';
 
 import { canGenerate, generateQuestion, type GenQuestion } from './generator';
 import { solve } from './solver';
@@ -32,7 +31,6 @@ export function findTopic(text: string, teacherId?: string): Topic | undefined {
 }
 
 const WHY: Record<string, L> = {
-  'm6-frac-add': s('Çok güzel soru! Paydalar farklıysa parçaların büyüklüğü de farklıdır. Yarım ile üçte biri yan yana koyunca “2 parça” diyemeyiz; çünkü parçalar aynı değil. Paydaları eşitleyince hepsi aynı büyüklükte olur ve payları güvenle toplarız. | Great question! Different denominators mean different part sizes. We cannot put a half and a third together and call them “2 parts”, because the parts are not the same. With a common denominator every part has the same size, and we can safely add the numerators.'),
   'm6-frac-mul': s('Bölmek “içinde kaç tane var?” demektir. 1 bütünde 2 tane yarım vardır; yani {1/2} ile bölmek 2 ile çarpmakla aynıdır. İkinci kesri bu yüzden ters çeviririz. | Dividing asks “how many fit inside?” There are 2 halves in 1 whole, so dividing by {1/2} is the same as multiplying by 2. That is why we flip the second fraction.'),
   'm6-percent': s('Çünkü farklı büyüklükleri karşılaştırmak için ortak bir ölçü gerekir. Her şeyi 100 üzerinden söyleyince 20 soruluk sınavla 25 soruluk sınavı kolayca kıyaslarız. | Because we need a common scale to compare different sizes. When everything is out of 100, a 20 question test and a 25 question test are easy to compare.'),
   'm6-area': s('Üçgenin aynısından bir tane daha koyarsan paralelkenar olur. Demek ki üçgen, onun tam yarısıdır; bu yüzden 2’ye böleriz. | Put a second copy next to the triangle and you get a parallelogram. The triangle is exactly half of it, so we divide by 2.'),
@@ -41,6 +39,13 @@ const WHY: Record<string, L> = {
   't6-words': s('Çünkü sıfat tek başına yaşayamaz; anlatacağı bir isme ihtiyaç duyar. “Mavi” yalnızken bir renk adıdır, “mavi defter”de ise defteri anlatan sıfattır. | Because an adjective cannot live alone; it needs a noun to describe. “Mavi” (blue) alone is the name of a colour, but in “mavi defter” (blue notebook) it is an adjective.'),
   'e6-routines': s('İngilizcede he, she ve it öznelerinde fiil küçük bir işaret taşır: -s. Böylece kimin yaptığını fiilden de anlarız: “She plays.” | In English the verb carries a small sign, -s, with he, she and it. So the verb itself shows who does it: “She plays.”'),
 };
+
+/** The best known question of the topic, answered with pizzas and closed with a small check. */
+function pizzaWhy(): Reply {
+  const v = s('Çok güzel soru! Gel, pizzayla bakalım. Elimizde yarım pizza ve bir pizzanın üçte biri var. Dilimlerin büyüklüğü farklı; “2 dilim” dersek kimse ne kadar olduğunu anlamaz. İki pizzayı da 6 eş dilime göre keselim: yarım 3 dilim, üçte bir 2 dilim eder. Artık bütün dilimler aynı; toplam 5 dilim, yani {5/6} pizza! | Great question! Let us look at it with pizza. We have half a pizza and a third of another one. The slices have different sizes; if we say “2 slices”, nobody knows how much that is. Let us cut both pizzas into sixths: the half is 3 slices and the third is 2 slices. Now all slices are the same; together 5 slices, so {5/6} of a pizza!');
+  const q = question('m6-frac-add', 90, ['{1/2} ile {1/4} pizzayı toplamak için dilimleri kaçta bir yaparız? | We add {1/2} and {1/4} of a pizza. Which slices do we cut?', ['Dörtte bir | Quarters', 'Üçte bir | Thirds', 'Altıda bir | Sixths', 'Yarım | Halves'], 'Yarım pizza 2 tane dörtte bir dilim eder. Dilimler eşit olur: 2 + 1 = 3, yani {3/4}. | Half a pizza is 2 quarter slices. The slices are equal then: 2 + 1 = 3, so {3/4}.']);
+  return { intent: 'why', topicId: 'm6-frac-add', blocks: [{ t: 'text', v }, { t: 'visual', spec: { kind: 'pizzas', a: { n: 1, d: 2 }, b: { n: 1, d: 3 } } }, { t: 'quiz', q: { ...q, steps: [q.explain] } }], say: join(v, s('Şimdi bir de sen dene. | Now you try.'), q.text), suggestions: [chips.simpler, chips.similar, chips.example] };
+}
 
 const chips = {
   simpler: s('Daha basit anlatır mısın? | Can you explain it more simply?'),
@@ -130,9 +135,9 @@ export function think(text: string, ctx: TutorContext): Reply {
   }
   if (has(x, 'neden', 'nicin', 'niye', 'why')) {
     const t = found ?? fallbackTopic;
+    if (t.id === 'm6-frac-add') return pizzaWhy();
     const v = WHY[t.id] ?? join(t.simple, t.keyPoints[0]);
-    const spec: VisualSpec = t.id === 'm6-frac-add' ? { kind: 'pizzas', a: { n: 1, d: 2 }, b: { n: 1, d: 3 } } : t.scenes[0].visual;
-    return { intent: 'why', topicId: t.id, blocks: [{ t: 'text', v }, { t: 'visual', spec }], say: v, suggestions: [chips.example, chips.similar, chips.simpler] };
+    return { intent: 'why', topicId: t.id, blocks: [{ t: 'text', v }, { t: 'visual', spec: t.scenes[0].visual }], say: v, suggestions: [chips.example, chips.similar, chips.simpler] };
   }
   if (has(x, 'ornek', 'example')) {
     const t = found ?? fallbackTopic;
@@ -160,5 +165,5 @@ export function think(text: string, ctx: TutorContext): Reply {
 export function judge(q: GenQuestion, pick: number): Reply {
   const ok = pick === q.answer;
   const v = ok ? s('Harika, doğru cevap! Mantığını da kurdun. | Excellent, that is correct! You have got the idea.') : s(`Yaklaştın! Doğru cevap: ${q.options[q.answer].tr}. Gel, adımlara birlikte bakalım. | Close! The answer is ${q.options[q.answer].en}. Let us look at the steps together.`);
-  return { intent: ok ? 'right' : 'wrong', topicId: q.topicId, blocks: ok ? [{ t: 'text', v }] : [{ t: 'text', v }, { t: 'steps', items: q.steps }], say: ok ? v : join(v, ...q.steps), suggestions: ok ? [chips.similar, chips.repeat] : [chips.simpler, chips.similar] };
+  return { intent: ok ? 'right' : 'wrong', topicId: q.topicId, blocks: ok ? [{ t: 'text', v }] : [{ t: 'text', v }, { t: 'steps', items: q.steps }, ...(q.visual ? [{ t: 'visual' as const, spec: q.visual }] : [])], say: ok ? v : join(v, ...q.steps), suggestions: ok ? [chips.similar, chips.repeat] : [chips.simpler, chips.similar] };
 }

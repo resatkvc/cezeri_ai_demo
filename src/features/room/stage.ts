@@ -36,7 +36,6 @@ function closeUp(spec?: VisualSpec): Shot {
   switch (spec?.kind) {
     case 'equalize': return { kind: 'zoom', at: spec.op ? [0.69, 0.72, 0.62] : [0.68, 0.47, 0.64] };
     case 'pizza': return { kind: 'zoom', at: [0.52, 0.5, 0.76] };
-    case 'pizzas': return { kind: 'zoom', at: [0.66, 0.5, 0.68] };
     case 'grid100': return { kind: 'zoom', at: [0.68, 0.5, 0.64] };
     case 'fracMul': return { kind: 'zoom', at: [0.72, 0.5, 0.6] };
     default: return { kind: 'board' };

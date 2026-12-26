@@ -234,14 +234,14 @@ export function Visual({ spec, t, lang }: Props) {
             const col = i ? P.sky : P.gold;
             return (
               <G key={i}>
-                <Pizza f={f} parts={m} cut={cut} cx={x} cy={138} r={66} k={seg(t, i * 0.14, 0.22 + i * 0.14)} />
-                <Frac n={f.n} d={f.d} x={x - 40 * cut} y={278} size={36} fill={col} o={seg(t, 0.1 + i * 0.14, 0.3 + i * 0.14)} />
+                <Pizza f={f} parts={m} cut={cut} cx={x} cy={138} r={66} k={seg(t, i * 0.13, 0.12 + i * 0.13)} />
+                <Frac n={f.n} d={f.d} x={x - 40 * cut} y={278} size={36} fill={col} o={seg(t, 0.06 + i * 0.13, 0.13 + i * 0.13)} />
                 <T x={x} y={278} size={28} o={cut}>=</T>
                 <Frac n={parts[i]} d={m} x={x + 40} y={278} size={36} fill={col} o={cut} />
               </G>
             );
           })}
-          <T x={200} y={138} size={36} o={seg(t, 0.2, 0.34)}>+</T>
+          <T x={200} y={138} size={36} o={seg(t, 0.26, 0.34)}>+</T>
           <T x={402} y={138} size={36} o={sum}>=</T>
           <G opacity={sum}>
             <Pizza f={{ n: Math.min(parts[0] + parts[1], m), d: m }} parts={m} cut={1} cx={516} cy={138} r={78} k={1} />
