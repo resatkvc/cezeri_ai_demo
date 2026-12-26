@@ -8,6 +8,8 @@ import { useT } from '@/i18n';
 import { c, font, radius, shadow, type, WIDE } from '@/theme/tokens';
 import { formulaTokens } from '@/visuals/Visual';
 
+import { KeyboardRoom } from './keyboard';
+
 export const useWide = () => useWindowDimensions().width >= WIDE;
 
 type TxtProps = { v?: keyof typeof type; color?: string; center?: boolean; lines?: number; style?: StyleProp<TextStyle>; children: React.ReactNode; heading?: boolean };
@@ -256,7 +258,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   const inset = useSafeAreaInsets();
   return (
     <Modal visible={open} transparent animationType={wide ? 'fade' : 'slide'} onRequestClose={onClose}>
-      <View style={[styles.scrim, { justifyContent: wide ? 'center' : 'flex-end' }]}>
+      <KeyboardRoom style={[styles.scrim, { justifyContent: wide ? 'center' : 'flex-end' }]}>
         <Pressable accessibilityLabel={t('close')} onPress={onClose} style={StyleSheet.absoluteFill} />
         <View style={[styles.sheet, wide ? { width: 520, borderRadius: radius.l } : { width: '100%', paddingBottom: 18 + inset.bottom }]}>
           <View style={styles.between}>
@@ -267,7 +269,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
             {children}
           </ScrollView>
         </View>
-      </View>
+      </KeyboardRoom>
     </Modal>
   );
 }
