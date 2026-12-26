@@ -11,6 +11,7 @@ Offline tools that produce the bundled media. The app never runs them.
 | `node ocr.mjs [--samples]` | `assets/ocr/reader.html` (Tesseract with Turkish and English, Apache 2.0), sample question photos and `docs/kamera-ornek-sorular.pdf` |
 | `node pdf.mjs` | `assets/pdf/<topic>.<lang>.pdf` |
 | `node video.mjs --shard 0/4 [--out folder]` | `assets/videos/<topic>.<lang>.mp4` |
+| `node voices.mjs [--jobs 4]` | `assets/voice/` and `src/services/voices/clips.ts`: every sentence the teachers always say |
 
 The teachers are avatars of [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT, see `assets/teachers/LICENSE.md`): Male_Adult_08, Female_Adult_05, Business_Male_07 and Business_Female_01. The folder needs the `*_facial.fbx` files, the textures as PNG in `tex/` and the animations named in `teacher.mjs` in `anim/`.
 
@@ -24,4 +25,6 @@ Pictures and texts come from `src/`, so videos always match the app.
 
 ## Voices
 
-Videos are spoken by [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) (model licence: OpenRAIL-M, which asks that generated speech is disclosed). The app says so in the video intro and in Settings. `cast.mjs` gives every teacher one preset voice for both languages: Mizan M4, Damla F4, Divit M2, Echo F2. No real person's voice was cloned.
+Videos and recorded sentences are spoken by [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) (model licence: OpenRAIL-M, which asks that generated speech is disclosed). The app says so in the video intro and in Settings. `cast.mjs` gives every teacher one preset voice for both languages: Mizan M4, Damla F4, Divit M2, Echo F2. No real person's voice was cloned.
+
+Run `voices.mjs` again after changing a text in `src/content` or `src/services/ai`: it records only new sentences and removes unused ones. A sentence without a recording is spoken by the device voice.
