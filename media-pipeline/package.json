@@ -1,0 +1,8 @@
+{
+  "name": "cezeri-media-pipeline",
+  "private": true,
+  "description": "Offline renderer for lesson videos, PDFs and icons. Not part of the app bundle.",
+  "type": "module",
+  "scripts": { "assets": "node icons.mjs", "pdf": "node pdf.mjs", "video": "node video.mjs" },
+  "dependencies": { "esbuild": "^0.25.0", "ffmpeg-static": "^5.3.0", "puppeteer-core": "^24.0.0" }
+}
