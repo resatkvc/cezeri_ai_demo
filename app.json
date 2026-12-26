@@ -56,6 +56,13 @@
           "photosPermission": "Bir soru fotoğrafı seçebilmen için kullanılır. / Used to choose a photo of a question.",
           "microphonePermission": "Öğretmene sesli soru sorabilmen için mikrofon kullanılır. / The microphone lets you ask your teacher questions by voice."
         }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Öğretmene sesli soru sorabilmen için mikrofon kullanılır. / The microphone lets you ask your teacher questions by voice.",
+          "enableBackgroundPlayback": false
+        }
       ]
     ],
     "experiments": {

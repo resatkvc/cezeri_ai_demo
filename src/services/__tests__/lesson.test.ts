@@ -1,8 +1,7 @@
 import { topics } from '@/content';
-import { sentences } from '@/domain/speech';
+import { sentences , voiceProgress } from '@/domain/speech';
 import { buildLesson } from '@/services/ai/lesson';
 import { think } from '@/services/ai/tutor';
-import { voiceProgress } from '@/services/voice';
 
 jest.mock('expo-speech', () => ({}));
 

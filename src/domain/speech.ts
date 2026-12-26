@@ -35,6 +35,7 @@ export function speakable(text: string, lang: Lang): string {
     .replace(/\b(\d+)\/(\d+)\b/g, (_, n, d) => fractionWords(n, d, lang))
     .replace(/%(\d+(?:[.,]\d+)?)/g, (_, n) => (tr ? `yüzde ${n}` : `${n} percent`))
     .replace(/(\d)%/g, (_, n) => (tr ? `${n} yüzde` : `${n} percent`))
+    .replace(tr ? /(\d),(\d+)/g : /(\d)\.(\d+)/g, (_, whole, part) => (tr ? `${whole} virgül ${part.replace(/^0+(?=\d)/, (z: string) => 'sıfır '.repeat(z.length))}` : `${whole} point ${[...part].join(' ')}`))
     .replace(/g\/cm³/g, tr ? 'gram bölü santimetreküp' : 'grams per cubic centimetre')
     .replace(/cm²/g, tr ? 'santimetrekare' : 'square centimetres')
     .replace(/cm³/g, tr ? 'santimetreküp' : 'cubic centimetres')
@@ -55,3 +56,6 @@ export function speakable(text: string, lang: Lang): string {
 
 /** Splits narration into caption-sized sentences. */
 export const sentences = (text: string): string[] => text.replace(/([.!?…]+)\s+/g, '$1\n').split('\n').map((x) => x.trim()).filter(Boolean);
+
+/** How far the current speech has come, 0 to 1. Inside a sentence it is estimated from the expected length. */
+export const voiceProgress = (v: { index: number; total: number; at: number; ms: number }, now: number) => (v.index + Math.min(1, Math.max(0, (now - v.at) / v.ms))) / v.total;

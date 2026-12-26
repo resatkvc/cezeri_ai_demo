@@ -145,7 +145,7 @@ export function think(text: string, ctx: TutorContext): Reply {
   }
   if (!found && has(x, 'formul', 'kural', 'ozet', 'formula', 'rule', 'summary')) {
     const lead = s('Bu konunun cebinde taşıman gereken kuralları: | The rules to keep in your pocket:');
-    return { intent: 'rules', topicId: fallbackTopic.id, blocks: [{ t: 'text', v: lead }, { t: 'points', items: fallbackTopic.keyPoints }], say: join(lead, ...fallbackTopic.keyPoints), suggestions: [chips.example, chips.similar] };
+    return { intent: 'rules', topicId: fallbackTopic.id, blocks: [{ t: 'text', v: lead }, { t: 'points', items: fallbackTopic.keyPoints }], say: join(lead, ...fallbackTopic.keyPoints.map(stop)), suggestions: [chips.example, chips.similar] };
   }
   if (found) {
     const owner = getTeacher(getSubject(found.subjectId).teacherId);
@@ -165,5 +165,5 @@ export function think(text: string, ctx: TutorContext): Reply {
 export function judge(q: GenQuestion, pick: number): Reply {
   const ok = pick === q.answer;
   const v = ok ? s('Harika, doğru cevap! Mantığını da kurdun. | Excellent, that is correct! You have got the idea.') : s(`Yaklaştın! Doğru cevap: ${q.options[q.answer].tr}. Gel, adımlara birlikte bakalım. | Close! The answer is ${q.options[q.answer].en}. Let us look at the steps together.`);
-  return { intent: ok ? 'right' : 'wrong', topicId: q.topicId, blocks: ok ? [{ t: 'text', v }] : [{ t: 'text', v }, { t: 'steps', items: q.steps }, ...(q.visual ? [{ t: 'visual' as const, spec: q.visual }] : [])], say: ok ? v : join(v, ...q.steps), suggestions: ok ? [chips.similar, chips.repeat] : [chips.simpler, chips.similar] };
+  return { intent: ok ? 'right' : 'wrong', topicId: q.topicId, blocks: ok ? [{ t: 'text', v }] : [{ t: 'text', v }, { t: 'steps', items: q.steps }, ...(q.visual ? [{ t: 'visual' as const, spec: q.visual }] : [])], say: ok ? v : join(v, ...q.steps.map(stop)), suggestions: ok ? [chips.similar, chips.repeat] : [chips.simpler, chips.similar] };
 }
