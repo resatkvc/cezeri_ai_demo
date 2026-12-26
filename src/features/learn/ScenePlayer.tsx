@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import React, { useCallback, useRef, useState } from 'react';
 import { View } from 'react-native';
 
 import { getSubject, type Topic } from '@/content';
@@ -39,7 +40,7 @@ export function ScenePlayer({ topic, onDone, round = radius.l }: { topic: Topic;
     }
   };
   // Leaving the screen or switching language ends the narration.
-  useEffect(() => () => { run.current++; stopVoice(); }, [lang, topic.id]);
+  useFocusEffect(useCallback(() => () => { run.current++; stopVoice(); setOn(false); }, [lang, topic.id])); // eslint-disable-line react-hooks/exhaustive-deps
   const [seen, setSeen] = useState(lang);
   if (seen !== lang) {
     setSeen(lang);

@@ -1,5 +1,5 @@
-import { router, useLocalSearchParams } from 'expo-router';
-import React, { useState } from 'react';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import React, { useCallback, useState } from 'react';
 import { View } from 'react-native';
 
 import { getSubject, getTeacher, getTopic, units } from '@/content';
@@ -28,6 +28,7 @@ export default function Lesson() {
   const [steps, setSteps] = useState(1);
   const [pdfErr, setPdfErr] = useState(false);
   const topic = getTopic(id);
+  useFocusEffect(useCallback(() => stopVoice, []));
   const reading = useVoice((v) => !!v.id?.includes('-summary'));
   if (!topic || !me || (me.role !== 'admin' && hiddenTopics.includes(id))) return <Page narrow><Empty icon="book-off-outline" title={t('404.t')} text={t('404.d')} action={t('nav.home')} onAction={() => router.replace('/')} /></Page>;
 

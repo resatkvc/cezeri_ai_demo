@@ -1,3 +1,4 @@
+import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { L, TeacherId } from '@/content';
@@ -35,13 +36,14 @@ export function useTutor(id: TeacherId, topicParam?: string) {
     if (aloud) speak(msg.id, r.say);
   }, [id, speak]);
 
-  useEffect(() => {
+  // A reply that arrives after the student has left is stored but not spoken.
+  useFocusEffect(useCallback(() => {
     alive.current = true;
     return () => {
       alive.current = false;
       stopVoice();
     };
-  }, []);
+  }, []));
 
   // Greet on the first visit, and again when opened for another topic.
   useEffect(() => {
@@ -61,7 +63,7 @@ export function useTutor(id: TeacherId, topicParam?: string) {
     const c = useStore.getState().chats[id];
     const reply = think(q, { teacherId: id, topicId: c?.topicId, lastQuestion: c?.lastQuestion, simplerCount: c?.simplerCount ?? 0, seed: Date.now() % 100_000 });
     push(reply, alive.current);
-    if (alive.current) setBusy(false);
+    setBusy(false);
   }, [id, push]);
 
   const answer = useCallback((msgId: string, q: GenQuestion, pick: number) => {
