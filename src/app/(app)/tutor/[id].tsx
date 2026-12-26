@@ -1,6 +1,6 @@
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Keyboard, ScrollView, TextInput, View, type ScrollViewInstance, type TextInputInstance } from 'react-native';
+import { Keyboard, Platform, ScrollView, TextInput, View, type ScrollViewInstance, type TextInputInstance } from 'react-native';
 
 import { getSubject, getTeacher, teachers, type TeacherId } from '@/content';
 import { s } from '@/content/build';
@@ -112,7 +112,8 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
   const talk = () => {
     if (mic.listening) return mic.stop();
     if (!mic.supported) {
-      setTip('tutor.noMic');
+      room.pause();
+      setTip(Platform.OS === 'web' ? 'tutor.noMic' : 'tutor.dictate');
       input.current?.focus();
       return;
     }
@@ -214,7 +215,7 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
         )}
         {micMsg && (
           <View accessibilityLiveRegion="polite" style={{ paddingHorizontal: 16, flexDirection: 'row', gap: 8, alignItems: 'center' }}>
-            <Icon name="microphone-off" size={18} color={c.warn} />
+            <Icon name={micMsg === 'tutor.dictate' ? 'microphone-outline' : 'microphone-off'} size={18} color={c.warn} />
             <Txt v="small" color={c.warn} style={{ flex: 1 }}>{t(micMsg)}</Txt>
           </View>
         )}
