@@ -5,6 +5,7 @@ Offline tools that produce the bundled media. The app never runs them.
 | Command | Output |
 |---|---|
 | `node icons.mjs` | app icon, adaptive icon, splash icon, favicon |
+| `node classroom.mjs` | `assets/classroom/<teacher>.jpg`, the 3D classroom (own model, rendered with three.js) |
 | `node pdf.mjs` | `assets/pdf/<topic>.<lang>.pdf` |
 | `node video.mjs --shard 0/4` | `assets/videos/<topic>.<lang>.mp4` |
 
