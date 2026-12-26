@@ -120,12 +120,11 @@ export const formulaTokens = (s: string) =>
 function FormulaRow({ text, y, size, fill, o }: { text: string; y: number; size: number; fill: string; o: number }) {
   const toks = formulaTokens(text);
   const ws = toks.map((t) => ('n' in t ? Math.max(t.n!.length, t.d!.length) * size * 0.5 + 18 : t.s!.length * size * 0.52 + 14));
-  let x = BOARD.w / 2 - ws.reduce((a, b) => a + b, 0) / 2;
+  const left = BOARD.w / 2 - ws.reduce((a, b) => a + b, 0) / 2;
   return (
     <G opacity={o}>
       {toks.map((t, i) => {
-        const cx = x + ws[i] / 2;
-        x += ws[i];
+        const cx = left + ws.slice(0, i).reduce((a, b) => a + b, 0) + ws[i] / 2;
         return 'n' in t ? (
           <Frac key={i} n={t.n!} d={t.d!} x={cx} y={y} size={size * 0.82} fill={fill} />
         ) : (

@@ -6,6 +6,7 @@ import { hasAccess } from '@/domain/packages';
 import { DEMO } from '@/domain/seed';
 import { allAttempts, useStore } from '@/store';
 
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 jest.mock('@react-native-async-storage/async-storage', () => require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
 
 const st = () => useStore.getState();
