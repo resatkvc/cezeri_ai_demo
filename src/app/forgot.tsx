@@ -7,6 +7,7 @@ import { useT } from '@/i18n';
 import { api } from '@/services/mockApi';
 import { c, radius } from '@/theme/tokens';
 import { Blueprint, Logo } from '@/ui/brand';
+import { KeyboardRoom } from '@/ui/keyboard';
 import { Btn, Field, Notice, Txt } from '@/ui/kit';
 
 export default function Forgot() {
@@ -26,6 +27,7 @@ export default function Forgot() {
   const back = () => (router.canGoBack() ? router.back() : router.replace('/login'));
   return (
     <Blueprint style={{ flex: 1 }}>
+      <KeyboardRoom style={{ flex: 1 }}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 20, paddingTop: inset.top + 20 }}>
         <View style={{ width: '100%', maxWidth: 460, alignSelf: 'center', gap: 24 }}>
           <Logo size={42} />
@@ -44,6 +46,7 @@ export default function Forgot() {
           </View>
         </View>
       </ScrollView>
+      </KeyboardRoom>
     </Blueprint>
   );
 }

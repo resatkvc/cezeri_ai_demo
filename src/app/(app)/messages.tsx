@@ -1,6 +1,6 @@
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, View, type ScrollViewInstance } from 'react-native';
+import { ScrollView, View, type ScrollViewInstance } from 'react-native';
 
 import { getSubject } from '@/content';
 import type { User } from '@/domain/types';
@@ -77,7 +77,7 @@ function Thread({ me, other, about }: { me: User; other: User; about: string }) 
     setText('');
   };
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={60} style={{ flex: 1, backgroundColor: c.cream }}>
+    <View style={{ flex: 1, backgroundColor: c.cream }}>
       <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center', padding: 14, backgroundColor: c.white, borderBottomWidth: 1, borderColor: c.line }}>
         <Avatar name={other.name} />
         <View style={{ flex: 1 }}><Txt v="h3" color={c.deep}>{other.name}</Txt><Txt v="small" color={c.muted}>{about}</Txt></View>
@@ -98,6 +98,6 @@ function Thread({ me, other, about }: { me: User; other: User; about: string }) 
         <View style={{ flex: 1 }}><Field label={t('chat.ph')} value={text} onChangeText={setText} onSubmitEditing={send} submitBehavior="submit" returnKeyType="send" /></View>
         <IconBtn icon="send" size={50} label={t('send')} bg={c.navy} color={c.white} disabled={!text.trim()} onPress={send} />
       </View>
-    </KeyboardAvoidingView>
+    </View>
   );
 }

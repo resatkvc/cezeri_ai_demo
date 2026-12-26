@@ -1,6 +1,6 @@
-import { Redirect, router, useLocalSearchParams } from 'expo-router';
-import React, { useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, TextInput, View, useWindowDimensions, type ScrollViewInstance, type TextInputInstance } from 'react-native';
+import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import React, { useCallback, useRef, useState } from 'react';
+import { Keyboard, ScrollView, TextInput, View, useWindowDimensions, type ScrollViewInstance, type TextInputInstance } from 'react-native';
 
 import { getSubject, getTeacher, teachers, type TeacherId } from '@/content';
 import { hasAccess } from '@/domain/packages';
@@ -16,6 +16,7 @@ import { c, font, radius } from '@/theme/tokens';
 import { BoardPicture } from '@/ui/Board';
 import { Blueprint } from '@/ui/brand';
 import { Appear, Btn, Chip, Icon, IconBtn, Row, Sheet, Tag, Tap, Txt, useWide } from '@/ui/kit';
+import { useKeyboardUp } from '@/ui/keyboard';
 import { LessonVideo } from '@/ui/LessonVideo';
 import type { VisualSpec } from '@/visuals/types';
 
@@ -45,7 +46,10 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
   const topic = topics.find((x) => x.id === topicId) ?? topics[0];
   const [mode, setMode] = useState<Mode>('board');
   const [pinned, setPinned] = useState<{ after: number; spec: VisualSpec } | null>(null);
-  const [folded, setFolded] = useState(false);
+  const [closed, setFolded] = useState(false);
+  const typing = useKeyboardUp();
+  /** The board gives its room to the chat while the keyboard is open. */
+  const folded = closed || typing;
   const [draft, setDraft] = useState('');
   const [picker, setPicker] = useState(false);
   const [tip, setTip] = useState<Key | null>(null);
@@ -54,6 +58,8 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
   const tops = useRef<Record<string, number>>({});
   const input = useRef<TextInputInstance>(null);
   const mic = useListen(lang, (text) => void ask(text));
+  const { drop } = mic;
+  useFocusEffect(useCallback(() => drop, [drop]));
 
   const last = [...messages].reverse().find((m) => m.from === 'teacher');
   const drawn = last?.blocks?.find((b) => b.t === 'visual');
@@ -106,7 +112,7 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
         </View>
         <Tag text={t('tutor.demo')} tone="gold" />
         <IconBtn icon="account-switch-outline" label={t('tutor.others')} color={c.white} onPress={() => router.replace('/tutor')} />
-        {!wide && <IconBtn icon={folded ? 'chevron-down' : 'chevron-up'} label={t(folded ? 'tutor.show' : 'tutor.hide')} color={c.white} onPress={() => setFolded(!folded)} />}
+        {!wide && <IconBtn icon={folded ? 'chevron-down' : 'chevron-up'} label={t(folded ? 'tutor.show' : 'tutor.hide')} color={c.white} onPress={() => { Keyboard.dismiss(); setFolded(!folded); }} />}
       </View>
       {(wide || !folded) && (
         <>
@@ -211,7 +217,7 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
   );
 
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={Platform.OS === 'ios' ? 60 : 0} style={{ flex: 1, flexDirection: wide ? 'row' : 'column' }}>
+    <View style={{ flex: 1, flexDirection: wide ? 'row' : 'column' }}>
       {stage}
       {chat}
       <Sheet open={picker} onClose={() => setPicker(false)} title={t('tutor.change')}>
@@ -225,7 +231,7 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
           <Txt v="label" color={c.bad}>{t('tutor.clear')}</Txt>
         </Tap>
       </Sheet>
-    </KeyboardAvoidingView>
+    </View>
   );
 }
 
