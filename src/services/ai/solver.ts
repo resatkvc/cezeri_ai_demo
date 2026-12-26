@@ -1,6 +1,7 @@
 import type { L } from '@/content';
 import { s } from '@/content/build';
 import { gcd, lcm, simplify } from '@/domain/fraction';
+import { spokenMath } from '@/domain/spoken';
 import type { VisualSpec } from '@/visuals/types';
 
 export type Solution = { topicId: string; question: L; steps: L[]; visual?: VisualSpec; result: string };
@@ -13,7 +14,7 @@ const num = (v: number) => String(Math.round(v * 1000) / 1000).replace('.', ',')
 
 /** Really solves the simple expressions pupils type: fractions, percentages, one-step equations and arithmetic. */
 export function solve(input: string): Solution | null {
-  const t = input.toLowerCase().replace(/[−–]/g, '-').replace(/[x×*](?=\s*[\d(])/g, (m, i: number, all: string) => (/[\d)/]\s*$/.test(all.slice(0, i)) ? '*' : m)).replace(/(\d),(\d)/g, '$1.$2');
+  const t = spokenMath(input).toLowerCase().replace(/[−–]/g, '-').replace(/[x×*](?=\s*[\d(])/g, (m, i: number, all: string) => (/[\d)/]\s*$/.test(all.slice(0, i)) ? '*' : m)).replace(/(\d),(\d)/g, '$1.$2');
 
   let m = t.match(/(\d{1,4})\s*\/\s*(\d{1,4})\s*([+\-*÷:])\s*(\d{1,4})\s*\/\s*(\d{1,4})/);
   if (m) {
@@ -75,7 +76,9 @@ export function solve(input: string): Solution | null {
     return { topicId: 'm6-frac-basic', question: s(`{${a}/${b}}`), result: show(a, b), steps: [s(`${a} ve ${b} için en büyük ortak bölen ${g}. | The greatest common divisor of ${a} and ${b} is ${g}.`), s(`${a} ÷ ${g} = ${a / g},  ${b} ÷ ${g} = ${b / g}`), s(`Sonuç: ${show(a, b)} | Result: ${show(a, b)}`)], visual: b <= 24 && a <= b ? { kind: 'fracBars', items: [{ n: a, d: b }, simplify(a, b)] } : undefined };
   }
 
-  m = t.match(/(\d+(?:\.\d+)?)\s*([+\-*÷:])\s*(\d+(?:\.\d+)?)(?!\s*[/\d.])/);
+  // "48 / 6" is a division; "3/4" on its own stays a fraction.
+  const whole = t.replace(/(\d+)\s*\/\s*(\d+)/, (all, a: string, b: string) => (Number(b) && Number(a) > Number(b) && Number(a) % Number(b) === 0 ? `${a} ÷ ${b}` : all));
+  m = whole.match(/(\d+(?:\.\d+)?)\s*([+\-*÷:])\s*(\d+(?:\.\d+)?)(?!\s*[/\d.])/);
   if (m) {
     const [a, b] = [Number(m[1]), Number(m[3])];
     const op = m[2] === '*' ? '×' : m[2] === '-' ? '−' : m[2] === '+' ? '+' : '÷';

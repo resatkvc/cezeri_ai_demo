@@ -12,10 +12,21 @@ const webCtor = () => {
   const w = window as unknown as WebWindow;
   return w.SpeechRecognition ?? w.webkitSpeechRecognition;
 };
-/** Expo Go does not ship the recogniser; there the UI offers typing instead. */
+/** Expo Go does not ship the recogniser; there the UI points to the microphone key of the phone's own keyboard. */
 const nativeAvailable = () => Platform.OS !== 'web' && requireOptionalNativeModule('ExpoSpeechRecognition') !== null;
 
-export type ListenError = 'denied' | 'nospeech' | 'failed';
+export type ListenError = 'denied' | 'nospeech' | 'failed' | 'insecure' | 'nomic' | 'network' | 'dictation';
+
+/** Safari turns the recogniser off together with Siri and dictation; the user can switch them on. */
+const isSafari = () => typeof navigator !== 'undefined' && /safari/i.test(navigator.userAgent) && !/chrom|crios|android/i.test(navigator.userAgent);
+export function listenError(code: string, safari = isSafari()): ListenError {
+  if (/service-not-allowed/.test(code)) return safari ? 'dictation' : 'denied';
+  if (/not-allowed|denied/.test(code)) return 'denied';
+  if (/no-speech/.test(code)) return 'nospeech';
+  if (/audio-capture/.test(code)) return 'nomic';
+  if (/network/.test(code)) return 'network';
+  return 'failed';
+}
 
 /** Some recognisers never report the end (for example when the language pack is missing), so silence ends the turn. */
 const SILENCE_MS = 8000;
@@ -80,19 +91,23 @@ export function useListen(lang: Lang, onText: (text: string) => void) {
       setListening(true);
       alive();
     };
-    const code = (e: string): ListenError => (/not-allowed|denied|service/.test(e) ? 'denied' : /no-speech/.test(e) ? 'nospeech' : 'failed');
-
     const Ctor = webCtor();
     if (Ctor) {
+      // Browsers only open the microphone on https or on this computer itself.
+      if (!window.isSecureContext) return setError('insecure');
       const rec = new Ctor();
       rec.lang = lang === 'tr' ? 'tr-TR' : 'en-US';
       rec.interimResults = true;
       rec.onresult = (e) => !done && heard(Array.from(e.results).map((r) => r[0].transcript).join(' '));
-      rec.onerror = (e) => !done && setError(code(e.error));
-      rec.onend = () => finish();
+      rec.onerror = (e) => !done && setError(listenError(e.error));
+      rec.onend = () => finish('nospeech');
       halt = () => rec.stop();
       begin();
-      rec.start();
+      try {
+        rec.start();
+      } catch {
+        finish('failed');
+      }
       return;
     }
     // Loaded lazily: importing it without the native module throws.
@@ -101,8 +116,8 @@ export function useListen(lang: Lang, onText: (text: string) => void) {
     if (!perm.granted) return setError('denied');
     const subs = [
       M.addListener('result', (e) => heard(e.results[0]?.transcript ?? last)),
-      M.addListener('error', (e) => setError(code(e.error))),
-      M.addListener('end', () => finish()),
+      M.addListener('error', (e) => setError(listenError(e.error))),
+      M.addListener('end', () => finish('nospeech')),
     ];
     clean = () => {
       subs.forEach((x) => x.remove());
