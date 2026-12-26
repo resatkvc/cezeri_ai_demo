@@ -5,9 +5,8 @@ import type { VisualSpec } from '@/visuals/types';
 /** The classroom picture and the exact place of the smart board in it (see media-pipeline/classroom-page.js). */
 export const WORLD = { w: 1600, h: 1000 };
 export const SCREEN = { x: 528.6, y: 53.6, w: 971.4, h: 546.4 };
-/** Where the teacher stands, and the lectern in front. */
-export const SPOT = { x: 262, y: 812, h: 500 };
-export const LECTERN = { x: 112, y: 742, w: 300, h: 206 };
+/** The window of the picture in which the teacher is filmed (CROP in media-pipeline/teacher.mjs). */
+export const FILMED = { x: 0, y: 270, w: 640, h: 700 };
 
 export type Shot = { kind: 'wide' | 'teacher' | 'board' } | { kind: 'zoom'; at: [x: number, y: number, width: number] };
 type Rect = { x: number; y: number; w: number; h: number };
@@ -18,7 +17,7 @@ export function frameOf(shot: Shot): Rect {
     return { x: SCREEN.x + SCREEN.w * (x - w / 2), y: SCREEN.y + SCREEN.h * (y - w / 2), w: SCREEN.w * w, h: SCREEN.h * w };
   }
   if (shot.kind === 'wide') return { x: 0, y: 0, ...WORLD };
-  if (shot.kind === 'teacher') return { x: 0, y: 235, w: 860, h: 537 };
+  if (shot.kind === 'teacher') return { x: 0, y: 262, w: 720, h: 450 };
   return { x: SCREEN.x - 24, y: SCREEN.y - 24, w: SCREEN.w + 48, h: SCREEN.h + 48 };
 }
 

@@ -6,7 +6,7 @@ import { teachers } from '@/content';
 import { useT } from '@/i18n';
 import { say, stopVoice, useVoice } from '@/services/voice';
 import { useStore } from '@/store';
-import { TeacherLive } from '@/teachers/TeacherLive';
+import { Portrait } from '@/teachers/Portrait';
 import { c } from '@/theme/tokens';
 import { Mark } from '@/ui/brand';
 import { Btn, Card, Choice, Cols, Notice, Page, Txt } from '@/ui/kit';
@@ -38,7 +38,7 @@ export default function Settings() {
             <Txt v="label" color={c.deep}>{t('set.rate')}</Txt>
             <Choice value={String(rate)} onChange={(v) => set({ rate: Number(v) })} options={[{ id: '0.8', label: t('set.slow') }, { id: '1', label: t('set.normal') }, { id: '1.2', label: t('set.fast') }]} />
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-              <TeacherLive id="mizan" size={84} bust />
+              <Portrait id="mizan" size={84} />
               <Btn small kind="outline" icon={speaking ? 'stop' : 'volume-high'} title={t('set.test')} onPress={() => (speaking ? stopVoice() : void say('mizan-test', l(teachers[0].bio), lang, 'mizan', rate))} />
             </View>
           </Card>
@@ -53,6 +53,7 @@ export default function Settings() {
               </View>
             </View>
             <Notice tone="navy" title={t('set.honest')} text={t('set.honestText')} />
+            <Txt v="small" color={c.muted}>{t('set.credits')}</Txt>
           </Card>
           <Card style={{ gap: 12 }}>
             <Txt v="h3" color={c.deep}>{t('reset.title')}</Txt>

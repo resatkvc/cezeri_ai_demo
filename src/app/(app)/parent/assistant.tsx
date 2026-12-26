@@ -9,7 +9,7 @@ import { useT } from '@/i18n';
 import { parentAssistant, parentChips, type AssistantReply } from '@/services/ai/assistants';
 import { wait } from '@/services/mockApi';
 import { allAttempts, useStore } from '@/store';
-import { useClock } from '@/teachers/TeacherLive';
+import { useClock } from '@/teachers/clock';
 import { c, font, radius } from '@/theme/tokens';
 import { Appear, Chip, Icon, IconBtn, MathText, Tag, Txt } from '@/ui/kit';
 
@@ -92,7 +92,7 @@ export default function Assistant() {
 
 const Bubble = ({ children }: { children: React.ReactNode }) => (
   <View style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-end', maxWidth: '94%' }}>
-    <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: c.goldBright, alignItems: 'center', justifyContent: 'center' }}><Icon name="robot-happy-outline" color={c.deep} /></View>
+    <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: c.goldBright, alignItems: 'center', justifyContent: 'center' }}><Icon name="human-male-board" color={c.deep} /></View>
     <View style={{ flexShrink: 1, backgroundColor: c.white, borderWidth: 1, borderColor: c.line, borderRadius: radius.l, borderBottomLeftRadius: 5, padding: 15, gap: 11 }}>{children}</View>
   </View>
 );

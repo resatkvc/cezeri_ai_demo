@@ -9,7 +9,7 @@ Cezeri AI v.01 (0.1.0) tamamlandı ve `v.01` etiketiyle işaretlendi (26 Aralık
 | Logo | Geçici demo logosu: dişli "C" ve su damlası | Repo public ve resmi logo için yazılı izin görülmedi. Resmi logo yalnızca yerelde kullanılabilir |
 | Renk ve yazı | Navy #0F2E4A / #06213B, altın #D1A14A / #E8B240, krem #F7F5ED, Barlow | Okulun sitesinin CSS'inden ölçüldü |
 | Tasarım fikri | Cezeri'nin su saati, dişliler ve otomatlar | Okulun adını taşıyan mühendise bağlı özgün kimlik |
-| AI öğretmenler | Mizan (Matematik, Bilişim), Damla (Fen), Divit (Türkçe, Sosyal), Echo (İngilizce) | Özgün karakterler; referans ürünlerin karakterleri kullanılmadı |
+| AI öğretmenler | Mizan (Matematik, Bilişim), Damla (Fen), Divit (Türkçe, Sosyal), Echo (İngilizce) | Microsoft Rocketbox (MIT) 3D insanları, `media-pipeline/teacher.mjs` ile saydam WebP kliplere çekildi. Uygulamada 3D motoru yok; klipler üç platformda aynı görünür |
 | Videolar | `media-pipeline/` ile uygulamanın kendi çizimlerinden üretiliyor, seslendirme Piper | Özgün içerik, CC0 / public domain sesler |
 | AI | Kural tabanlı, saf fonksiyonlar; gerçek çözücü ve soru üretici | LLM kullanılmaması istendi |
 | Veri | Zustand + AsyncStorage; geçmiş sonuçlar `seededAt` değerinden yeniden üretilir | Küçük ve tekrarlanabilir demo verisi |
@@ -65,7 +65,8 @@ Sıra: #32 hafıza · #33, #36 ders akışı · #35, #37 sınıf, kamera ve ses 
 |---|---|
 | #32, #33, #35, #36, #37 | Bitti (PR #45, #46, #47): duran ve süren ders, 3D sınıf, yönlendirilen kamera, tahtada soru |
 | #38 kesirler dersi | Bitti: `src/services/ai/lesson.ts` içindeki `fractions`. Derste en az iki soru cevaplanırsa sonuç gelişime, öğretmene ve veliye işlenir |
-| #34 → #39, #40; #44; #41; #42; #43 | Sırada |
+| #34 3D öğretmenler | Bitti: `src/teachers/` (`StageTeacher` sınıfta, `Portrait` kartlarda). Ses, öğretmenin cinsiyetine göre `src/domain/voices.ts` ile seçilir; erkek sesi yoksa ton düşürülür |
+| #39, #40; #44; #41; #42; #43 | Sırada |
 
 Yerel araçlar `.local-tools/` klasöründe (git dışında): `pr.sh`, `gh`, Chrome senaryoları `e2e/` (`BASE=http://localhost:8081 node flag.mjs 1280 800 f`), Android betikleri.
 

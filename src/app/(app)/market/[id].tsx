@@ -10,7 +10,7 @@ import { SubjectDot, openLesson } from '@/features/insight/parts';
 import { useT } from '@/i18n';
 import { api } from '@/services/mockApi';
 import { useStore, visibleTopics } from '@/store';
-import { TeacherLive } from '@/teachers/TeacherLive';
+import { Portrait } from '@/teachers/Portrait';
 import { c, radius } from '@/theme/tokens';
 import { Blueprint } from '@/ui/brand';
 import { Btn, Card, Choice, Cols, Empty, Icon, Notice, Page, Row, Tap, Txt, useWide } from '@/ui/kit';
@@ -65,7 +65,7 @@ export default function PackageDetail() {
   );
   const buy = owned ? (
           <Blueprint style={{ borderRadius: radius.l, padding: 24, gap: 13, alignItems: 'center' }}>
-            <TeacherLive id={getSubject(p.subjects[0]).teacherId} size={170} mood="happy" />
+            <Portrait id={getSubject(p.subjects[0]).teacherId} size={170} half />
             <Icon name="lock-open-variant" size={34} color={c.goldBright} />
             <Txt v="h1" color={c.white} center>{t('pay.done')}</Txt>
             <Txt color={c.white} center>{t('pay.doneText', { n: topics.length, name: first })}</Txt>
