@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "Cezeri AI",
+    "slug": "cezeri-ai",
+    "scheme": "cezeriai",
+    "version": "0.1.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F7F5ED",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.cezeri.ai.demo"
+    },
+    "android": {
+      "package": "com.cezeri.ai.demo",
+      "adaptiveIcon": {
+        "backgroundColor": "#0F2E4A",
+        "foregroundImage": "./assets/adaptive-icon.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single",
+      "name": "Cezeri AI"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-video",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#06213B",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160
+        }
+      ],
+      "expo-asset",
+      "expo-sharing",
+      "expo-web-browser",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Öğretmene sesli soru sorabilmen için mikrofon kullanılır. / The microphone lets you ask your teacher questions by voice.",
+          "speechRecognitionPermission": "Sorunu yazıya çevirmek için kullanılır. / Used to turn your question into text."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
