@@ -104,3 +104,11 @@ describe('assistants', () => {
     for (const m of [30, 40, 80]) for (const f of ['balanced', 'practice', 'discovery'] as const) expect(lessonPlan('m6-frac-add', m, f, 'x', 0).sections.reduce((a, b) => a + (b.minutes ?? 0), 0)).toBe(m);
   });
 });
+
+it('answers without an extra check line', () => {
+  for (const q of ['12 + 30', '45 - 12', '6 x 7', '48 ÷ 6', 'x + 7 = 15', '2x + 3 = 11']) {
+    const all = JSON.stringify(solve(q)?.steps);
+    expect(all).toBeDefined();
+    expect(all).not.toMatch(/kontrol|check|inverse/i);
+  }
+});
