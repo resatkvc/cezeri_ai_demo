@@ -9,7 +9,7 @@ import { useT } from '@/i18n';
 import { c, radius } from '@/theme/tokens';
 import { Btn, Field, Notice, Sheet, Tap, Txt } from '@/ui/kit';
 
-import { dataUrl } from './dataUrl';
+import { bundledDataUrl, dataUrl } from './dataUrl';
 import type { ReadPhoto } from './protocol';
 import { Reader } from './Reader';
 import { SAMPLES } from './samples';
@@ -60,10 +60,7 @@ export function PhotoSheet({ open, onClose, teacher, name, onAsk }: { open: bool
       setNote('photo.failed');
     }
   };
-  const sample = (id: number) => {
-    const a = Asset.fromModule(id);
-    void work(a.uri, async () => dataUrl(Platform.OS === 'web' ? a.uri : ((await a.downloadAsync()).localUri ?? a.uri)));
-  };
+  const sample = (id: number) => void work(Asset.fromModule(id).uri, () => bundledDataUrl(id));
 
   return (
     <Sheet open={open} onClose={close} title={t('photo.t')}>

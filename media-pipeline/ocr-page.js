@@ -1,7 +1,8 @@
 import { gunzipSync } from 'fflate';
 
 /** Reads printed text from a photo inside a hidden web page. Nothing leaves the device. */
-const bytes = (id) => { const s = atob(document.getElementById(id).textContent.trim()); const a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; };
+const decode = (base64) => { const s = atob(base64); const a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; };
+const bytes = (id) => decode(document.getElementById(id).textContent.trim());
 const reply = (m) => { const s = JSON.stringify(m); if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(s); else window.parent.postMessage(s, '*'); };
 
 const WORKER = `let api, M, now;
@@ -17,10 +18,12 @@ onmessage = async ({ data: m }) => {
   } catch (e) { postMessage({ id: m.id, error: String(e && e.message || e) }); }
 };`;
 let worker; const sent = new Set();
+/** The same photo is read in up to three language settings; it is prepared once. */
+let last = { key: '', png: null };
 
 /** Brings the photo to a readable size and turns it into clean black on white, even under a shadow. */
 async function prepare(src, max = 1700, lo = 0.62, band = 0.26) {
-  const img = new Image(); img.src = src; await img.decode();
+  const img = new Image(); await new Promise((ok, no) => { img.onload = ok; img.onerror = () => no(new Error('image')); img.src = src; });
   const k = Math.min(max / Math.max(img.width, img.height), 3); const w = Math.round(img.width * k); const h = Math.round(img.height * k);
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, w, h);
@@ -37,7 +40,8 @@ async function prepare(src, max = 1700, lo = 0.62, band = 0.26) {
     const i = (y * w + x) * 4; p[i] = p[i + 1] = p[i + 2] = v; p[i + 3] = 255;
   }
   g.putImageData(d, 0, 0);
-  return new Uint8Array(await (await new Promise((ok) => c.toBlob(ok, 'image/png'))).arrayBuffer());
+  // Not toBlob: a hidden page draws no frames, and Android then puts that work off for many seconds.
+  return decode(c.toDataURL('image/png').split(',')[1]);
 }
 
 async function read({ id, lang, image, max, lo, band }) {
@@ -47,7 +51,9 @@ async function read({ id, lang, image, max, lo, band }) {
       worker.onmessage = (e) => reply({ ocr: e.data });
       worker.onerror = (e) => reply({ ocr: { id: 'worker', error: e.message || 'worker' } });
     }
-    const png = await prepare(image, max, lo, band);
+    const key = [max, lo, band, image].join('|');
+    if (last.key !== key) last = { key, png: prepare(image, max, lo, band) };
+    const png = await last.png;
     const models = lang.split('+').filter((l) => !sent.has(l)).map((l) => { sent.add(l); return [l, gunzipSync(bytes(l))]; });
     worker.postMessage({ id, lang, image: png, models });
   } catch (e) { reply({ ocr: { id, error: String((e && e.message) || e) } }); }
