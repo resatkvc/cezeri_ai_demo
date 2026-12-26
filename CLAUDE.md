@@ -12,6 +12,24 @@ Her yeni oturumda önce şunları oku:
 - Gerçek backend, LLM, ödeme veya cloud ekleme. Simüle edilen özellikleri arayüzde dürüstçe belirt.
 - Çalışmayan buton, boş ekran, placeholder bırakma.
 
+## Teknoloji seçimleri ve gerekçeleri
+Durum: uygulama kodunun tamamı (`src/`) TypeScript, JavaScript'ten taşınacak bir şey yok. Tek kod tabanı Android, iOS ve Web'i hedefler. Proje sıfırdan kurulmaz, gereksiz migration yapılmaz; öncelik çalışan, stabil ve etkileyici demodur.
+
+| Seçim | Gerekçe |
+|---|---|
+| TypeScript (strict) | Baştaki tercih. İki dilli içerik ve dört rolün ortak verisinde hataları derlemede yakalar |
+| Expo SDK 58, React Native 0.88, React 19 | Tek kod tabanı, birbirine uyumlu paket sürümleri, native klasörleri elle yönetmeden geliştirme |
+| Expo Router | Dosya tabanlı rotalar; web adresleri ve mobil geçişler aynı yapıdan gelir |
+| Zustand + AsyncStorage | Az kodla ortak ve kalıcı demo verisi. Backend gelirse yalnızca store ve servisler değişir |
+| i18next + `s('TR | EN')` | Arayüz için standart kütüphane, içerik için iki dili yan yana tutan kısa yazım |
+| react-native-svg | Öğretmenler, tahta çizimleri, grafikler ve logo tek teknolojiyle üç platformda aynı görünür |
+| Reanimated | Splash, geçiş ve ilerleme animasyonları |
+| expo-video, expo-speech | Paketlenmiş dersler ve cihazın kendi sesi; sunucu gerekmez |
+| expo-speech-recognition | Mikrofon. Expo Go'da yoktur, orada yazılı giriş devreye girer |
+| Kural tabanlı AI (`src/services/ai`) | LLM istenmedi; sonuçlar tahmin edilebilir ve test edilebilir. `think()` yerine gerçek model bağlanabilir |
+| Jest (jest-expo), ESLint | Expo'nun desteklediği kurulum |
+| `media-pipeline/` (JavaScript + Python) | Yalnızca video, PDF ve ikon üreten yerel araç. Uygulamaya dâhil değildir, TypeScript'e çevrilmesi gerekmez |
+
 ## Kontrol
 `npm run check` (TypeScript + ESLint + Jest) ve `npm run build:web`. Çalıştırılmamış testi başarılı gösterme.
 
