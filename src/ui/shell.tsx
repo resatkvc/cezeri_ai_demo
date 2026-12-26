@@ -35,7 +35,7 @@ export const NAV: Record<Role, { main: Item[]; more: Item[] }> = {
   },
 };
 /** Icons without an outline twin in the set. */
-const SOLID_ONLY = new Set(['chart-line', 'creation', 'finance', 'bookshelf']);
+const SOLID_ONLY = new Set(['human-male-board', 'chart-line', 'creation', 'finance', 'bookshelf']);
 export const homeOf = (r: Role) => NAV[r].main[0].href;
 
 const go = (href: string) => {
