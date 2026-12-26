@@ -5,7 +5,6 @@ import { View } from 'react-native';
 import { getSubject, getTeacher, getTopic, units } from '@/content';
 import { today, topicMastery } from '@/domain/analytics';
 import { hasAccess, packageFor } from '@/domain/packages';
-import { ScenePlayer } from '@/features/learn/ScenePlayer';
 import { PointList, StepList } from '@/features/tutor/Blocks';
 import { useT } from '@/i18n';
 import { openPdf } from '@/services/openPdf';
@@ -15,7 +14,7 @@ import { TeacherLive } from '@/teachers/TeacherLive';
 import { c, radius } from '@/theme/tokens';
 import { BoardPicture } from '@/ui/Board';
 import { Blueprint } from '@/ui/brand';
-import { Bar, Btn, Card, Choice, Cols, Empty, Icon, MathText, Notice, Page, Tap, Txt } from '@/ui/kit';
+import { Bar, Btn, Card, Cols, Empty, Icon, MathText, Notice, Page, Tap, Txt } from '@/ui/kit';
 import { LessonVideo } from '@/ui/LessonVideo';
 
 export default function Lesson() {
@@ -24,7 +23,6 @@ export default function Lesson() {
   const me = useMe();
   const attempts = useAttempts();
   const { purchases, hiddenTopics, rate } = useStore();
-  const [mode, setMode] = useState<'video' | 'scenes'>('video');
   const [steps, setSteps] = useState(1);
   const [pdfErr, setPdfErr] = useState(false);
   const topic = getTopic(id);
@@ -75,8 +73,7 @@ export default function Lesson() {
       {head}
       <Cols ratio={[1.5, 1]}>
         <>
-          <Choice value={mode} onChange={(m) => { stopVoice(); setMode(m); }} options={[{ id: 'video', label: t('tutor.video'), icon: 'play-circle-outline' }, { id: 'scenes', label: t('tutor.lesson'), icon: 'account-voice' }]} />
-          {mode === 'video' ? <LessonVideo topic={topic} onWatched={watched} /> : <ScenePlayer key={topic.id} topic={topic} onDone={watched} />}
+          <LessonVideo topic={topic} onWatched={watched} />
           <Card style={{ gap: 14 }}>
             <Txt v="h2">{t('lesson.summary')}</Txt>
             <MathText>{l(topic.summary)}</MathText>
@@ -112,12 +109,12 @@ export default function Lesson() {
               <Btn icon="pencil-outline" title={t('start')} onPress={() => { stopVoice(); router.push(`/quiz/${topic.id}`); }} />
             </Card>
           )}
-          <Tap onPress={() => { stopVoice(); router.push(`/tutor/${teacher.id}?topic=${topic.id}`); }} label={t('lesson.ask', { name: teacher.name })} style={{ borderRadius: radius.l, overflow: 'hidden' }}>
+          <Tap onPress={() => { stopVoice(); router.push(`/tutor/${teacher.id}?topic=${topic.id}`); }} label={t('class.card')} style={{ borderRadius: radius.l, overflow: 'hidden' }}>
             <Blueprint animate={false} style={{ flexDirection: 'row', alignItems: 'flex-end', paddingRight: 16 }}>
               <TeacherLive id={teacher.id} size={122} bust mood="happy" />
               <View style={{ flex: 1, gap: 4, paddingVertical: 18 }}>
-                <Txt v="h3" color={c.white}>{t('lesson.ask', { name: teacher.name })}</Txt>
-                <Txt v="small" color={c.onNavySoft}>{l(teacher.style)}</Txt>
+                <Txt v="h3" color={c.white}>{t('class.card')}</Txt>
+                <Txt v="small" color={c.onNavySoft}>{t('class.cardText', { name: teacher.name })}</Txt>
               </View>
               <View style={{ alignSelf: 'center' }}><Icon name="arrow-right" color={c.goldBright} /></View>
             </Blueprint>

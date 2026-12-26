@@ -1,29 +1,34 @@
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Keyboard, ScrollView, TextInput, View, useWindowDimensions, type ScrollViewInstance, type TextInputInstance } from 'react-native';
 
 import { getSubject, getTeacher, teachers, type TeacherId } from '@/content';
+import { s } from '@/content/build';
 import { hasAccess } from '@/domain/packages';
 import { Blocks } from '@/features/tutor/Blocks';
-import { useTutor } from '@/features/tutor/useTutor';
-import { ScenePlayer } from '@/features/learn/ScenePlayer';
+import { LessonBar } from '@/features/tutor/LessonBar';
+import { useClassroom } from '@/features/tutor/useClassroom';
 import { useT, type Key } from '@/i18n';
 import { useListen } from '@/services/listen';
 import { stopVoice, useVoice } from '@/services/voice';
 import { useMe, useStore, visibleTopics } from '@/store';
 import { TeacherLive, useClock } from '@/teachers/TeacherLive';
 import { c, font, radius } from '@/theme/tokens';
-import { BoardPicture } from '@/ui/Board';
+import { LiveBoard } from '@/ui/Board';
 import { Blueprint } from '@/ui/brand';
 import { Appear, Btn, Chip, Icon, IconBtn, Row, Sheet, Tag, Tap, Txt, useWide } from '@/ui/kit';
 import { useKeyboardUp } from '@/ui/keyboard';
 import { LessonVideo } from '@/ui/LessonVideo';
+import { BOARD } from '@/visuals/Visual';
 import type { VisualSpec } from '@/visuals/types';
 
 /** Older messages stay in history behind a button so long chats open fast. */
 const SHOWN = 16;
 
-type Mode = 'board' | 'lesson' | 'video';
+/** Quick interruptions while the lesson is running. */
+const LESSON_CHIPS = [s('Neden böyle yapıyoruz? | Why do we do it this way?'), s('Anlamadım, başka türlü anlatır mısın? | I did not understand, can you explain it differently?'), s('Bana benzer bir soru sor. | Ask me a similar question.')];
+
+type Mode = 'class' | 'video';
 
 export default function TutorScreen() {
   const p = useLocalSearchParams<{ id: string; topic?: string }>();
@@ -37,14 +42,15 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
   const short = useWindowDimensions().height < 760;
   const me = useMe();
   const teacher = getTeacher(id);
-  const { messages, topicId, busy, ask, answer, clear, speak } = useTutor(id, topicParam);
   const voice = useVoice();
   const purchases = useStore((s) => s.purchases);
   const hidden = useStore((s) => s.hiddenTopics);
   const studentId = me?.childId ?? me?.id ?? '';
   const topics = visibleTopics(hidden).filter((x) => teacher.subjects.includes(x.subjectId) && (me?.role !== 'student' || hasAccess(x, purchases, studentId)));
-  const topic = topics.find((x) => x.id === topicId) ?? topics[0];
-  const [mode, setMode] = useState<Mode>('board');
+  const room = useClassroom(id, topicParam, topics, me);
+  const { messages, topic, ask, answer, speak, state, last } = room;
+  const busy = state.phase === 'thinking';
+  const [mode, setMode] = useState<Mode>('class');
   const [pinned, setPinned] = useState<{ after: number; spec: VisualSpec } | null>(null);
   const [closed, setFolded] = useState(false);
   const typing = useKeyboardUp();
@@ -58,15 +64,21 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
   const tops = useRef<Record<string, number>>({});
   const input = useRef<TextInputInstance>(null);
   const mic = useListen(lang, (text) => void ask(text));
-  const { drop } = mic;
+  const { drop, listening } = mic;
   useFocusEffect(useCallback(() => drop, [drop]));
+  // The microphone may close without a question: silence, refusal or an error.
+  const { silent, listen } = room;
+  useEffect(() => {
+    if (listening) listen();
+    else silent();
+  }, [listening, listen, silent]);
 
-  const last = [...messages].reverse().find((m) => m.from === 'teacher');
-  const drawn = last?.blocks?.find((b) => b.t === 'visual');
-  const spec = pinned && pinned.after === messages.length ? pinned.spec : drawn?.t === 'visual' ? drawn.spec : topic?.scenes[0].visual;
-  const speaking = !!voice.id?.startsWith(`${id}-m`);
+  const pin = pinned && pinned.after === messages.length && !room.inLesson ? pinned.spec : null;
+  const board = pin ? { spec: pin, from: 0, to: 1 } : room.board;
+  const speaking = !!voice.id?.startsWith(`${id}-`);
   const micMsg: Key | null = mic.error ? `tutor.mic.${mic.error}` : tip;
 
+  const chips = (state.started && state.phase !== 'offer' ? LESSON_CHIPS : last?.suggestions) ?? [];
   const shown = older ? messages : messages.slice(-SHOWN);
   /** Keep the question on top and its answer right below it, instead of jumping to the end of a long answer. */
   const follow = () => {
@@ -82,7 +94,7 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
     const q = draft;
     setDraft('');
     setTip(null);
-    setMode('board');
+    setMode('class');
     void ask(q);
   };
   const talk = () => {
@@ -92,7 +104,7 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
       input.current?.focus();
       return;
     }
-    stopVoice();
+    room.pause();
     setTip(null);
     void mic.start();
   };
@@ -117,43 +129,43 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
       {(wide || !folded) && (
         <>
           <View style={{ flexDirection: 'row', gap: 6 }}>
-            {([['board', 'tutor.board', 'draw'], ['lesson', 'tutor.lesson', 'account-voice'], ['video', 'tutor.video', 'play-circle-outline']] as const).map(([m, key, icon]) => (
-              <Tap key={m} accessibilityRole="tab" accessibilityState={{ selected: mode === m }} label={t(key)} onPress={() => { stopVoice(); setMode(m); }} style={{ flexDirection: 'row', gap: 6, alignItems: 'center', minHeight: 40, paddingHorizontal: 12, borderRadius: radius.pill, backgroundColor: mode === m ? c.goldBright : 'rgba(255,255,255,0.1)' }}>
+            {([['class', 'tutor.class', 'google-classroom'], ['video', 'tutor.video', 'play-circle-outline']] as const).map(([m, key, icon]) => (
+              <Tap key={m} accessibilityRole="tab" accessibilityState={{ selected: mode === m }} label={t(key)} onPress={() => { room.pause(); setMode(m); }} style={{ flexDirection: 'row', gap: 6, alignItems: 'center', minHeight: 40, paddingHorizontal: 12, borderRadius: radius.pill, backgroundColor: mode === m ? c.goldBright : 'rgba(255,255,255,0.1)' }}>
                 <Icon name={icon} size={18} color={mode === m ? c.deep : c.white} />
                 <Txt v="label" color={mode === m ? c.deep : c.white}>{t(key)}</Txt>
               </Tap>
             ))}
           </View>
-          {mode === 'board' && spec && (
+          {mode === 'class' && (
             <View style={wide ? { flex: 1, justifyContent: 'center' } : undefined}>
               <View style={{ backgroundColor: 'rgba(6,33,59,0.55)', borderRadius: radius.l, borderWidth: 1, borderColor: c.navyLine, marginRight: size * (wide ? 0.78 : 0.74) }}>
-                <BoardPicture key={JSON.stringify(spec)} spec={spec} bare ms={4200} />
+                <View style={{ width: '100%', aspectRatio: BOARD.w / BOARD.h }}>{board.spec && <LiveBoard key={JSON.stringify(board.spec)} spec={board.spec} from={board.from} to={board.to} />}</View>
               </View>
               <View pointerEvents="none" style={{ position: 'absolute', right: wide ? -8 : -10, bottom: wide ? '14%' : -8 }}>
                 <TeacherLive id={id} size={size} pointing={speaking} mood={busy ? 'think' : mic.listening ? 'listen' : 'idle'} />
               </View>
             </View>
           )}
-          {mode === 'lesson' && topic && <ScenePlayer key={topic.id} topic={topic} />}
-          {mode === 'video' && topic && <LessonVideo topic={topic} onWatched={() => me?.role === 'student' && useStore.getState().markWatched(me.id, topic.id)} />}
-          {mode === 'board' && wide && (
+          {mode === 'video' && <LessonVideo topic={topic} onWatched={() => me?.role === 'student' && useStore.getState().markWatched(me.id, topic.id)} />}
+          {mode === 'class' && wide && (
             <View accessibilityLiveRegion="polite" style={{ minHeight: 48, justifyContent: 'center', backgroundColor: 'rgba(6,33,59,0.7)', borderRadius: radius.m, paddingHorizontal: 14, paddingVertical: 8 }}>
               <Txt v="small" color={c.white} center lines={3}>{(speaking ? voice.caption : '').replace(/[{}]/g, '') || t('tutor.demoText')}</Txt>
             </View>
           )}
         </>
       )}
-      {!wide && speaking && mode === 'board' && !folded ? (
+      {!wide && speaking && mode === 'class' && !folded ? (
         <View accessibilityLiveRegion="polite" style={{ height: 46, justifyContent: 'center' }}>
           <Txt v="small" color={c.white} lines={2}>{voice.caption.replace(/[{}]/g, '')}</Txt>
         </View>
-      ) : topic && (
+      ) : (
         <Tap onPress={() => setPicker(true)} label={`${t('tutor.topic')}: ${l(topic.title)}. ${t('tutor.change')}`} style={{ flexDirection: 'row', gap: 8, alignItems: 'center', height: 46 }}>
           <Icon name="bookmark-outline" size={19} color={c.goldBright} />
           <Txt v="label" color={c.white} lines={1} style={{ flexShrink: 1 }}>{l(topic.title)}</Txt>
           <Txt v="label" color={c.goldBright}>{t('tutor.change')}</Txt>
         </Tap>
       )}
+      {mode === 'class' && <LessonBar room={room} />}
     </Blueprint>
   );
 
@@ -169,9 +181,9 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
               </View>
             ) : (
               <View style={{ width: '94%', maxWidth: 620, backgroundColor: c.white, borderWidth: 1, borderColor: c.line, borderRadius: radius.l, borderBottomLeftRadius: 5, padding: 15, gap: 8 }}>
-                <Blocks blocks={m.blocks ?? []} pick={m.pick} onPick={(b, i) => answer(m.id, b.q, i)} onBoard={(b) => { setPinned({ after: messages.length, spec: b.spec }); setMode('board'); setFolded(false); }} />
+                <Blocks blocks={m.blocks ?? []} pick={m.pick} onPick={(b, i) => answer(m.id, b.q, i)} onBoard={(b) => { setPinned({ after: messages.length, spec: b.spec }); setMode('class'); setFolded(false); }} />
                 {m.say && (
-                  <Tap label={t(voice.id === `${id}-${m.id}` ? 'tutor.stop' : 'tutor.listen')} onPress={() => (voice.id === `${id}-${m.id}` ? stopVoice() : speak(m.id, m.say!, true))} style={{ flexDirection: 'row', gap: 7, alignItems: 'center', alignSelf: 'flex-start', minHeight: 44 }}>
+                  <Tap label={t(voice.id === `${id}-${m.id}` ? 'tutor.stop' : 'tutor.listen')} onPress={() => { if (voice.id === `${id}-${m.id}`) return stopVoice(); room.pause(); speak(m.id, m.say!); }} style={{ flexDirection: 'row', gap: 7, alignItems: 'center', alignSelf: 'flex-start', minHeight: 44 }}>
                     <Icon name={voice.id === `${id}-${m.id}` ? 'stop-circle-outline' : 'volume-high'} size={20} color={c.goldInk} />
                     <Txt v="label" color={c.goldInk}>{t(voice.id === `${id}-${m.id}` ? 'tutor.stop' : 'tutor.listen')}</Txt>
                   </Tap>
@@ -183,9 +195,9 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
         {busy && <Thinking name={teacher.name} />}
       </ScrollView>
       <View style={{ borderTopWidth: 1, borderTopColor: c.line, backgroundColor: c.white, paddingVertical: 9, gap: 8 }}>
-        {!!last?.suggestions?.length && !busy && (
+        {!!chips.length && !busy && (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 8, paddingHorizontal: 14 }}>
-            {last.suggestions.map((x) => <Chip key={x.en} text={l(x)} onPress={() => { setMode('board'); void ask(l(x)); }} />)}
+            {chips.map((x) => <Chip key={x.en} text={l(x)} onPress={() => { setMode('class'); void ask(l(x)); }} />)}
           </ScrollView>
         )}
         {micMsg && (
@@ -203,6 +215,7 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
             value={mic.listening ? mic.partial : draft}
             editable={!mic.listening}
             onChangeText={setDraft}
+            onFocus={room.pause}
             onSubmitEditing={submit}
             returnKeyType="send"
             submitBehavior="submit"
@@ -223,10 +236,10 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
       <Sheet open={picker} onClose={() => setPicker(false)} title={t('tutor.change')}>
         <View>
           {topics.map((x, i) => (
-            <Row key={x.id} last={i === topics.length - 1} title={l(x.title)} sub={l(getSubject(x.subjectId).title)} left={<Icon name={getSubject(x.subjectId).icon} color={getSubject(x.subjectId).color} />} onPress={() => { setPicker(false); void ask(lang === 'tr' ? `${x.title.tr} konusunu anlat` : `Explain ${x.title.en}`); }} />
+            <Row key={x.id} last={i === topics.length - 1} title={l(x.title)} sub={l(getSubject(x.subjectId).title)} left={<Icon name={getSubject(x.subjectId).icon} color={getSubject(x.subjectId).color} />} onPress={() => { setPicker(false); setMode('class'); room.open(x.id); }} />
           ))}
         </View>
-        <Tap onPress={() => { setPicker(false); clear(); }} label={t('tutor.clear')} style={{ flexDirection: 'row', gap: 8, alignItems: 'center', minHeight: 44 }}>
+        <Tap onPress={() => { setPicker(false); room.open(null); }} label={t('tutor.clear')} style={{ flexDirection: 'row', gap: 8, alignItems: 'center', minHeight: 44 }}>
           <Icon name="broom" size={20} color={c.bad} />
           <Txt v="label" color={c.bad}>{t('tutor.clear')}</Txt>
         </Tap>
