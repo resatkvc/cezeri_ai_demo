@@ -110,7 +110,7 @@ export default function Lesson() {
             </Card>
           )}
           <Tap onPress={() => { stopVoice(); router.push(`/tutor/${teacher.id}?topic=${topic.id}`); }} label={t('class.card')} style={{ borderRadius: radius.l, overflow: 'hidden' }}>
-            <Blueprint animate={false} style={{ flexDirection: 'row', alignItems: 'flex-end', paddingRight: 16 }}>
+            <Blueprint style={{ flexDirection: 'row', alignItems: 'flex-end', paddingRight: 16 }}>
               <Portrait id={teacher.id} size={122} />
               <View style={{ flex: 1, gap: 4, paddingVertical: 18 }}>
                 <Txt v="h3" color={c.white}>{t('class.card')}</Txt>

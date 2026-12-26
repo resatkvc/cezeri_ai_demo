@@ -26,7 +26,7 @@ export default function Forgot() {
   };
   const back = () => (router.canGoBack() ? router.back() : router.replace('/login'));
   return (
-    <Blueprint style={{ flex: 1 }}>
+    <Blueprint gears style={{ flex: 1 }}>
       <KeyboardRoom style={{ flex: 1 }}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 20, paddingTop: inset.top + 20 }}>
         <View style={{ width: '100%', maxWidth: 460, alignSelf: 'center', gap: 24 }}>

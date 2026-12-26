@@ -24,3 +24,11 @@ it('uses only icons that exist', () => {
   const missing = [...names].filter((n) => !(n in glyphs) && !values.includes(n));
   expect(missing).toEqual([]);
 });
+
+it('finds an outline twin for every tab that is not selected', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'shell.tsx'), 'utf8');
+  const solid = src.match(/SOLID_ONLY = new Set\(\[(.*?)\]\)/)![1];
+  const tabs = [...src.matchAll(/main: \[(.*)\]/g)].flatMap((m) => [...m[1].matchAll(/icon: '([a-z-]+)'/g)].map((x) => x[1]));
+  expect(tabs.length).toBeGreaterThan(15);
+  expect(tabs.filter((n) => !solid.includes(`'${n}'`) && !(`${n}-outline` in glyphs))).toEqual([]);
+});

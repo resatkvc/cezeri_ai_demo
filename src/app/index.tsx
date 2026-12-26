@@ -48,7 +48,7 @@ export default function Splash() {
 
   return (
     <Pressable accessibilityLabel={`Cezeri AI. ${t('skip')}`} onPress={leave} style={{ flex: 1 }}>
-      <Blueprint style={{ flex: 1, backgroundColor: c.deep, alignItems: 'center', justifyContent: 'center' }}>
+      <Blueprint gears style={{ flex: 1, backgroundColor: c.deep, alignItems: 'center', justifyContent: 'center' }}>
         <View style={{ width: S, height: S }}>
           <Animated.View style={[StyleSheet.absoluteFill, ripple]}>
             <Svg width={S} height={S} viewBox="0 0 100 100">
