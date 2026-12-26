@@ -66,7 +66,8 @@ Sıra: #32 hafıza · #33, #36 ders akışı · #35, #37 sınıf, kamera ve ses 
 | #32, #33, #35, #36, #37 | Bitti (PR #45, #46, #47): duran ve süren ders, 3D sınıf, yönlendirilen kamera, tahtada soru |
 | #38 kesirler dersi | Bitti: `src/services/ai/lesson.ts` içindeki `fractions`. Derste en az iki soru cevaplanırsa sonuç gelişime, öğretmene ve veliye işlenir |
 | #34 3D öğretmenler | Bitti: `src/teachers/` (`StageTeacher` sınıfta, `Portrait` kartlarda). Ses, öğretmenin cinsiyetine göre `src/domain/voices.ts` ile seçilir; erkek sesi yoksa ton düşürülür |
-| #39, #40; #44; #41; #42; #43 | Sırada |
+| #44 fotoğraftan soru | Bitti: `src/features/photo/`, kurallar `src/domain/photoText.ts`. Okuyucu tek bir gizli web sayfasıdır (web'de iframe, telefonda WebView), bu yüzden Expo Go'da da çalışır. Basılı örnekler: `docs/kamera-ornek-sorular.pdf` |
+| #39, #40; #41; #42; #43 | Sırada |
 
 Yerel araçlar `.local-tools/` klasöründe (git dışında): `pr.sh`, `gh`, Chrome senaryoları `e2e/` (`BASE=http://localhost:8081 node flag.mjs 1280 800 f`), Android betikleri.
 

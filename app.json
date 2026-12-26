@@ -48,7 +48,15 @@
           "speechRecognitionPermission": "Sorunu yazıya çevirmek için kullanılır. / Used to turn your question into text."
         }
       ],
-      "expo-image"
+      "expo-image",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Sorunun fotoğrafını çekebilmen için kamera kullanılır. / The camera lets you photograph a question.",
+          "photosPermission": "Bir soru fotoğrafı seçebilmen için kullanılır. / Used to choose a photo of a question.",
+          "microphonePermission": "Öğretmene sesli soru sorabilmen için mikrofon kullanılır. / The microphone lets you ask your teacher questions by voice."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": false
