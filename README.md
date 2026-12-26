@@ -35,9 +35,12 @@ npm run android    # Android emülatörü (Expo Go)
 
 ### Web sürümünü paylaşma
 
-`npm run build:web` komutunun ürettiği `dist/` klasörü (yaklaşık 110 MB) herhangi bir statik barındırma hizmetine yüklenebilir. Hizmet, bulunamayan adresleri `index.html` dosyasına yönlendirmelidir; yoksa iç sayfalar yenilendiğinde açılmaz. Sayfa arama motorlarına kapalıdır (`noindex`), telefonda ana ekrana eklenebilir.
+| Komut | Ne yapar |
+|---|---|
+| `npm run web:open` | Web sürümünü derler ve Expo Hosting'de açar (yaklaşık 2 dakika) |
+| `npm run web:close` | Demoyu kapatır; bağlantıda "Lütfen geliştirici ile görüşün" yazar (birkaç saniye) |
 
-Yayına almak ürün sahibinin onayına bağlıdır.
+Adres hep aynıdır: https://cezeri-ai-demo.expo.app. Bağlantıyı bilen herkes sayfayı görür, girmek için hesap bilgisi gerekir ([docs/GIRIS_BILGILERI.md](docs/GIRIS_BILGILERI.md)). Sayfa arama motorlarına kapalıdır (`noindex`). Değişikliğin herkese ulaşması bir iki dakika sürebilir. Komutlar için bilgisayarda Expo hesabına giriş yapılmış olmalıdır (`npx expo login`).
 
 ## Demo hesapları
 
