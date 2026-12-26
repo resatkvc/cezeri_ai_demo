@@ -1,7 +1,7 @@
 # Proje hafızası
 
 ## Durum
-Cezeri AI v.01 (0.1.0) tamamlandı ve `v.01` etiketiyle işaretlendi (26 Aralık 2026). Repo: https://github.com/resatkvc/cezeri_ai_demo (public, ürün sahibi tarafından açıldı). GitHub Actions kullanılmıyor.
+Cezeri AI v.01 (0.1.0) tamamlandı (26 Aralık 2026). Smart Classroom turu da aynı sürüme eklendi; `v.01` etiketi bu turdan önceki commit'i gösterir, taşımak ürün sahibinin onayını bekliyor. Repo: https://github.com/resatkvc/cezeri_ai_demo (public, ürün sahibi tarafından açıldı). GitHub Actions kullanılmıyor.
 
 ## Kararlar
 | Konu | Karar | Neden |
@@ -32,15 +32,21 @@ Cezeri AI v.01 (0.1.0) tamamlandı ve `v.01` etiketiyle işaretlendi (26 Aralık
 ## Issue ve PR listesi
 #1 temel · #2 marka ve kabuk · #3 giriş · #4 dil · #5 veri · #6 içerik · #7 video · #8 AI öğretmen · #9 öğrenci · #10 öğretmen · #11 veli · #12 yönetim · #13 market · #14 kalite ve sürüm · #22 rol değişimi · #26 öğretmen renkleri · #29 Android klavyesi
 
-PR'lar #15 ile #31 arasında; her biri ilgili issue'yu kapatır. Teknoloji kararları PR #19, dil ayarı PR #20, README ve demo rehberi PR #28, Android düzeltmeleri PR #30.
+Smart Classroom turunun issue ve PR'ları aşağıdaki ilerleme tablosundadır.
 
-## Doğrulama (26 Aralık 2026)
+İlk turun PR'ları #15 ile #31 arasında; her biri ilgili issue'yu kapatır. Teknoloji kararları PR #19, dil ayarı PR #20, README ve demo rehberi PR #28, Android düzeltmeleri PR #30.
+
+## Doğrulama (26 Aralık 2026, Smart Classroom sonrası)
 | Alan | Yapılan | Yapılmayan |
 |---|---|---|
-| Kod | TypeScript, ESLint, 92 Jest testi, web derlemesi | |
-| Web (Chrome) | Dört rolün ekranları 390 ve 1280+ px, TR ve EN; DEMO_GUIDE akışı üretim derlemesinde | Safari, Firefox |
-| Android | Release APK, emülatörde gerçek dokunuş: AI öğretmen, klavye, video, PDF, mikrofon izni ve reddi, roller, dil | Gerçek cihaz, gerçek konuşmayla ses tanıma |
-| iOS | iPhone 17 simülatöründe Expo Go ile dört rolün ekranları | Dokunuş, klavye, video, PDF, mikrofon, gerçek cihaz |
+| Kod | TypeScript, ESLint, 120 Jest testi, web derlemesi | |
+| Web (Chrome) | Üretim derlemesinde DEMO_GUIDE akışı 390 ve 1366 px; kesirler dersi baştan sona, TR ve EN; fotoğraf örnekleri TR ve EN | Firefox, masaüstü Safari |
+| iPhone Safari (simülatör) | Giriş, ders, video | Gerçek cihaz |
+| iPhone 17 simülatörü, Expo Go | Gerçek dokunuşla: dört rol, giriş formu, sesli ders, yazılı soru, video, PDF, ödev verme ve çözme, mesaj, simüle satın alma | Gerçek iPhone; mikrofon (Expo Go'da yok) |
+| Android emülatörü, release APK | Tanıtım, giriş, sesli ders, yazılı soru, örnek fotoğraf okuma, kameranın ve mikrofonun açılması, video, PDF, dört rolün ana sayfası, İngilizce ders | Gerçek cihaz |
+| Her yerde | | Kamerayla çekilmiş gerçek fotoğraf, gerçek konuşmayla ses tanıma |
+
+Android'de örnek fotoğraf 4 çekirdekli emülatörde 1,3 saniyede, tek çekirdeklide yaklaşık 9 saniyede okundu. Maestro ekranda animasyon varken bekler; süreyi onunla ölçme.
 
 ## Android APK'yı yeniden üretme
 `npx expo prebuild -p android`, ardından `android/` içinde `./gradlew assembleRelease`. Projenin yolunda boşluk olmamalı; kopyası boşluksuz bir klasörde derlenir. `android/` ve `release/` git dışındadır. Demo APK'sı `release/` klasöründedir ve debug anahtarıyla imzalıdır; mağazaya yüklenemez.
@@ -73,12 +79,14 @@ Sıra: #32 hafıza · #33, #36 ders akışı · #35, #37 sınıf, kamera ve ses 
 | Kayıtlı öğretmen sesleri (#53) | Bitti: 1.948 cümle, 23 MB, konuşma tanımayla örneklenerek denetlendi |
 | #41 iPhone | Bitti (PR #55): iPhone 17 simülatöründe gerçek dokunuşla (Maestro). Fiziksel iPhone denenmedi |
 | #42 web hazırlığı | Hazır: `public/` (sayfa kabuğu, simge, `noindex`), iPhone Safari ve Chrome'da denendi. Yayın adresi için onay bekliyor; önerilen: Expo Hosting (ürün sahibinin Expo hesabı, GitHub Actions gerekmez) |
-| #43 | Sırada |
+| Android'de örnek fotoğraf (#58) | Bitti (PR #59): yüklenen uygulamada paketteki resim dosya değil kaynaktır, önce dosyaya kopyalanır (`bundledDataUrl`). Gizli sayfada `toBlob` ve `img.decode()` kullanılmaz, Android bunları erteler |
+| #43 son kontrol | Bitti: doğrulama tablosu yukarıda; iki tablodaki bölünen İngilizce başlıklar düzeltildi |
 
-Yerel araçlar `.local-tools/` klasöründe (git dışında): `pr.sh`, `gh`, Chrome senaryoları `e2e/` (`BASE=http://localhost:8081 node flag.mjs 1280 800 f`), Android betikleri.
+Yerel araçlar `.local-tools/` klasöründe (git dışında): `pr.sh`, `gh`, Chrome senaryoları `e2e/` (`BASE=http://localhost:8081 node flag.mjs 1280 800 f`), telefon akışları `maestro/`, eski Android betikleri.
 
 ## Sonraki adımlar
-1. Sunum yapılacak telefonlarda DEMO_GUIDE'ı bir kez oynat (özellikle iPhone).
-2. Okuldan logo ve marka kullanım izni; sonra `npm run brand:official`.
-3. Repo görünürlüğü kararı (ürün sahibi).
-4. Demo sonrası: gerçek backend ve model bağlantısı için kapsam (`src/services`).
+1. Sunum yapılacak telefonlarda DEMO_GUIDE'ı bir kez oynat (özellikle iPhone), kamerayla gerçek bir soru çek ve mikrofona konuş.
+2. Web yayını (#42): adres ve herkese açık bağlantı için ürün sahibinin onayı.
+3. Okuldan logo ve marka kullanım izni; sonra `npm run brand:official`.
+4. Repo görünürlüğü kararı (ürün sahibi).
+5. Demo sonrası: gerçek backend ve model bağlantısı için kapsam (`src/services`).
