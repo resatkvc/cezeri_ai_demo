@@ -740,14 +740,15 @@ export function Visual({ spec, t, lang }: Props) {
         <G>
           {spec.lines.map((l, i) => {
             const k = seg(t, (i * 0.8) / n, (i * 0.8) / n + 0.15);
-            const w = Math.min(480, l.text.length * 12.2 + 44);
+            const text = typeof l.text === 'string' ? l.text : l.text[lang];
+            const w = Math.min(480, text.length * 12.2 + 44);
             const x = l.me ? 600 - w : 40;
             const y = 180 + (i - (n - 1) / 2) * gap;
             return (
               <G key={i} opacity={k}>
                 <Rect x={x} y={y - 27 + (1 - k) * 14} width={w} height={54} rx={18} fill={l.me ? P.gold : P.panel} />
                 <T x={x + w / 2} y={y + (1 - k) * 14} size={23} fill={l.me ? P.deep : P.cream}>
-                  {l.text}
+                  {text}
                 </T>
               </G>
             );
