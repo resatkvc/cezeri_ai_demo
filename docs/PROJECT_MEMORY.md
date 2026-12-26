@@ -60,6 +60,15 @@ Talimat: `docs/ENHANCEMENT_BRIEF.md`. Sürüm v.01 olarak kalır.
 
 Sıra: #32 hafıza · #33, #36 ders akışı · #35, #37 sınıf, kamera ve ses eşleşmesi · #38 kesirler dersi · #44 fotoğraf · #34 3D öğretmen · #39, #40 görsel yenileme ve videolar · #41 iPhone · #42 web · #43 son kontrol
 
+### İlerleme
+| İş | Durum |
+|---|---|
+| #32, #33, #35, #36, #37 | Bitti (PR #45, #46, #47): duran ve süren ders, 3D sınıf, yönlendirilen kamera, tahtada soru |
+| #38 kesirler dersi | Bitti: `src/services/ai/lesson.ts` içindeki `fractions`. Derste en az iki soru cevaplanırsa sonuç gelişime, öğretmene ve veliye işlenir |
+| #34 → #39, #40; #44; #41; #42; #43 | Sırada |
+
+Yerel araçlar `.local-tools/` klasöründe (git dışında): `pr.sh`, `gh`, Chrome senaryoları `e2e/` (`BASE=http://localhost:8081 node flag.mjs 1280 800 f`), Android betikleri.
+
 ## Sonraki adımlar
 1. Sunum yapılacak telefonlarda DEMO_GUIDE'ı bir kez oynat (özellikle iPhone).
 2. Okuldan logo ve marka kullanım izni; sonra `npm run brand:official`.

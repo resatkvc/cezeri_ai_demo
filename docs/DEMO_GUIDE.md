@@ -16,9 +16,10 @@ Süre: 8 dakika. Tek bir hikâye anlatılır: **Elif yüzdelerde zorlanıyor; ok
 | 0:00 | Açılış | Su damlası logoyu tamamlasın | "Cezerî sekiz yüz yıl önce su saatleri yaptı. Biz onun merakını bugünün sınıfına taşıdık." |
 | 0:30 | Giriş | Yöntemleri gösterin, **Öğrenci** kartına basın | "Öğrenci numarası, e-posta, telefon ve Google. Demoda hepsi simülasyon." |
 | 0:50 | Öğrenci ana sayfa | Su saatini ve günlük planı gösterin | "Plan, Elif'in sonuçlarından kendiliğinden oluşuyor. Her adım saati dolduruyor." |
-| 1:20 | AI Öğretmen → **Mizan** | `3/4 + 1/6 kaç eder?` yazın | "Yalnızca cevabı söylemiyor, tahtada gösterip adım adım anlatıyor." |
-| 2:10 | Mizan | **Daha basit anlatır mısın?**, sonra **Bana benzer bir soru sor.** Bilerek yanlış işaretleyin | "Yanlışta da adımları gösteriyor." |
-| 2:50 | Mizan → **Sesli anlatım** | Bir sahne oynatın, **EN** düğmesine basın | "Arayüz, ders, soru ve ses aynı anda İngilizce oluyor." Sonra **TR**'ye dönün |
+| 1:20 | AI Öğretmen → **Mizan** → **Derse başla** | Konu: Kesirlerle Toplama ve Çıkarma. Elif'i ismiyle karşılamasını ve pizzaları izletin | "Mizan bir video değil; dersi Elif'e anlatıyor." |
+| 1:50 | Mizan | Ders sürerken `Paydaları neden eşitliyoruz?` yazın veya mikrofona sorun. Tahtadaki soruyu doğru cevaplayın | "Ders durdu, soruyu pizzayla açıkladı, anladığını ölçtü ve kaldığı yerden sürdü." |
+| 2:30 | Mizan | `3/4 + 1/6 kaç eder?` yazın, sonra **Anlamadım, başka türlü anlatır mısın?** | "Hazır cevap değil: işlemi gerçekten çözüyor, anlaşılmazsa başka bir örnek buluyor." |
+| 3:00 | Mizan | **Anladım, devam edelim**, sonra **EN** düğmesine basın | "Arayüz, ders, soru ve ses aynı anda İngilizce oluyor." Sonra **TR**'ye dönün |
 | 3:20 | Rol değiştir → **Öğretmen** | Konu haritasını gösterin | "Öğretmen kimin nerede takıldığını tek bakışta görüyor." |
 | 3:50 | **Soru ve sınav üret** | Konu: Yüzdeler, 3 soru, **Soruları hazırla**, **Sınıfa ver**, **6-A sınıfına gönder** | "Ödev birkaç saniyede hazır; istediği soruyu düzenleyebiliyor." |
 | 4:40 | Rol değiştir → **Öğrenci** → **Görevler** | Yeni ödevi çözün | "Elif'e hemen ulaştı." |

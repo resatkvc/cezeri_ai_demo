@@ -43,6 +43,8 @@ export function useClassroom(id: TeacherId, topicParam: string | undefined, topi
   const beat = beats[Math.min(st.beat, beats.length - 1)];
   const lines = useMemo(() => sentences(l(beat.say)), [beat, l]);
   const alive = useRef(true);
+  /** Questions of this lesson the student has answered. */
+  const given = useRef<{ q: GenQuestion; pick: number }[]>([]);
   const last = [...messages].reverse().find((m) => m.from === 'teacher');
 
   const push = useCallback((r: Reply): ChatMessage => {
@@ -112,7 +114,12 @@ export function useClassroom(id: TeacherId, topicParam: string | undefined, topi
     if (phase !== 'done' || !student) return;
     store.markWatched(student, topic.id);
     store.togglePlan(today(), `v-${topic.id}`, true);
-  }, [started, phase, at, key, student, topic.id]);
+    // One question says little; two or more count as a result for the teacher and the family.
+    const mine = given.current.filter((x) => x.q.topicId === topic.id);
+    given.current = [];
+    if (mine.length < 2) return;
+    store.submitQuiz({ studentId: student, topicId: topic.id, questions: mine.map((x) => x.q), picks: mine.map((x) => x.pick), title: { tr: `${topic.title.tr}: ders soruları`, en: `${topic.title.en}: lesson questions` } });
+  }, [started, phase, at, key, student, topic]);
 
   // Another screen may cover this one while it stays mounted.
   useFocusEffect(useCallback(() => {
@@ -143,6 +150,7 @@ export function useClassroom(id: TeacherId, topicParam: string | undefined, topi
   const answer = useCallback((msgId: string, q: GenQuestion, pick: number) => {
     stopVoice();
     useStore.getState().patchChat(id, (c) => ({ ...c, messages: c.messages.map((m) => (m.id === msgId ? { ...m, pick } : m)) }));
+    given.current.push({ q, pick });
     push(judge(q, pick));
     send({ t: 'pick', id: msgId, ok: pick === q.answer });
   }, [id, push]);
@@ -153,6 +161,7 @@ export function useClassroom(id: TeacherId, topicParam: string | undefined, topi
     stopVoice();
     context();
     setLocked(topic.id);
+    given.current = [];
     send({ t: 'start', beat: Math.min(from, beats.length - 1) });
   }, [beats.length, context, topic.id]);
   const resume = useCallback(() => {
@@ -181,9 +190,12 @@ export function useClassroom(id: TeacherId, topicParam: string | undefined, topi
 
   const drawn = last?.blocks?.find((b) => b.t === 'visual');
   const inLesson = teaching || st.phase === 'paused' || st.phase === 'done' || (st.phase === 'checking' && st.own) || (st.phase === 'listening' && st.started);
+  // A question keeps the picture of the part before it.
+  const shown = beat.visual ? beat : beats[Math.max(0, st.beat - 1)];
+  const upTo = (k: number) => (shown.from ?? 0) + ((shown.to ?? 1) - (shown.from ?? 0)) * (shown === beat ? k / lines.length : 1);
   const board: BoardState = inLesson
-    ? { spec: beat.visual ?? beats[Math.max(0, st.beat - 1)].visual, from: st.phase === 'teaching' || st.phase === 'paused' ? line / lines.length : 1, to: st.phase === 'teaching' ? (line + 1) / lines.length : st.phase === 'paused' ? line / lines.length : 1 }
-    : { spec: drawn?.t === 'visual' ? drawn.spec : beat.visual, from: 0, to: 1 };
+    ? { spec: shown.visual, from: upTo(teaching || st.phase === 'paused' ? line : lines.length), to: upTo(st.phase === 'paused' ? line : teaching ? line + 1 : lines.length) }
+    : { spec: drawn?.t === 'visual' ? drawn.spec : shown.visual, from: 0, to: 1 };
   const asked = st.phase === 'checking' ? messages.find((m) => m.id === st.ask)?.blocks?.find((b) => b.t === 'quiz') : undefined;
   const question = asked?.t === 'quiz' && st.ask ? { id: st.ask, q: asked.q } : null;
 
