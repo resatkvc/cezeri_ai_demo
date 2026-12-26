@@ -2,7 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 
 import { DAY, dayKey } from '@/domain/analytics';
-import { packages } from '@/domain/packages';
+import { packages, toEuro } from '@/domain/packages';
 import { demoRevenue, revenueByMonth, subscriptions } from '@/domain/revenue';
 import type { AiFeature } from '@/domain/types';
 import { useNow } from '@/features/insight/useLearner';
@@ -21,16 +21,16 @@ export default function Reports() {
   const now = useNow();
   const { purchases, aiUsage, users } = useStore();
   const months = revenueByMonth(purchases, now);
+  const bars = months.map((m) => ({ id: String(m.at), label: new Date(m.at).toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-GB', { month: 'short' }), value: lang === 'tr' ? m.value : toEuro(m.value) }));
   const subs = subscriptions(purchases);
   const total = subs.reduce((n, x) => n + x.count, 0);
-  const month = (at: number) => new Date(at).toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-GB', { month: 'short' });
   const days = Array.from({ length: 7 }, (_, i) => dayKey(now - i * DAY));
   const ai = FEATURES.map((f) => ({ id: f, label: t(`ai.${f}`), value: days.reduce((n, d) => n + (aiUsage[d]?.[f] ?? 0), 0), color: '#1F6FB2' }));
   const facts: [string, string][] = [[t('rp.month'), money(months[5].value)], [t('rp.subs'), num(total)], [t('rp.demo'), money(demoRevenue(purchases))]];
   const lines = () => [
     `${t('rp.file')} (${t('rp.sample')})`, date(now), '',
     ...facts.map(([k, v]) => `${k}: ${v}`), '',
-    t('rp.revenue'), ...months.map((m) => `- ${month(m.at)}: ${num(m.value)}`), '',
+    t('rp.revenue'), ...bars.map((m) => `- ${m.label}: ${num(m.value)}`), '',
     t('rp.byPack'), ...subs.map((x) => `- ${l(x.p.title)}: ${x.count}`), '',
     t('rp.ai'), ...ai.map((x) => `- ${x.label}: ${x.value}`),
   ].join('\n');
@@ -50,7 +50,7 @@ export default function Reports() {
       <Cols>
         <Card style={{ gap: 14 }}>
           <Txt v="h2">{t('rp.revenue')}</Txt>
-          <Columns rows={months.map((m) => ({ id: String(m.at), label: month(m.at), value: m.value }))} format={num} height={170} />
+          <Columns rows={bars} format={num} height={170} />
         </Card>
         <Card style={{ gap: 14 }}>
           <Txt v="h2">{t('rp.byPack')}</Txt>
