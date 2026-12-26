@@ -69,6 +69,7 @@ export const dayKey = (t: number) => {
   const d = new Date(t);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
+export const today = () => dayKey(Date.now());
 
 /** Consecutive active days ending today or yesterday. */
 export function streak(days: string[], now: number): number {

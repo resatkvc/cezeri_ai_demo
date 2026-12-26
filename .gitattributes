@@ -1,0 +1,12 @@
+* text=auto
+*.mp4 binary
+*.pdf binary
+*.ttf binary
+*.png binary
+
+# The app is TypeScript. Local tooling and config stay out of the language statistics.
+media-pipeline/** linguist-vendored
+scripts/** linguist-vendored
+eslint.config.js linguist-detectable=false
+*.ts linguist-detectable
+*.tsx linguist-detectable
