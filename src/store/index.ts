@@ -25,6 +25,8 @@ type Data = {
   purchases: Purchase[];
   plans: LessonPlan[];
   chats: Partial<Record<TeacherId, Chat>>;
+  /** Where a student stopped in a lesson: "student:topic" to beat. */
+  lessons: Record<string, number>;
   watched: Record<string, string[]>;
   planDone: Record<string, string[]>;
   activeDays: string[];
@@ -49,6 +51,7 @@ type Actions = {
   deletePlan: (id: string) => void;
   patchChat: (t: TeacherId, fn: (c: Chat) => Chat) => void;
   clearChat: (t: TeacherId) => void;
+  saveLesson: (key: string, beat: number | null) => void;
   markWatched: (studentId: string, topicId: string) => void;
   togglePlan: (day: string, id: string, on?: boolean) => void;
   toggleUser: (id: string) => void;
@@ -70,7 +73,7 @@ export function freshData(now = Date.now()): Data {
   return {
     seededAt: now, users, assignments,
     attempts: seedSubmissions(users, assignments, now),
-    messages: seedMessages(now), notices: seedNotices(now), purchases: [], plans: [], chats: {},
+    messages: seedMessages(now), notices: seedNotices(now), purchases: [], plans: [], chats: {}, lessons: {},
     watched: { 'st-elif': ['m6-frac-basic'] }, planDone: {},
     activeDays: [1, 2, 3, 4].map((d) => dayKey(now - d * day)),
     hiddenTopics: [],
@@ -151,6 +154,10 @@ export const useStore = create<State>()(
       deletePlan: (id) => set((st) => ({ plans: st.plans.filter((x) => x.id !== id) })),
       patchChat: (t, fn) => set((st) => ({ chats: { ...st.chats, [t]: fn(st.chats[t] ?? { messages: [], simplerCount: 0 }) } })),
       clearChat: (t) => set((st) => ({ chats: { ...st.chats, [t]: undefined } })),
+      saveLesson: (key, beat) => set((st) => {
+        const { [key]: _old, ...rest } = st.lessons;
+        return { lessons: beat === null ? rest : { ...rest, [key]: beat } };
+      }),
       markWatched: (studentId, topicId) => set((st) => (st.watched[studentId]?.includes(topicId) ? {} : { watched: { ...st.watched, [studentId]: [...(st.watched[studentId] ?? []), topicId] } })),
       togglePlan: (day, id, on) => set((st) => {
         const cur = st.planDone[day] ?? [];
