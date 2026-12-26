@@ -105,7 +105,7 @@ export const useStore = create<State>()(
         const parent = st.users.find((u) => u.childId === studentId);
         const first = student?.name.split(' ')[0] ?? '';
         const news: Notice[] = [];
-        if (as) news.push(notice(as.teacherId, 'account-check-outline', s('Yeni teslim | New submission'), s(`${student?.name}, “${as.title.tr}” çalışmasını %${r.score} ile tamamladı. | ${student?.name} completed “${as.title.en}” with ${r.score}%.`), `/teacher/task/${as.id}`));
+        if (as) news.push(notice(as.teacherId, 'account-check-outline', s('Yeni teslim | New submission'), s(`${student?.name}, “${as.title.tr}” çalışmasını %${r.score} ile tamamladı. | ${student?.name} completed “${as.title.en}” with ${r.score}%.`), `/teacher/tasks/${as.id}`));
         if (parent) news.push(notice(parent.id, 'chart-line', s('Yeni sonuç | New result'), s(`${first}, “${attempt.title.tr}” çalışmasında %${r.score} aldı. | ${first} scored ${r.score}% in “${attempt.title.en}”.`), '/parent/results'));
         set({ attempts: [...st.attempts, attempt], notices: [...news, ...st.notices] });
         return attempt;
