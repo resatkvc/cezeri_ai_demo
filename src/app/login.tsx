@@ -8,9 +8,8 @@ import type { User } from '@/domain/types';
 import { useT, type Key } from '@/i18n';
 import { ApiError, DEMO_OTP, api } from '@/services/mockApi';
 import { useStore } from '@/store';
-import { Portrait } from '@/teachers/Portrait';
 import { c, radius } from '@/theme/tokens';
-import { Blueprint, Logo } from '@/ui/brand';
+import { Logo, TeamPhoto } from '@/ui/brand';
 import { Avatar, Btn, Choice, Field, IconBtn, Notice, Row, Sheet, Tap, Txt, useWide } from '@/ui/kit';
 import { KeyboardRoom } from '@/ui/keyboard';
 import { ROLE_COLOR, RoleCards, enter } from '@/ui/RoleSwitcher';
@@ -111,16 +110,14 @@ export default function Login() {
   if (wide)
     return (
       <KeyboardRoom style={{ flex: 1, flexDirection: 'row', backgroundColor: c.cream }}>
-        <Blueprint style={{ flex: 1, padding: 44, justifyContent: 'space-between' }}>
-          <Logo size={46} />
-          <View style={{ gap: 30 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
-              {(['damla', 'mizan', 'echo', 'divit'] as const).map((id, k) => <View key={id} style={{ marginLeft: k ? -46 : 0 }}><Portrait id={id} size={178} half /></View>)}
-            </View>
+        <View style={{ flex: 1, backgroundColor: c.deep, justifyContent: 'space-between' }}>
+          <View style={{ padding: 44, paddingBottom: 12 }}><Logo size={46} /></View>
+          <TeamPhoto blend label={t('login.team')} style={{ width: '100%', aspectRatio: 1.5 }} />
+          <View style={{ gap: 14, padding: 44, paddingTop: 12 }}>
             <Txt v="display" color={c.white} style={{ maxWidth: 480 }} heading>{t('login.hero')}</Txt>
+            <Txt v="small" color={c.onNavySoft}>Cezeri AI v.01</Txt>
           </View>
-          <Txt v="small" color={c.onNavySoft}>Cezeri AI v.01</Txt>
-        </Blueprint>
+        </View>
         <ScrollView style={{ flex: 1.05 }} contentContainerStyle={{ padding: 44 }} keyboardShouldPersistTaps="handled">
           <View style={{ alignItems: 'flex-end', marginBottom: 12 }}><LangSwitch /></View>
           {form}
@@ -128,19 +125,16 @@ export default function Login() {
       </KeyboardRoom>
     );
   return (
-    <KeyboardRoom style={{ flex: 1, backgroundColor: c.navy }}>
+    <KeyboardRoom style={{ flex: 1, backgroundColor: c.deep }}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1 }}>
-        <Blueprint style={{ paddingTop: inset.top + 14, paddingHorizontal: 20 }}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <View style={{ backgroundColor: c.deep, paddingTop: inset.top + 14 }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20 }}>
             <Logo size={38} />
             <LangSwitch dark />
           </View>
-          <View style={{ flexDirection: 'row', justifyContent: 'center', height: 132, marginTop: 4 }}>
-            <Portrait id="mizan" size={140} />
-            <Portrait id="damla" size={140} />
-          </View>
-        </Blueprint>
-        <View style={{ flex: 1, backgroundColor: c.cream, borderTopLeftRadius: radius.l, borderTopRightRadius: radius.l, padding: 22, paddingBottom: inset.bottom + 30 }}>{form}</View>
+          <TeamPhoto blend label={t('login.team')} style={{ width: '100%', aspectRatio: 1.7 }} />
+        </View>
+        <View style={{ flex: 1, backgroundColor: c.cream, borderTopLeftRadius: radius.l, borderTopRightRadius: radius.l, marginTop: -40, padding: 22, paddingBottom: inset.bottom + 30 }}>{form}</View>
       </ScrollView>
     </KeyboardRoom>
   );

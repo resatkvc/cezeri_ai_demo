@@ -1,15 +1,13 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView, View, useWindowDimensions } from 'react-native';
 import Animated, { FadeInRight } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { teachers } from '@/content';
 import { useT } from '@/i18n';
 import { useStore } from '@/store';
-import { Portrait } from '@/teachers/Portrait';
 import { c, radius } from '@/theme/tokens';
-import { Blueprint, Logo } from '@/ui/brand';
+import { Blueprint, Logo, TeamPhoto } from '@/ui/brand';
 import { Btn, Icon, Txt, useWide } from '@/ui/kit';
 import { ROLE_COLOR, ROLE_ICON } from '@/ui/RoleSwitcher';
 import { LangSwitch } from '@/ui/shell';
@@ -18,6 +16,7 @@ import { WaterClock } from '@/ui/WaterClock';
 export default function Onboarding() {
   const { t } = useT();
   const wide = useWide();
+  const { width } = useWindowDimensions();
   const inset = useSafeAreaInsets();
   const [i, setI] = useState(0);
   const finish = () => {
@@ -25,9 +24,7 @@ export default function Onboarding() {
     router.replace('/login');
   };
   const art = [
-    <View key="a" style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', width: wide ? 620 : 330 }}>
-      {teachers.map((p) => <Portrait key={p.id} id={p.id} size={150} />)}
-    </View>,
+    <TeamPhoto key="a" label={t('login.team')} style={wide ? { width: 600, height: 400, borderRadius: radius.l } : { width: Math.min(width - 40, 480), aspectRatio: 1.35, borderRadius: radius.l }} />,
     <WaterClock key="b" value={0.68} label={t('pct', { n: 68 })} size={wide ? 270 : 230} />,
     <View key="c" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16, justifyContent: 'center', width: 300 }}>
       {(['student', 'teacher', 'parent', 'admin'] as const).map((r) => (

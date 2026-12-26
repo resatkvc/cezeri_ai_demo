@@ -87,7 +87,7 @@ export default function ParentHome() {
           <WeakList x={x} title={t('pa.weak')} onOpen={openLesson} />
           {locked > 0 && (
             <Tap onPress={() => router.navigate('/market')} label={t('pa.pack')} style={{ borderRadius: radius.l, overflow: 'hidden' }}>
-              <Blueprint animate={false} style={{ padding: 18, flexDirection: 'row', gap: 14, alignItems: 'center' }}>
+              <Blueprint style={{ padding: 18, flexDirection: 'row', gap: 14, alignItems: 'center' }}>
                 <Icon name="lock-open-variant-outline" size={30} color={c.goldBright} />
                 <View style={{ flex: 1 }}>
                   <Txt v="h3" color={c.white}>{t('pa.pack')}</Txt>

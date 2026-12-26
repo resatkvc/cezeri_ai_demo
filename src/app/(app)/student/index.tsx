@@ -39,7 +39,7 @@ export default function StudentHome() {
   };
 
   const hero = (
-    <Blueprint style={{ paddingHorizontal: wide ? 32 : 18, paddingTop: wide ? 34 : 18, paddingBottom: wide ? 34 : 24 }}>
+    <Blueprint gears style={{ paddingHorizontal: wide ? 32 : 18, paddingTop: wide ? 34 : 18, paddingBottom: wide ? 34 : 24 }}>
       <View style={{ width: '100%', maxWidth: 1116, alignSelf: 'center', flexDirection: wide ? 'row' : 'column', gap: wide ? 40 : 18, alignItems: wide ? 'center' : 'stretch' }}>
         <View style={{ flexDirection: 'row', gap: wide ? 26 : 14, alignItems: 'center', flex: wide ? 1 : undefined }}>
           <WaterClock value={x.plan.length ? x.done / x.plan.length : 1} label={t('st.planOf', { a: x.done, b: x.plan.length })} size={wide ? 190 : 126} />
