@@ -18,6 +18,8 @@ export type FigureProps = {
   /** seconds, drives gears and water */
   time?: number;
   mood?: Mood;
+  /** Head and shoulders only */
+  bust?: boolean;
 };
 
 export const FIGURE = { w: 300, h: 340 };
@@ -36,7 +38,7 @@ const DARK = '#0A2238';
  * The teachers are modern descendants of Cezeri's automata: brass joints, a visible
  * gear train in the chest and one signature instrument each.
  */
-export function TeacherFigure({ id, mouth = 0, blink = 0, look = 0, arm = 0, time = 0, mood = 'idle' }: FigureProps) {
+export function TeacherFigure({ id, mouth = 0, blink = 0, look = 0, arm = 0, time = 0, mood = 'idle', bust }: FigureProps) {
   const s = SKIN[id];
   const tilt = mood === 'think' ? -5 : mood === 'listen' ? 5 : Math.sin(time * 1.1) * 1.6;
   const lx = look * 7;
@@ -73,11 +75,15 @@ export function TeacherFigure({ id, mouth = 0, blink = 0, look = 0, arm = 0, tim
       <Circle cx={143} cy={295} r={4.5} fill={DARK} />
       <Path d={gearPath(163, 310, 10, 7, 8, -time * 1.2)} fill={GOLD} />
       {/* active arm */}
-      <Path d={`M 226 236 Q ${elbow.x + 12} ${elbow.y - 6} ${elbow.x} ${elbow.y}`} fill="none" stroke={s.coat} strokeWidth={30} strokeLinecap="round" />
-      <Line x1={elbow.x} y1={elbow.y} x2={hand.x} y2={hand.y} stroke={s.coat} strokeWidth={26} strokeLinecap="round" />
-      <Circle cx={elbow.x} cy={elbow.y} r={9} fill={GOLD} />
-      <Circle cx={hand.x} cy={hand.y} r={15} fill={GOLD} />
-      <Line x1={hand.x} y1={hand.y} x2={hand.x + 24 * Math.cos(handA - 0.55)} y2={hand.y + 24 * Math.sin(handA - 0.55)} stroke={GOLD} strokeWidth={9} strokeLinecap="round" />
+      {!bust && (
+        <G>
+          <Path d={`M 226 236 Q ${elbow.x + 12} ${elbow.y - 6} ${elbow.x} ${elbow.y}`} fill="none" stroke={s.coat} strokeWidth={30} strokeLinecap="round" />
+          <Line x1={elbow.x} y1={elbow.y} x2={hand.x} y2={hand.y} stroke={s.coat} strokeWidth={26} strokeLinecap="round" />
+          <Circle cx={elbow.x} cy={elbow.y} r={9} fill={GOLD} />
+          <Circle cx={hand.x} cy={hand.y} r={15} fill={GOLD} />
+          <Line x1={hand.x} y1={hand.y} x2={hand.x + 24 * Math.cos(handA - 0.55)} y2={hand.y + 24 * Math.sin(handA - 0.55)} stroke={GOLD} strokeWidth={9} strokeLinecap="round" />
+        </G>
+      )}
       {/* neck */}
       <Rect x={130} y={186} width={40} height={30} fill={DARK} />
       <Rect x={124} y={190} width={52} height={7} rx={3.5} fill={GOLD} />

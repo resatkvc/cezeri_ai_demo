@@ -3,7 +3,6 @@ import type { Lang } from './types';
 
 type Media = { video: Record<Lang, number>; pdf: Record<Lang, number> };
 
-/* eslint-disable @typescript-eslint/no-require-imports */
 export const media: Record<string, Media> = {
   'e6-past': { video: { tr: require('../../assets/videos/e6-past.tr.mp4'), en: require('../../assets/videos/e6-past.en.mp4') }, pdf: { tr: require('../../assets/pdf/e6-past.tr.pdf'), en: require('../../assets/pdf/e6-past.en.pdf') } },
   'e6-routines': { video: { tr: require('../../assets/videos/e6-routines.tr.mp4'), en: require('../../assets/videos/e6-routines.en.mp4') }, pdf: { tr: require('../../assets/pdf/e6-routines.tr.pdf'), en: require('../../assets/pdf/e6-routines.en.pdf') } },
