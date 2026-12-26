@@ -29,6 +29,8 @@ Süre: 8 dakika. Tek bir hikâye anlatılır: **Elif yüzdelerde zorlanıyor; ok
 | 7:20 | Rol değiştir → **Okul Yöneticisi** | Genel bakış, sonra **Raporlar** | "Az önceki satın alma rapora eklendi. Geçmiş aylar örnek veridir." |
 | 7:50 | Kapanış | Ana ekranda durun | "Tek uygulama, dört rol, iki dil, üç platform." |
 
+**İsteğe bağlı, 40 saniye:** Mizan'ın yazı alanındaki kamera düğmesine basın, `docs/kamera-ornek-sorular.pdf` çıktısından bir soruyu çekin (kâğıt yoksa **Örnek soru**), okunan metni onaylayın. "Kitabındaki soruyu çekiyor, öğretmeni tahtada anlatıyor. Fotoğraf cihazdan çıkmıyor."
+
 Telefonda **Paketler** ve **Dokümanlar** sayfalarına sağ üstteki profil resminden ulaşılır.
 
 ## Kısa sürüm (5 dakika)

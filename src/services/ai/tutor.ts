@@ -139,7 +139,7 @@ export function think(text: string, ctx: TutorContext): Reply {
     const v = WHY[t.id] ?? join(t.simple, t.keyPoints[0]);
     return { intent: 'why', topicId: t.id, blocks: [{ t: 'text', v }, { t: 'visual', spec: t.scenes[0].visual }], say: v, suggestions: [chips.example, chips.similar, chips.simpler] };
   }
-  if (has(x, 'ornek', 'example')) {
+  if (has(x, 'ornek', 'example') && !(found && has(x, 'nedir', 'ne demek', 'what is', 'what are'))) {
     const t = found ?? fallbackTopic;
     return { ...stepsReply(t.example.question, t.example.steps, t.id, t.example.visual && { t: 'visual', spec: t.example.visual }), intent: 'example' };
   }

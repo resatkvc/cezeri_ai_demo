@@ -43,7 +43,7 @@ Uygulama içinde üst çubuktaki **Rol değiştir** düğmesi rolleri değiştir
 
 ## Neler var?
 
-- **AI öğretmenler:** Mizan, Damla, Divit ve Echo. Gerçekçi 3D öğretmenler, akıllı sınıf ve canlı tahta, duraklayıp soruya cevap veren sesli ders, video, yazılı ve sesli soru, adım adım çözüm, benzer soru üretimi, sohbet geçmişi.
+- **AI öğretmenler:** Mizan, Damla, Divit ve Echo. Gerçekçi 3D öğretmenler, akıllı sınıf ve canlı tahta, duraklayıp soruya cevap veren sesli ders, fotoğraftan soru sorma, video, yazılı ve sesli soru, adım adım çözüm, benzer soru üretimi, sohbet geçmişi.
 - **Öğrenci:** su saatiyle günlük plan, dersler, testler ve süreli sınavlar, ödevler, gelişim grafikleri, rozetler.
 - **Öğretmen:** konu haritası, öğrenci ayrıntıları, AI Stüdyo (soru, sınav, ders planı, veli mesajı), ödev sonuçları, dokümanlar.
 - **Veli:** canlı günlük plan, sonuçlar, AI asistan, öğretmenle mesajlaşma, paketler.
@@ -54,6 +54,7 @@ Sunum akışı: [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md)
 
 ## Bilinen kısıtlar
 
+- Fotoğraftan soru: basılı, tek satırlık metni cihazın üzerinde okur (Tesseract). Fotoğraf hiçbir yere gönderilmez. El yazısı ve üst üste yazılmış kesirler güvenilir okunmaz; bu yüzden öğrenci metni gönderilmeden önce onaylar.
 - AI öğretmen kural tabanlıdır. Kesir, yüzde, oran, dört işlem ve basit denklem sorularını çözer, içerikteki konuları anlatır; bunların dışındaki sorularda bunu söyler.
 - Ses, cihazın kendi seslerini kullanır. Türkçe ses kurulu değilse yalnızca altyazı görünür.
 - Sesle soru sormak Expo Go'da çalışmaz; yazılı giriş açılır. Web'de tarayıcının desteği gerekir, tarayıcı ses tanımayı kendi bulut servisiyle yapabilir.
