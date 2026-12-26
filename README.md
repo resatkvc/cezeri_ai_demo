@@ -33,6 +33,12 @@ npm run android    # Android emülatörü (Expo Go)
 | `npx expo prebuild -p android`, ardından `cd android && ./gradlew assembleRelease` | Android APK üretir (mikrofon dâhil). Yolunda boşluk olmayan bir klasör kullanın |
 | `npm run brand:official -- logo.png` | İzin varsa resmi logoyu yalnızca bu bilgisayarda gösterir |
 
+### Web sürümünü paylaşma
+
+`npm run build:web` komutunun ürettiği `dist/` klasörü (yaklaşık 110 MB) herhangi bir statik barındırma hizmetine yüklenebilir. Hizmet, bulunamayan adresleri `index.html` dosyasına yönlendirmelidir; yoksa iç sayfalar yenilendiğinde açılmaz. Sayfa arama motorlarına kapalıdır (`noindex`), telefonda ana ekrana eklenebilir.
+
+Yayına almak ürün sahibinin onayına bağlıdır.
+
 ## Demo hesapları
 
 En hızlı yol giriş ekranındaki rol kartlarıdır. Bütün şifreler `1234`, SMS kodu `246810`.

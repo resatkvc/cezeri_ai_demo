@@ -42,7 +42,7 @@ function Player({ topic, onWatched, round }: { topic: Topic; onWatched?: () => v
   if (status === 'error') return <Notice tone="bad" title={t('video.error')} />;
   return (
     <View style={{ width: '100%', aspectRatio: 16 / 9, borderRadius: round, overflow: 'hidden', backgroundColor: c.deep }}>
-      <VideoView player={player} style={{ width: '100%', height: '100%' }} nativeControls={started} contentFit="contain" allowsPictureInPicture={false} accessibilityLabel={topic.title[lang]} />
+      <VideoView player={player} playsInline style={{ width: '100%', height: '100%' }} nativeControls={started} contentFit="contain" allowsPictureInPicture={false} accessibilityLabel={topic.title[lang]} />
       {!started && (
         <Tap
           label={t('video.play')}
