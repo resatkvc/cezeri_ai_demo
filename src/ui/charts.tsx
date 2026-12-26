@@ -79,17 +79,17 @@ export function Bars({ rows, max = 100, format }: { rows: { id: string; label: s
 }
 
 /** Daily columns; the highest and the latest day are labelled. */
-export function Columns({ rows, color = c.gold, height = 150 }: { rows: { id: string; label: string; value: number }[]; color?: string; height?: number }) {
+export function Columns({ rows, color = c.gold, height = 150, format = String }: { rows: { id: string; label: string; value: number }[]; color?: string; height?: number; format?: (v: number) => string }) {
   const [on, setOn] = useState<string | null>(null);
   const max = Math.max(1, ...rows.map((r) => r.value));
   const top = rows.reduce((a, b) => (b.value > a.value ? b : a), rows[0]);
   return (
-    <View style={{ flexDirection: 'row', gap: 6, alignItems: 'flex-end' }} accessible accessibilityLabel={rows.map((r) => `${r.label} ${r.value}`).join(', ')}>
+    <View style={{ flexDirection: 'row', gap: 6, alignItems: 'flex-end' }} accessible accessibilityLabel={rows.map((r) => `${r.label} ${format(r.value)}`).join(', ')}>
       {rows.map((r, i) => {
         const show = on === r.id || (!on && (r.id === top.id || i === rows.length - 1));
         return (
           <Pressable key={r.id} tabIndex={-1} onHoverIn={() => setOn(r.id)} onHoverOut={() => setOn(null)} onPress={() => setOn(on === r.id ? null : r.id)} style={{ flex: 1, alignItems: 'center', gap: 6 }}>
-            <Txt v="label" color={show ? c.deep : 'transparent'}>{String(r.value)}</Txt>
+            <Txt v="label" color={show ? c.deep : 'transparent'}>{format(r.value)}</Txt>
             <View style={{ width: '62%', maxWidth: 24, height: Math.max(3, (r.value / max) * height), backgroundColor: color, borderTopLeftRadius: 4, borderTopRightRadius: 4, opacity: on && on !== r.id ? 0.5 : 1 }} />
             <Txt v="small" color={c.muted}>{r.label}</Txt>
           </Pressable>
