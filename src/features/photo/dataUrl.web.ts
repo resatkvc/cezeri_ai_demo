@@ -1,3 +1,5 @@
+import { Asset } from 'expo-asset';
+
 export async function dataUrl(uri: string): Promise<string> {
   const blob = await (await fetch(uri)).blob();
   return new Promise((ok, no) => {
@@ -7,3 +9,5 @@ export async function dataUrl(uri: string): Promise<string> {
     r.readAsDataURL(blob);
   });
 }
+
+export const bundledDataUrl = (id: number): Promise<string> => dataUrl(Asset.fromModule(id).uri);
