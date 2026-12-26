@@ -26,7 +26,7 @@ export type VisualSpec =
   | { kind: 'forces'; left: number; right: number }
   | { kind: 'density' }
   | { kind: 'words'; words: { w: string; tag?: L }[] }
-  | { kind: 'dialog'; lines: { me?: boolean; text: string }[] }
+  | { kind: 'dialog'; lines: { me?: boolean; text: string | L }[] }
   | { kind: 'timeline'; points: { at: L; label: L }[] }
   | { kind: 'flow'; steps: L[] }
   | { kind: 'cards'; items: { title: L; text: L }[] };
