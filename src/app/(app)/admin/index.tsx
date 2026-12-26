@@ -69,7 +69,7 @@ export default function AdminHome() {
           </View>
           <ScrollView horizontal style={{ flex: 1 }} onLayout={(e) => setRoom(e.nativeEvent.layout.width)} contentContainerStyle={{ flexDirection: 'column', gap: 4, paddingBottom: 8 }}>
             <View style={{ flexDirection: 'row', gap: 4, height: 40, alignItems: 'flex-end' }}>
-              {subjects.map((s) => <Text key={s.id} style={{ width: w, textAlign: 'center', fontFamily: font.semi, fontSize: 13, lineHeight: 15, color: c.body }}>{l(s.title)}</Text>)}
+              {subjects.map((s) => <Text key={s.id} style={{ width: w, textAlign: 'center', fontFamily: font.semi, fontSize: 12, lineHeight: 14, color: c.body }}>{l(s.title)}</Text>)}
             </View>
             {[...rows.map((r) => r.cells), totals].map((cells, i) => (
               <View key={names[i]} accessible accessibilityLabel={`${names[i]}: ${subjects.map((s, k) => `${l(s.title)} ${cells[k] ?? t('noData')}`).join(', ')}`} style={{ flexDirection: 'row', gap: 4 }}>

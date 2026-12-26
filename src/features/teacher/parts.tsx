@@ -33,7 +33,7 @@ export function TopicMap({ x }: { x: ClassView }) {
   const { t, l } = useT();
   const [room, setRoom] = useState(0);
   // Fill wide cards; on phones keep cells readable and scroll sideways.
-  const w = Math.max(78, Math.floor(room / Math.max(1, x.map.length)) - 4);
+  const w = Math.max(90, Math.floor(room / Math.max(1, x.map.length)) - 4);
   const cell = (v: number | null, k: string, strong?: boolean) => <HeatCell key={k} value={v} width={w} strong={strong} />;
   return (
     <Card style={{ gap: 12 }}>
