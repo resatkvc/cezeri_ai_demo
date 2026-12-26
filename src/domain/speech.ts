@@ -54,4 +54,4 @@ export function speakable(text: string, lang: Lang): string {
 }
 
 /** Splits narration into caption-sized sentences. */
-export const sentences = (text: string): string[] => (text.match(/[^.!?…]+(?:[.!?…]+(?=\s|$)|$)|[^.!?…]+[.!?…]+/g) ?? [text]).map((x) => x.trim()).filter(Boolean);
+export const sentences = (text: string): string[] => text.replace(/([.!?…]+)\s+/g, '$1\n').split('\n').map((x) => x.trim()).filter(Boolean);
