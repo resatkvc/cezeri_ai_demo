@@ -63,7 +63,7 @@ Talimat: `docs/ENHANCEMENT_BRIEF.md`. Sürüm v.01 olarak kalır.
 | Logo | Geçici Cezeri AI logosu kalır; okulun resmi logosu kullanılmaz (ürün sahibi) |
 | 3D öğretmen | Aday: Microsoft Rocketbox (MIT). Klipler bilgisayarda üretilir, uygulamaya paketlenir. Yaklaşık 300 MB indirme ürün sahibinin ev internetine bırakıldı |
 | Fotoğraftan soru (#44) | Cihazda yazı okuma, öğrenci onayı, mevcut çözücü. LLM ve sunucu yok |
-| Web yayını (#42) | Adres ve görünürlük için ürün sahibinin onayı gerekir |
+| Web yayını (#42) | Ürün sahibi 26 Aralık 2026'da onayladı: bağlantıyla açık, istendiğinde kapatılır; kapalıyken "Lütfen geliştirici ile görüşün" yazar |
 
 Sıra: #32 hafıza · #33, #36 ders akışı · #35, #37 sınıf, kamera ve ses eşleşmesi · #38 kesirler dersi · #44 fotoğraf · #34 3D öğretmen · #39, #40 görsel yenileme ve videolar · #41 iPhone · #42 web · #43 son kontrol
 
@@ -78,15 +78,29 @@ Sıra: #32 hafıza · #33, #36 ders akışı · #35, #37 sınıf, kamera ve ses 
 | #39 giriş ve tanıtım görselleri | Bitti (PR #52): `TeamPhoto`; dişli deseni yalnızca açılış, şifre ve öğrenci ana sayfasında |
 | Kayıtlı öğretmen sesleri (#53) | Bitti: 1.948 cümle, 23 MB, konuşma tanımayla örneklenerek denetlendi |
 | #41 iPhone | Bitti (PR #55): iPhone 17 simülatöründe gerçek dokunuşla (Maestro). Fiziksel iPhone denenmedi |
-| #42 web hazırlığı | Hazır: `public/` (sayfa kabuğu, simge, `noindex`), iPhone Safari ve Chrome'da denendi. Yayın adresi için onay bekliyor; önerilen: Expo Hosting (ürün sahibinin Expo hesabı, GitHub Actions gerekmez) |
+| #42 web yayını | Bitti: https://cezeri-ai-demo.expo.app (Expo Hosting, `kavci_resat` hesabı). `npm run web:open` / `web:close` |
 | Android'de örnek fotoğraf (#58) | Bitti (PR #59): yüklenen uygulamada paketteki resim dosya değil kaynaktır, önce dosyaya kopyalanır (`bundledDataUrl`). Gizli sayfada `toBlob` ve `img.decode()` kullanılmaz, Android bunları erteler |
 | #43 son kontrol | Bitti: doğrulama tablosu yukarıda; iki tablodaki bölünen İngilizce başlıklar düzeltildi |
 
 Yerel araçlar `.local-tools/` klasöründe (git dışında): `pr.sh`, `gh`, Chrome senaryoları `e2e/` (`BASE=http://localhost:8081 node flag.mjs 1280 800 f`), telefon akışları `maestro/`, eski Android betikleri.
 
+## Ürün sahibinin istekleriyle değişenler (26 Aralık 2026, akşam)
+| Konu | Karar |
+|---|---|
+| Giriş | Gerçekten yazılır; hesap türü seçilir. Hızlı giriş kartları, rol değiştirme penceresi ve Google simülasyonu kaldırıldı (MASTER_PROMPT 4. bölümden sapma, ürün sahibinin isteği). Bilgiler: `docs/GIRIS_BILGILERI.md` |
+| Yetki | Kurallar `src/domain/access.ts`; başka hesabın sayfasında `src/ui/Denied.tsx` |
+| Üst bölüm | Logo ve ad ana sayfaya gider; dil düğmesi, bildirim, hesap menüsü (`src/ui/AccountMenu.tsx`) |
+| Açılış | Yalnızca mobil uygulamada, en çok 2,8 saniye. Slogan ürün sahibinden: "Geleceğe Hazırlanan Değil, Geleceği Şekillendiren Nesiller". Okulun sitesinde görülen söz: "Önce Karakter, Sonra Kariyer" |
+| Fiyatlar | Temel: Kunduz 6. sınıf paketi aylık 1.199,99 TL (9 aylıkta 916,99 TL), Vitamin tek ders 2.950 TL/yıl, aylık 295 TL'den; üzerine %30. İngilizcede Euro, sabit 1 € = 55 TL (`toEuro`) |
+| Ters işlem kontrolü | Cevaplardan ve soru çözümlerinden kaldırıldı |
+| Ses tanıma | Web'de https gerekir. Kelimeyle söylenen işlemler `src/domain/spoken.ts` ile işarete çevrilir |
+| Web'de ses ve video | Expo Hosting parça parça dosya vermiyor, Safari bunu ister; dosya önce tamamen yüklenir (`src/services/playable.web.ts`) |
+
+Uyarı: Chrome'un sahte mikrofon ayarı ses tanımada geçerli değildir, gerçek mikrofon açılır. Testte `rec.start(track)` ile yalnızca üretilmiş ses ver (`.local-tools/e2e/talk.mjs`).
+
 ## Sonraki adımlar
 1. Sunum yapılacak telefonlarda DEMO_GUIDE'ı bir kez oynat (özellikle iPhone), kamerayla gerçek bir soru çek ve mikrofona konuş.
-2. Web yayını (#42): adres ve herkese açık bağlantı için ürün sahibinin onayı.
+2. Sunumlar bitince `npm run web:close` ile web yayınını kapat.
 3. Okuldan logo ve marka kullanım izni; sonra `npm run brand:official`.
 4. Repo görünürlüğü kararı (ürün sahibi).
 5. Demo sonrası: gerçek backend ve model bağlantısı için kapsam (`src/services`).
