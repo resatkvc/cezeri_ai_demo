@@ -72,7 +72,8 @@ Sıra: #32 hafıza · #33, #36 ders akışı · #35, #37 sınıf, kamera ve ses 
 | #39 giriş ve tanıtım görselleri | Bitti (PR #52): `TeamPhoto`; dişli deseni yalnızca açılış, şifre ve öğrenci ana sayfasında |
 | Kayıtlı öğretmen sesleri (#53) | Bitti: 1.948 cümle, 23 MB, konuşma tanımayla örneklenerek denetlendi |
 | #41 iPhone | Bitti (PR #55): iPhone 17 simülatöründe gerçek dokunuşla (Maestro). Fiziksel iPhone denenmedi |
-| #42; #43 | Sırada |
+| #42 web hazırlığı | Hazır: `public/` (sayfa kabuğu, simge, `noindex`), iPhone Safari ve Chrome'da denendi. Yayın adresi için onay bekliyor; önerilen: Expo Hosting (ürün sahibinin Expo hesabı, GitHub Actions gerekmez) |
+| #43 | Sırada |
 
 Yerel araçlar `.local-tools/` klasöründe (git dışında): `pr.sh`, `gh`, Chrome senaryoları `e2e/` (`BASE=http://localhost:8081 node flag.mjs 1280 800 f`), Android betikleri.
 
