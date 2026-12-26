@@ -1,5 +1,6 @@
 import { getSubject, getTeacher, getTopic, topics, type L, type TeacherId, type Topic } from '@/content';
 import { s } from '@/content/build';
+import type { VisualSpec } from '@/visuals/types';
 
 import { canGenerate, generateQuestion, type GenQuestion } from './generator';
 import { solve } from './solver';
@@ -130,8 +131,8 @@ export function think(text: string, ctx: TutorContext): Reply {
   if (has(x, 'neden', 'nicin', 'niye', 'why')) {
     const t = found ?? fallbackTopic;
     const v = WHY[t.id] ?? join(t.simple, t.keyPoints[0]);
-    const scene = t.id === 'm6-frac-add' ? t.scenes[1] : t.scenes[0];
-    return { intent: 'why', topicId: t.id, blocks: [{ t: 'text', v }, { t: 'visual', spec: scene.visual }], say: v, suggestions: [chips.example, chips.similar, chips.simpler] };
+    const spec: VisualSpec = t.id === 'm6-frac-add' ? { kind: 'pizzas', a: { n: 1, d: 2 }, b: { n: 1, d: 3 } } : t.scenes[0].visual;
+    return { intent: 'why', topicId: t.id, blocks: [{ t: 'text', v }, { t: 'visual', spec }], say: v, suggestions: [chips.example, chips.similar, chips.simpler] };
   }
   if (has(x, 'ornek', 'example')) {
     const t = found ?? fallbackTopic;

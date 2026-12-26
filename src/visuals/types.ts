@@ -7,6 +7,8 @@ export type VisualSpec =
   | { kind: 'title'; text: L; sub: L }
   | { kind: 'fracBars'; items: Fr[] }
   | { kind: 'pizza'; n: number; d: number }
+  /** Two pizzas cut into the same slices, so their parts can be counted together. */
+  | { kind: 'pizzas'; a: Fr; b: Fr }
   | { kind: 'equalize'; a: Fr; b: Fr; op?: '+' | '-' }
   | { kind: 'fracMul'; a: Fr; b: Fr }
   | { kind: 'grid100'; p: number; label?: L }
