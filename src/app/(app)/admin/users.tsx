@@ -8,7 +8,7 @@ import { fold } from '@/services/ai/tutor';
 import { classes, useStore } from '@/store';
 import { c } from '@/theme/tokens';
 import { Avatar, Btn, Card, Choice, Empty, Field, Notice, Page, Row, Sheet, Txt } from '@/ui/kit';
-import { ROLE_COLOR } from '@/ui/RoleSwitcher';
+import { ROLE_COLOR } from '@/ui/roles';
 
 const STEP = 12;
 

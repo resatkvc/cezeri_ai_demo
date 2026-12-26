@@ -187,7 +187,9 @@ export const useStore = create<State>()(
     }),
     {
       name: 'cezeri-ai-demo',
-      version: 1,
+      version: 2,
+      // Older demo data had other passwords and prices; the story starts again and the settings stay.
+      migrate: (old) => ({ ...(old as State), ...freshData(), userId: null }),
       storage: createJSONStorage(() => AsyncStorage),
       partialize: ({ hydrated: _h, ...st }) => Object.fromEntries(Object.entries(st).filter(([, v]) => typeof v !== 'function')) as unknown as State,
       onRehydrateStorage: () => () => useStore.setState({ hydrated: true }),

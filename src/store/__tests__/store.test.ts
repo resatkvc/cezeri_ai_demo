@@ -47,7 +47,7 @@ it('persists data and keeps it when the language changes', async () => {
   expect(saved).toMatchObject({ lang: 'en' });
   expect(saved.purchases).toHaveLength(1);
   useStore.setState({ purchases: [], lang: 'tr' });
-  await AsyncStorage.setItem('cezeri-ai-demo', JSON.stringify({ state: saved, version: 1 }));
+  await AsyncStorage.setItem('cezeri-ai-demo', JSON.stringify({ state: saved, version: 2 }));
   await useStore.persist.rehydrate();
   expect(st().purchases).toHaveLength(1);
   expect(st().lang).toBe('en');
@@ -59,4 +59,12 @@ it('reset restores the story but keeps the language', () => {
   st().buy('premium', 'monthly', DEMO.parent, DEMO.student);
   st().reset();
   expect(st()).toMatchObject({ lang: 'en', userId: DEMO.parent, purchases: [] });
+});
+
+it('starts the story again when older demo data is found, and keeps the settings', async () => {
+  const old = { ...st(), users: [], lang: 'en', onboarded: true, userId: DEMO.student };
+  await AsyncStorage.setItem('cezeri-ai-demo', JSON.stringify({ state: old, version: 1 }));
+  await useStore.persist.rehydrate();
+  expect(st()).toMatchObject({ lang: 'en', onboarded: true, userId: null });
+  expect(st().users.length).toBeGreaterThan(20);
 });

@@ -10,7 +10,7 @@ import { Portrait } from '@/teachers/Portrait';
 import { c } from '@/theme/tokens';
 import { Mark } from '@/ui/brand';
 import { Btn, Card, Choice, Cols, Notice, Page, Txt } from '@/ui/kit';
-import { ResetBox } from '@/ui/RoleSwitcher';
+import { ResetBox } from '@/ui/roles';
 
 export default function Settings() {
   const { t, l, lang } = useT();

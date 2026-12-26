@@ -1,4 +1,4 @@
-import { Redirect, router } from 'expo-router';
+import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 
@@ -18,7 +18,7 @@ export default function Market() {
   const { child, first } = useChild();
   const purchases = useStore((s) => s.purchases);
   const [plan, setPlan] = useState<PlanId>('monthly');
-  if (!child) return <Redirect href="/" />;
+  if (!child) return null;
   const premium = packages.find((p) => p.premium)!;
   const open = (p: Package) => router.push(`/market/${p.id}?plan=${plan}`);
   const owned = (p: Package) => ownsPackage(p.id, purchases, child.id);
