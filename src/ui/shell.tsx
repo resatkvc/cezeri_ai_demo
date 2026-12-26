@@ -18,7 +18,7 @@ import { RoleSwitcher } from './RoleSwitcher';
 type Item = { href: string; key: Key; icon: string };
 export const NAV: Record<Role, { main: Item[]; more: Item[] }> = {
   student: {
-    main: [{ href: '/student', key: 'nav.home', icon: 'home-variant' }, { href: '/student/courses', key: 'nav.courses', icon: 'book-open-page-variant' }, { href: '/tutor', key: 'nav.tutor', icon: 'robot-happy' }, { href: '/student/tasks', key: 'nav.tasks', icon: 'clipboard-check' }, { href: '/student/progress', key: 'nav.progress', icon: 'chart-line' }],
+    main: [{ href: '/student', key: 'nav.home', icon: 'home-variant' }, { href: '/student/courses', key: 'nav.courses', icon: 'book-open-page-variant' }, { href: '/tutor', key: 'nav.tutor', icon: 'human-male-board' }, { href: '/student/tasks', key: 'nav.tasks', icon: 'clipboard-check' }, { href: '/student/progress', key: 'nav.progress', icon: 'chart-line' }],
     more: [{ href: '/market', key: 'nav.market', icon: 'package-variant' }],
   },
   teacher: {
@@ -26,7 +26,7 @@ export const NAV: Record<Role, { main: Item[]; more: Item[] }> = {
     more: [{ href: '/teacher/docs', key: 'nav.docs', icon: 'file-document-multiple' }],
   },
   parent: {
-    main: [{ href: '/parent', key: 'nav.home', icon: 'home-variant' }, { href: '/parent/progress', key: 'nav.progress', icon: 'chart-line' }, { href: '/parent/assistant', key: 'nav.assistant', icon: 'robot-happy' }, { href: '/parent/results', key: 'nav.results', icon: 'clipboard-check' }, { href: '/messages', key: 'nav.messages', icon: 'message-text' }],
+    main: [{ href: '/parent', key: 'nav.home', icon: 'home-variant' }, { href: '/parent/progress', key: 'nav.progress', icon: 'chart-line' }, { href: '/parent/assistant', key: 'nav.assistant', icon: 'human-male-board' }, { href: '/parent/results', key: 'nav.results', icon: 'clipboard-check' }, { href: '/messages', key: 'nav.messages', icon: 'message-text' }],
     more: [{ href: '/market', key: 'nav.market', icon: 'package-variant' }],
   },
   admin: {

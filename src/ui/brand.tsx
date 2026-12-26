@@ -6,7 +6,7 @@ import { MarkShape } from '@/brand';
 import { c, font } from '@/theme/tokens';
 import { BlueprintBackdrop } from '@/visuals/Visual';
 
-import { useClock } from '@/teachers/TeacherLive';
+import { useClock } from '@/teachers/clock';
 
 /** Optional official logo for private presentations. The file is git-ignored; see README. */
 let school: number | null = null;

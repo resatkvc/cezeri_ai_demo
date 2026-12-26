@@ -6,10 +6,13 @@ Offline tools that produce the bundled media. The app never runs them.
 |---|---|
 | `node icons.mjs` | app icon, adaptive icon, splash icon, favicon |
 | `node classroom.mjs` | `assets/classroom/<teacher>.jpg`, the 3D classroom (own model, rendered with three.js) |
+| `node teacher.mjs <rocketbox folder>` | `assets/teachers/`: transparent, looping clips (idle, talk, point, listen) and portraits of the four teachers |
 | `node pdf.mjs` | `assets/pdf/<topic>.<lang>.pdf` |
 | `node video.mjs --shard 0/4` | `assets/videos/<topic>.<lang>.mp4` |
 
-Pictures, characters and texts come from `src/`, so videos always match the app.
+The teachers are avatars of [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT, see `assets/teachers/LICENSE.md`): Male_Adult_08, Female_Adult_05, Business_Male_07 and Business_Female_01. The folder needs the `*_facial.fbx` files, the textures as PNG in `tex/` and the animations named in `teacher.mjs` in `anim/`.
+
+Pictures and texts come from `src/`, so videos always match the app.
 
 ## Setup
 

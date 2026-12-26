@@ -49,7 +49,7 @@ export default function ParentHome() {
     <Page hero={hero}>
       <View style={{ backgroundColor: c.goldWash, borderRadius: radius.l, padding: 18, gap: 12 }}>
         <View style={styles.row}>
-          <Icon name="robot-happy-outline" size={26} color={c.goldInk} />
+          <Icon name="human-male-board" size={26} color={c.goldInk} />
           <Txt v="h2">{t('pa.ask')}</Txt>
         </View>
         <View style={styles.wrap}>
