@@ -7,6 +7,7 @@ import { s } from '@/content/build';
 import { hasAccess } from '@/domain/packages';
 import { Blocks } from '@/features/tutor/Blocks';
 import { BoardQuestion } from '@/features/room/BoardQuestion';
+import { PhotoSheet } from '@/features/photo/PhotoSheet';
 import { Room } from '@/features/room/Room';
 import { shotOf, type Shot } from '@/features/room/stage';
 import { LessonBar } from '@/features/tutor/LessonBar';
@@ -99,6 +100,7 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
     return () => clearTimeout(h);
   }, [count]);
 
+  const [photo, setPhoto] = useState(false);
   const submit = () => {
     if (busy || !draft.trim()) return;
     const q = draft;
@@ -218,6 +220,7 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
         )}
         {voice.missing && <Txt v="small" color={c.warn} style={{ paddingHorizontal: 16 }}>{t('tutor.noVoice')}</Txt>}
         <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', paddingHorizontal: 12 }}>
+          <IconBtn icon="camera-outline" label={t('photo.btn')} onPress={() => { room.pause(); setTip(null); setPhoto(true); }} size={44} color={c.navy} disabled={busy || mic.listening} />
           <IconBtn icon={mic.listening ? 'stop' : 'microphone'} label={t(mic.listening ? 'tutor.micStop' : 'tutor.mic')} onPress={talk} size={48} bg={mic.listening ? c.bad : c.goldBright} color={mic.listening ? c.white : c.deep} />
           <TextInput
             ref={input}
@@ -243,6 +246,7 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
     <View style={{ flex: 1, flexDirection: wide ? 'row' : 'column' }}>
       {stage}
       {chat}
+      <PhotoSheet open={photo} onClose={() => setPhoto(false)} teacher={id} name={teacher.name} onAsk={(q) => { setMode('class'); void ask(q); }} />
       <Sheet open={picker} onClose={() => setPicker(false)} title={t('tutor.change')}>
         <View>
           {topics.map((x, i) => (

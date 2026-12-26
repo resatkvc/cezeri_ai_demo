@@ -10,3 +10,4 @@ scripts/** linguist-vendored
 eslint.config.js linguist-detectable=false
 *.ts linguist-detectable
 *.tsx linguist-detectable
+assets/ocr/reader.html linguist-vendored linguist-generated -diff

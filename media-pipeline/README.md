@@ -7,6 +7,7 @@ Offline tools that produce the bundled media. The app never runs them.
 | `node icons.mjs` | app icon, adaptive icon, splash icon, favicon |
 | `node classroom.mjs` | `assets/classroom/<teacher>.jpg`, the 3D classroom (own model, rendered with three.js) |
 | `node teacher.mjs <rocketbox folder>` | `assets/teachers/`: transparent, looping clips (idle, talk, point, listen) and portraits of the four teachers |
+| `node ocr.mjs [--samples]` | `assets/ocr/reader.html` (Tesseract with Turkish and English, Apache 2.0), sample question photos and `docs/kamera-ornek-sorular.pdf` |
 | `node pdf.mjs` | `assets/pdf/<topic>.<lang>.pdf` |
 | `node video.mjs --shard 0/4` | `assets/videos/<topic>.<lang>.mp4` |
 
