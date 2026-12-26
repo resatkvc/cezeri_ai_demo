@@ -177,7 +177,7 @@ export function Bar({ value, color = c.gold, height = 8, track = '#E8E6DC' }: { 
 }
 
 export const Head = ({ title, action, onAction, sub }: { title: string; action?: string; onAction?: () => void; sub?: string }) => (
-  <View style={[styles.between, { alignItems: 'flex-end' }]}>
+  <View style={styles.between}>
     <View style={{ flex: 1 }}>
       <Txt v="h2">{title}</Txt>
       {sub ? <Txt v="small" color={c.muted}>{sub}</Txt> : null}
