@@ -102,7 +102,9 @@ export function dailyPlan(input: { attempts: Attempt[]; assignments: Assignment[
     .filter((a) => a.classId === classId && a.createdAt < now && a.dueAt >= dayStart && !before.some((x) => x.assignmentId === a.id && x.studentId === studentId))
     .sort((a, b) => a.dueAt - b.dueAt)[0];
   if (due) items.push({ id: `a-${due.id}`, kind: 'assignment', topicId: due.topicId, minutes: due.minutes ?? 15, assignmentId: due.id });
-  const weak = weakTopics(before, studentId, topics, 1)[0]?.topic;
+  // Homework already covers its own topic, so the review picks another weak one when it can.
+  const weakest = weakTopics(before, studentId, topics, 2).map((w) => w.topic);
+  const weak = weakest.find((w) => w.id !== due?.topicId) ?? weakest[0];
   if (weak) {
     items.push({ id: `r-${weak.id}`, kind: 'tutor', topicId: weak.id, minutes: 10 });
     items.push({ id: `q-${weak.id}`, kind: 'quiz', topicId: weak.id, minutes: 8 });
