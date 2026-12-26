@@ -44,3 +44,6 @@ yarn-error.*
 /assets/brand-private/
 # Video pipeline working files
 /media-pipeline/.work/
+
+# Local demo builds (APK)
+/release/

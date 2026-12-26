@@ -1,7 +1,7 @@
 # Proje hafızası
 
 ## Durum
-Cezeri AI v.01 (0.1.0) geliştiriliyor. Milestone: "Cezeri AI v.01". Repo: https://github.com/resatkvc/cezeri_ai_demo (public, ürün sahibi tarafından açıldı).
+Cezeri AI v.01 (0.1.0) tamamlandı ve `v.01` etiketiyle işaretlendi (26 Aralık 2026). Repo: https://github.com/resatkvc/cezeri_ai_demo (public, ürün sahibi tarafından açıldı). GitHub Actions kullanılmıyor.
 
 ## Kararlar
 | Konu | Karar | Neden |
@@ -13,6 +13,11 @@ Cezeri AI v.01 (0.1.0) geliştiriliyor. Milestone: "Cezeri AI v.01". Repo: https
 | Videolar | `media-pipeline/` ile uygulamanın kendi çizimlerinden üretiliyor, seslendirme Piper | Özgün içerik, CC0 / public domain sesler |
 | AI | Kural tabanlı, saf fonksiyonlar; gerçek çözücü ve soru üretici | LLM kullanılmaması istendi |
 | Veri | Zustand + AsyncStorage; geçmiş sonuçlar `seededAt` değerinden yeniden üretilir | Küçük ve tekrarlanabilir demo verisi |
+| Rol koruması | Her rol klasörünün `_layout.tsx` dosyasında `RoleArea` | Tek koruma üst düzeyde olunca rol değişimi yanlış sayfaya düşüyordu (#22) |
+| Klavye | `src/ui/keyboard.tsx`, pencere başına bir kez (kabuk, giriş, sheet) | Kenardan kenara Android pencereleri küçülmüyor (#29). Ekranlara ayrıca `KeyboardAvoidingView` eklenmez |
+| SVG kimlikleri | `React.useId()` | Gizli ekranlardaki aynı kimlikler web'de renkleri siliyordu (#26) |
+| Commit metinleri | Claude ortak yazar satırı ve araç imzası yok | Ürün sahibinin isteği. PR #19 ve öncesindeki commit'lerde satır duruyor; silmek `main` geçmişini yeniden yazmayı gerektirir, onay bekliyor |
+| GitHub dili | `.gitattributes` TypeScript'i öne çıkarır (PR #20) | İstatistik GitHub tarafında gecikmeli yenilenir |
 | Git e-postası | Repo içinde GitHub noreply adresi | Kişisel e-posta public geçmişte görünmesin |
 
 ## Referans analizi
@@ -23,8 +28,24 @@ Cezeri AI v.01 (0.1.0) geliştiriliyor. Milestone: "Cezeri AI v.01". Repo: https
 - century.tech ve magicschool.ai otomatik erişime kapalıydı (403). Yalnızca arama sonuçlarındaki genel bilgi kullanıldı: konu ustalığı ve öneriler, öğretmen araçları.
 - portal.aikolej.com giriş gerektiriyor; iç ekranları incelenmedi.
 
-## Issue listesi
-#1 temel · #2 marka ve kabuk · #3 giriş · #4 dil · #5 veri · #6 içerik · #7 video · #8 AI öğretmen · #9 öğrenci · #10 öğretmen · #11 veli · #12 yönetim · #13 market · #14 kalite ve sürüm
+## Issue ve PR listesi
+#1 temel · #2 marka ve kabuk · #3 giriş · #4 dil · #5 veri · #6 içerik · #7 video · #8 AI öğretmen · #9 öğrenci · #10 öğretmen · #11 veli · #12 yönetim · #13 market · #14 kalite ve sürüm · #22 rol değişimi · #26 öğretmen renkleri · #29 Android klavyesi
+
+PR'lar #15 ile #31 arasında; her biri ilgili issue'yu kapatır. Teknoloji kararları PR #19, dil ayarı PR #20, README ve demo rehberi PR #28, Android düzeltmeleri PR #30.
+
+## Doğrulama (26 Aralık 2026)
+| Alan | Yapılan | Yapılmayan |
+|---|---|---|
+| Kod | TypeScript, ESLint, 92 Jest testi, web derlemesi | |
+| Web (Chrome) | Dört rolün ekranları 390 ve 1280+ px, TR ve EN; DEMO_GUIDE akışı üretim derlemesinde | Safari, Firefox |
+| Android | Release APK, emülatörde gerçek dokunuş: AI öğretmen, klavye, video, PDF, mikrofon izni ve reddi, roller, dil | Gerçek cihaz, gerçek konuşmayla ses tanıma |
+| iOS | iPhone 17 simülatöründe Expo Go ile dört rolün ekranları | Dokunuş, klavye, video, PDF, mikrofon, gerçek cihaz |
+
+## Android APK'yı yeniden üretme
+`npx expo prebuild -p android`, ardından `android/` içinde `./gradlew assembleRelease`. Projenin yolunda boşluk olmamalı; kopyası boşluksuz bir klasörde derlenir. `android/` ve `release/` git dışındadır. Demo APK'sı `release/` klasöründedir ve debug anahtarıyla imzalıdır; mağazaya yüklenemez.
 
 ## Sonraki adımlar
-Ekranlar, testler, Android / iOS / Web doğrulaması, DEMO_GUIDE, v.01 etiketi.
+1. Sunum yapılacak telefonlarda DEMO_GUIDE'ı bir kez oynat (özellikle iPhone).
+2. Okuldan logo ve marka kullanım izni; sonra `npm run brand:official`.
+3. Repo görünürlüğü kararı (ürün sahibi).
+4. Demo sonrası: gerçek backend ve model bağlantısı için kapsam (`src/services`).
