@@ -86,7 +86,7 @@ const makers: Record<string, (r: Rand, lv: Level) => Draft> = {
     const k = lv === 'easy' ? 1 : r.int(2, 5);
     const c = r.int(1, 15);
     const left = `${k > 1 ? k : ''}x + ${c}`;
-    return { text: `${left} = ${k * x + c} ise x kaçtır? | If ${left} = ${k * x + c}, what is x?`, answer: String(x), wrong: [String(x + c), String(k * x), String(x + 1)], steps: [`İki yandan ${c} çıkar: ${k > 1 ? k : ''}x = ${k * x} | Take ${c} from both sides: ${k > 1 ? k : ''}x = ${k * x}`, ...(k > 1 ? [`İki yanı ${k} ile böl: x = ${x} | Divide both sides by ${k}: x = ${x}`] : []), `Kontrol: ${k > 1 ? `${k} × ` : ''}${x} + ${c} = ${k * x + c} | Check: ${k > 1 ? `${k} × ` : ''}${x} + ${c} = ${k * x + c}`], visual: { kind: 'balance', left, right: String(k * x + c) } };
+    return { text: `${left} = ${k * x + c} ise x kaçtır? | If ${left} = ${k * x + c}, what is x?`, answer: String(x), wrong: [String(x + c), String(k * x), String(x + 1)], steps: [`İki yandan ${c} çıkar: ${k > 1 ? k : ''}x = ${k * x} | Take ${c} from both sides: ${k > 1 ? k : ''}x = ${k * x}`, ...(k > 1 ? [`İki yanı ${k} ile böl: x = ${x} | Divide both sides by ${k}: x = ${x}`] : [])], visual: { kind: 'balance', left, right: String(k * x + c) } };
   },
   'm6-angles': (r) => {
     const sup = r.int(0, 1) === 1;
