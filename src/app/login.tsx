@@ -74,7 +74,8 @@ export default function Login() {
         {tab === 'email' && <Field label={t('login.email')} value={f.email} onChangeText={put('email')} keyboardType="email-address" autoCapitalize="none" autoComplete="email" placeholder="ogretmen@cezeri.demo" />}
         {tab !== 'phone' && (
           <View>
-            <Field label={t('login.password')} value={f.password} onChangeText={put('password')} secureTextEntry={!show} autoCapitalize="none" placeholder="1234" onSubmitEditing={submit} style={{ paddingRight: 54 }} />
+            {/* A demo password: this content type keeps iOS from offering to save it over the first lesson. */}
+            <Field label={t('login.password')} value={f.password} onChangeText={put('password')} secureTextEntry={!show} textContentType="oneTimeCode" autoCapitalize="none" placeholder="1234" onSubmitEditing={submit} style={{ paddingRight: 54 }} />
             <View style={{ position: 'absolute', right: 4, top: 27 }}>
               <IconBtn icon={show ? 'eye-off-outline' : 'eye-outline'} label={t(show ? 'login.hide' : 'login.show')} onPress={() => setShow(!show)} />
             </View>
@@ -136,6 +137,8 @@ export default function Login() {
         </View>
         <View style={{ flex: 1, backgroundColor: c.cream, borderTopLeftRadius: radius.l, borderTopRightRadius: radius.l, marginTop: -40, padding: 22, paddingBottom: inset.bottom + 30 }}>{form}</View>
       </ScrollView>
+      {/* Keeps the clock and battery readable when the page is scrolled. */}
+      <View style={{ position: 'absolute', top: 0, left: 0, right: 0, height: inset.top, backgroundColor: c.deep }} />
     </KeyboardRoom>
   );
 }

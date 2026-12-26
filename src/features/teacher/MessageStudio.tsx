@@ -9,7 +9,7 @@ import { draftMessage, type MessageTone } from '@/services/ai/assistants';
 import { wait } from '@/services/mockApi';
 import { useAttempts, useMe, useStore } from '@/store';
 import { c, radius } from '@/theme/tokens';
-import { Avatar, Btn, Card, Choice, Cols, Empty, Field, Icon, Notice, Row, Sheet, Tap, Txt } from '@/ui/kit';
+import { Avatar, Btn, Card, Choice, Cols, Empty, Field, Icon, Notice, Reveal, Row, Sheet, Tap, Txt } from '@/ui/kit';
 
 import { ClassPicker, Labelled, Working } from './parts';
 
@@ -57,7 +57,7 @@ export function MessageStudio() {
         <Labelled label={t('msg.tone')}><Choice value={tone} onChange={setTone} options={(['progress', 'support', 'homework'] as const).map((k) => ({ id: k, label: t(`msg.${k}`) }))} /></Labelled>
         <Btn icon="creation" title={t('msg.draft')} loading={busy} disabled={!parent} onPress={make} />
       </Card>
-      <View style={{ gap: 14 }}>
+      <Reveal when={busy ? 'busy' : draft ? 'done' : sent ? 'sent' : null}>
         {busy ? <Working text={t('studio.busyMsg')} /> : draft && parent ? (
           <Card style={{ gap: 14 }}>
             <Txt v="label" color={c.muted}>{t('msg.to', { x: parent.name })}</Txt>
@@ -67,7 +67,7 @@ export function MessageStudio() {
         ) : sent && parent ? (
           <Notice tone="good" title={t('msg.sent')} text={t('msg.sentText', { x: parent.name })} action={t('msg.openThread')} onAction={() => router.push(`/messages?to=${parent.id}`)} />
         ) : <Empty icon="email-edit-outline" title={t('te.q.msg')} text={t('studio.text')} />}
-      </View>
+      </Reveal>
       <Sheet open={open} onClose={() => setOpen(false)} title={t('msg.child')}>
         <ClassPicker value={cid} onChange={setCid} />
         <View>{users.filter((u) => u.role === 'student' && u.classId === cid).map((u, i, all) => <Row key={u.id} last={i === all.length - 1} left={<Avatar name={u.name} size={36} />} title={u.name} right={u.id === kid ? <Icon name="check" color={c.good} /> : undefined} onPress={() => { setKid(u.id); setDraft(null); setSent(false); setOpen(false); }} />)}</View>

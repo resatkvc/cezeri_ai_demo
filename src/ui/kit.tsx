@@ -1,5 +1,5 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View, type PressableProps, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { FadeInDown, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -209,13 +209,36 @@ export function Row({ left, title, sub, right, onPress, last }: { left?: React.R
   return onPress ? <Tap onPress={onPress} label={[title, sub].filter(Boolean).join(', ')} style={st}>{body}</Tap> : <View style={st}>{body}</View>;
 }
 
+type Ref<T extends React.ElementType> = React.RefObject<React.ComponentRef<T> | null>;
+const PageScroll = React.createContext<{ scroll: Ref<typeof ScrollView>; content: Ref<typeof View> } | null>(null);
+/** On a phone, new results appear further down the page; this brings them into view each time `when` gets a new value. */
+export function Reveal({ when, children }: { when: string | null; children: React.ReactNode }) {
+  const page = React.useContext(PageScroll);
+  const wide = useWide();
+  const box = useRef<React.ComponentRef<typeof View>>(null);
+  useEffect(() => {
+    if (!when || wide || !page) return;
+    const later = setTimeout(() => {
+      if (page.content.current) box.current?.measureLayout(page.content.current, (_x, y) => page.scroll.current?.scrollTo({ y: Math.max(0, y - 16), animated: true }));
+    }, 80);
+    return () => clearTimeout(later);
+  }, [when, wide, page]);
+  return <View ref={box} collapsable={false} style={{ gap: 14 }}>{children}</View>;
+}
 export function Page({ children, hero, narrow, bottom }: { children: React.ReactNode; hero?: React.ReactNode; narrow?: boolean; bottom?: React.ReactNode }) {
   const wide = useWide();
+  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const content = useRef<React.ComponentRef<typeof View>>(null);
+  const place = useMemo(() => ({ scroll, content }), []);
   return (
     <View style={{ flex: 1, backgroundColor: c.cream }}>
-      <ScrollView contentContainerStyle={{ paddingBottom: 36 }} keyboardShouldPersistTaps="handled">
-        {hero}
-        <View style={{ width: '100%', maxWidth: narrow ? 760 : 1180, alignSelf: 'center', padding: wide ? 32 : 18, gap: wide ? 26 : 22 }}>{children}</View>
+      <ScrollView ref={scroll} contentContainerStyle={{ paddingBottom: 36 }} keyboardShouldPersistTaps="handled">
+        <View ref={content} collapsable={false}>
+          {hero}
+          <PageScroll.Provider value={place}>
+            <View style={{ width: '100%', maxWidth: narrow ? 760 : 1180, alignSelf: 'center', padding: wide ? 32 : 18, gap: wide ? 26 : 22 }}>{children}</View>
+          </PageScroll.Provider>
+        </View>
       </ScrollView>
       {bottom}
     </View>

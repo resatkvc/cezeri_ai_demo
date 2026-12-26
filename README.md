@@ -17,7 +17,12 @@ npm run ios        # iPhone simülatörü (Expo Go)
 npm run android    # Android emülatörü (Expo Go)
 ```
 
-Telefonda denemek için Expo Go'yu kurun, `npm start` çalıştırın ve QR kodu okutun.
+### Telefonda deneme
+
+1. Telefona **Expo Go** uygulamasını kurun. Telefon ve bilgisayar aynı Wi-Fi ağında olmalı.
+2. Bilgisayarda `npm start` çalıştırın.
+3. **Android:** Expo Go içinden QR kodu okutun. **iPhone:** önce hem bilgisayarda (`npx expo login`) hem de telefondaki Expo Go'da **aynı Expo hesabıyla** giriş yapın, sonra kamerayla QR kodu okutun.
+4. Bağlanmazsa `npx expo start --tunnel` deneyin (ilk seferde yardımcı bir paket kurmayı önerir); bazı okul ve misafir ağları cihazları birbirinden ayırır.
 
 ### Diğer komutlar
 
@@ -56,7 +61,7 @@ Sunum akışı: [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md)
 
 - Fotoğraftan soru: basılı, tek satırlık metni cihazın üzerinde okur (Tesseract). Fotoğraf hiçbir yere gönderilmez. El yazısı ve üst üste yazılmış kesirler güvenilir okunmaz; bu yüzden öğrenci metni gönderilmeden önce onaylar.
 - AI öğretmen kural tabanlıdır. Kesir, yüzde, oran, dört işlem ve basit denklem sorularını çözer, içerikteki konuları anlatır; bunların dışındaki sorularda bunu söyler.
-- Ses, cihazın kendi seslerini kullanır. Türkçe ses kurulu değilse yalnızca altyazı görünür.
+- Derslerin ve sık sorulan soruların sesi önceden yapay zekâ ile kaydedilmiştir (Supertonic 3). Yeni sorulan bir sorunun cevabı ve "Elif" dışındaki isimler cihazın kendi sesiyle okunur; Türkçe ses kurulu değilse yalnızca altyazı görünür.
 - Sesle soru sormak Expo Go'da çalışmaz; yazılı giriş açılır. Web'de tarayıcının desteği gerekir, tarayıcı ses tanımayı kendi bulut servisiyle yapabilir.
 - Veriler yalnızca o cihazda saklanır; iki telefon arasında eşitlenmez.
 - Öğretmenin elle yazdığı metinler çevrilmez, iki dilde de yazıldığı gibi görünür.
@@ -72,8 +77,8 @@ Sunum akışı: [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md)
 | `src/services` | Sahte API, AI, ses ve mikrofon |
 | `src/store` | Kalıcı demo verisi |
 | `src/content` | Dersler, sorular, video ve PDF bağlantıları |
-| `media-pipeline` | Video, PDF ve ikonları üreten yerel araç |
+| `media-pipeline` | Video, ses, PDF, 3D sınıf ve öğretmenleri üreten yerel araç |
 
 Gerçek bir ürüne geçerken `src/services/mockApi.ts` ve `src/services/ai` gerçek servislerle değiştirilir; ekranlar aynı kalır.
 
-Belgeler: [gereksinimler](docs/MASTER_PROMPT.md), [proje hafızası](docs/PROJECT_MEMORY.md), [çalışma kuralları](CLAUDE.md). Seslerin lisansları: [media-pipeline/README.md](media-pipeline/README.md).
+Belgeler: [gereksinimler](docs/MASTER_PROMPT.md), [proje hafızası](docs/PROJECT_MEMORY.md), [çalışma kuralları](CLAUDE.md). Seslerin ve modellerin lisansları: [media-pipeline/README.md](media-pipeline/README.md).

@@ -10,7 +10,7 @@ import { wait } from '@/services/mockApi';
 import { classes, useMe, useStore } from '@/store';
 import { c } from '@/theme/tokens';
 import { BoardPicture } from '@/ui/Board';
-import { Appear, Btn, Card, Choice, Cols, Empty, Field, IconBtn, MathText, Notice, Sheet, Txt } from '@/ui/kit';
+import { Appear, Btn, Card, Choice, Cols, Empty, Field, IconBtn, MathText, Notice, Reveal, Sheet, Txt } from '@/ui/kit';
 
 import { ClassPicker, Labelled, TopicPicker, Working } from './parts';
 
@@ -70,7 +70,7 @@ export function QuizStudio({ subjectId }: { subjectId: SubjectId }) {
           {source === 'ai' && smart && <Labelled label={t('studio.level')}><Choice value={level} onChange={setLevel} options={(['easy', 'medium', 'hard'] as const).map((k) => ({ id: k, label: t(`level.${k}`) }))} /></Labelled>}
           <Btn icon={source === 'ai' ? 'creation' : 'playlist-plus'} title={t('studio.make')} loading={busy} onPress={make} />
         </Card>
-        <View style={{ gap: 14 }}>
+        <Reveal when={busy ? 'busy' : list.length ? 'done' : null}>
           {busy ? <Working text={t('studio.busy')} /> : !list.length ? <Empty icon="head-question-outline" title={t('studio.empty')} text={t('studio.emptyText')} /> : (
             <>
               {few && <Notice tone="navy" title={t('studio.fewer', { n: list.length })} />}
@@ -92,7 +92,7 @@ export function QuizStudio({ subjectId }: { subjectId: SubjectId }) {
               ))}
             </>
           )}
-        </View>
+        </Reveal>
       </Cols>
       <Sheet open={!!edit} onClose={() => setEdit(null)} title={t('studio.edit')}>
         {edit && (
