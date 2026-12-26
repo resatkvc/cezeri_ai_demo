@@ -1,6 +1,6 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View, type PressableProps, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from 'react-native';
+import { ActivityIndicator, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View, type PressableProps, type StyleProp, type TextInputInstance, type TextInputProps, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { FadeInDown, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -128,7 +128,7 @@ export function Choice<T extends string>({ options, value, onChange, dark }: { o
   );
 }
 
-export function Field({ label, error, style, ...p }: TextInputProps & { label: string; error?: string }) {
+export function Field({ label, error, style, ref, ...p }: TextInputProps & { label: string; error?: string; ref?: React.Ref<TextInputInstance> }) {
   const [focus, setFocus] = useState(false);
   return (
     <View style={{ gap: 6 }}>
@@ -136,6 +136,7 @@ export function Field({ label, error, style, ...p }: TextInputProps & { label: s
         {label}
       </Txt>
       <TextInput
+        ref={ref}
         accessibilityLabel={label}
         placeholderTextColor="#76868F"
         {...p}

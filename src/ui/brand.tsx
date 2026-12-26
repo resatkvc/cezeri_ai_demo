@@ -4,6 +4,7 @@ import { Image, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { MarkShape } from '@/brand';
+import { useT } from '@/i18n';
 import { c, font } from '@/theme/tokens';
 import { BlueprintBackdrop } from '@/visuals/Visual';
 
@@ -29,6 +30,18 @@ export const Logo = ({ size = 36, onLight, compact }: { size?: number; onLight?:
     {!compact && school !== null && <Image source={school} accessibilityLabel="Cezeri Bilim ve Teknoloji Okulları" resizeMode="contain" style={{ height: size, width: size * 2.53, marginLeft: size * 0.3 }} />}
   </View>
 );
+
+/** The motto in two lines, for dark surfaces. */
+export function Slogan({ size, center }: { size: number; center?: boolean }) {
+  const { t } = useT();
+  const line = { fontFamily: font.bold, fontSize: size, lineHeight: Math.round(size * 1.28), textAlign: center ? 'center' : 'left' } as const;
+  return (
+    <View accessible accessibilityLabel={`${t('slogan.1')} ${t('slogan.2')}`}>
+      <Text style={[line, { color: c.white }]}>{t('slogan.1')}</Text>
+      <Text style={[line, { color: c.goldBright }]}>{t('slogan.2')}</Text>
+    </View>
+  );
+}
 
 /** Navy surface. The slowly turning gears are kept for the few places that tell the Cezerî story. */
 export function Blueprint({ children, style, gears }: { children?: React.ReactNode; style?: object; gears?: boolean }) {

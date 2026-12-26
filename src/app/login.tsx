@@ -1,110 +1,119 @@
 import { router } from 'expo-router';
-import React, { useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import React, { useRef, useState } from 'react';
+import { ScrollView, Text, View, type TextInputInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { DEMO } from '@/domain/seed';
-import type { User } from '@/domain/types';
+import type { Role, User } from '@/domain/types';
 import { useT, type Key } from '@/i18n';
 import { ApiError, DEMO_OTP, api } from '@/services/mockApi';
 import { useStore } from '@/store';
-import { c, radius } from '@/theme/tokens';
-import { Logo, TeamPhoto } from '@/ui/brand';
-import { Avatar, Btn, Choice, Field, IconBtn, Notice, Row, Sheet, Tap, Txt, useWide } from '@/ui/kit';
+import { c, font, radius } from '@/theme/tokens';
+import { Logo, Slogan, TeamPhoto } from '@/ui/brand';
+import { Btn, Field, Icon, IconBtn, Notice, Tap, Txt, useWide } from '@/ui/kit';
 import { KeyboardRoom } from '@/ui/keyboard';
-import { ROLE_COLOR, RoleCards, enter } from '@/ui/RoleSwitcher';
+import { ROLE_ICON } from '@/ui/roles';
 import { LangSwitch, homeOf } from '@/ui/shell';
 
-type Tab = 'number' | 'email' | 'phone';
+const ROLES: Role[] = ['student', 'teacher', 'parent', 'admin'];
+type Problem = { code: ApiError['code']; owner?: Role };
 
 export default function Login() {
   const { t } = useT();
   const wide = useWide();
   const inset = useSafeAreaInsets();
   const users = useStore((s) => s.users);
-  const [tab, setTab] = useState<Tab>('number');
-  const [f, setF] = useState({ number: '', email: '', password: '', phone: '', code: '' });
+  const [role, setRole] = useState<Role>('student');
+  const [phone, setPhone] = useState(false);
+  const [f, setF] = useState({ name: '', password: '', phone: '', code: '' });
   const [show, setShow] = useState(false);
   const [otpUser, setOtpUser] = useState<User | null>(null);
   const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState<Key | null>(null);
-  const [google, setGoogle] = useState(false);
+  const [bad, setBad] = useState<Problem | null>(null);
+  const secret = useRef<TextInputInstance>(null);
   const put = (k: keyof typeof f) => (v: string) => {
-    setErr(null);
+    setBad(null);
     setF((x) => ({ ...x, [k]: v }));
+  };
+  const pick = (r: Role) => {
+    setRole(r);
+    setBad(null);
+    setOtpUser(null);
   };
   const open = (u: User) => {
     useStore.getState().login(u.id);
     router.replace(homeOf(u.role) as never);
   };
-  const run = async (job: () => Promise<void>) => {
+  const submit = async () => {
+    if (busy) return;
     setBusy(true);
-    setErr(null);
+    setBad(null);
     try {
-      await job();
+      if (!phone) open(await api.login(users, role, f.name, f.password));
+      else if (!otpUser) setOtpUser(await api.requestOtp(users, role, f.phone));
+      else {
+        await api.verifyOtp(f.code);
+        open(otpUser);
+      }
     } catch (e) {
-      setErr(`err.${e instanceof ApiError ? e.code : 'credentials'}` as Key);
+      setBad(e instanceof ApiError ? { code: e.code, owner: e.owner } : { code: 'credentials' });
     } finally {
       setBusy(false);
     }
   };
-  const submit = () =>
-    run(async () => {
-      if (tab === 'number') return open(await api.loginNumber(users, f.number, f.password));
-      if (tab === 'email') return open(await api.loginEmail(users, f.email, f.password));
-      if (!otpUser) return setOtpUser(await api.requestOtp(users, f.phone));
-      await api.verifyOtp(f.code);
-      open(otpUser);
-    });
+  const other = bad?.owner;
 
   const form = (
-    <View style={{ gap: 24, width: '100%', maxWidth: 480, alignSelf: 'center' }}>
-      <View style={{ gap: 6 }}>
+    <View style={{ gap: 20, width: '100%', maxWidth: 460, alignSelf: 'center' }}>
+      <View style={{ gap: 4 }}>
         <Txt v="display" heading>{t('login.title')}</Txt>
         <Txt>{t('login.sub')}</Txt>
       </View>
-      <View style={{ gap: 12 }}>
-        <Txt v="h3" color={c.deep}>{t('login.quick')}</Txt>
-        <RoleCards onPick={enter} />
+      <View accessibilityRole="tablist" style={{ flexDirection: 'row', gap: 8 }}>
+        {ROLES.map((r) => {
+          const on = r === role;
+          return (
+            <Tap key={r} accessibilityRole="tab" accessibilityState={{ selected: on }} label={t(`login.as.${r}`)} onPress={() => pick(r)} style={{ flex: 1, alignItems: 'center', gap: 5, paddingVertical: 11, borderRadius: radius.m, borderWidth: 1, borderColor: on ? c.navy : c.line, backgroundColor: on ? c.navy : c.white }}>
+              <Icon name={ROLE_ICON[r]} size={24} color={on ? c.goldBright : c.muted} />
+              <Text numberOfLines={1} style={{ fontFamily: on ? font.bold : font.semi, fontSize: 14, color: on ? c.white : c.deep }}>{t(`login.role.${r}`)}</Text>
+            </Tap>
+          );
+        })}
       </View>
       <View style={{ gap: 14 }}>
-        <Txt v="h3" color={c.deep}>{t('login.or')}</Txt>
-        <Choice<Tab> value={tab} onChange={(v) => { setTab(v); setErr(null); setOtpUser(null); }} options={[{ id: 'number', label: t('login.tab.number') }, { id: 'email', label: t('login.tab.email') }, { id: 'phone', label: t('login.tab.phone') }]} />
-        {tab === 'number' && <Field label={t('login.number')} value={f.number} onChangeText={put('number')} keyboardType="number-pad" placeholder="6101" />}
-        {tab === 'email' && <Field label={t('login.email')} value={f.email} onChangeText={put('email')} keyboardType="email-address" autoCapitalize="none" autoComplete="email" placeholder="ogretmen@cezeri.demo" />}
-        {tab !== 'phone' && (
-          <View>
-            {/* A demo password: this content type keeps iOS from offering to save it over the first lesson. */}
-            <Field label={t('login.password')} value={f.password} onChangeText={put('password')} secureTextEntry={!show} textContentType="oneTimeCode" autoCapitalize="none" placeholder="1234" onSubmitEditing={submit} style={{ paddingRight: 54 }} />
-            <View style={{ position: 'absolute', right: 4, top: 27 }}>
-              <IconBtn icon={show ? 'eye-off-outline' : 'eye-outline'} label={t(show ? 'login.hide' : 'login.show')} onPress={() => setShow(!show)} />
-            </View>
-          </View>
-        )}
-        {tab === 'phone' && !otpUser && <Field label={t('login.phone')} value={f.phone} onChangeText={put('phone')} keyboardType="phone-pad" placeholder="555 000 00 01" onSubmitEditing={submit} />}
-        {tab === 'phone' && otpUser && (
+        {!phone && (
           <>
-            <Notice tone="navy" title={t('login.codeInfo', { code: DEMO_OTP })} action={t('login.otherPhone')} onAction={() => { setOtpUser(null); setErr(null); }} />
+            <Field label={t(role === 'student' ? 'login.id' : 'login.email')} value={f.name} onChangeText={put('name')} keyboardType={role === 'student' ? 'default' : 'email-address'} autoCapitalize="none" autoCorrect={false} autoComplete="username" returnKeyType="next" onSubmitEditing={() => secret.current?.focus()} submitBehavior="submit" />
+            <View>
+              {/* This content type keeps iOS from offering to save a demo password over the first lesson. */}
+              <Field ref={secret} label={t('login.password')} value={f.password} onChangeText={put('password')} secureTextEntry={!show} textContentType="oneTimeCode" autoCapitalize="none" autoCorrect={false} returnKeyType="go" onSubmitEditing={submit} style={{ paddingRight: 54 }} />
+              <View style={{ position: 'absolute', right: 4, top: 27 }}>
+                <IconBtn icon={show ? 'eye-off-outline' : 'eye-outline'} label={t(show ? 'login.hide' : 'login.show')} onPress={() => setShow(!show)} />
+              </View>
+            </View>
+          </>
+        )}
+        {phone && !otpUser && <Field label={t('login.phone')} value={f.phone} onChangeText={put('phone')} keyboardType="phone-pad" placeholder="5xx xxx xx xx" onSubmitEditing={submit} />}
+        {phone && otpUser && (
+          <>
+            <Notice tone="navy" title={t('login.codeInfo', { code: DEMO_OTP })} action={t('login.otherPhone')} onAction={() => { setOtpUser(null); setBad(null); }} />
             <Field label={t('login.code')} value={f.code} onChangeText={put('code')} keyboardType="number-pad" maxLength={6} onSubmitEditing={submit} autoFocus />
           </>
         )}
-        {!(tab === 'phone' && otpUser) && <Txt v="small" color={c.muted}>{t('login.hint', { x: tab === 'number' ? '6101 / 1234' : tab === 'email' ? 'ogretmen@cezeri.demo / 1234' : '555 000 00 01' })}</Txt>}
-        {err && <Notice tone="bad" title={t(err)} />}
-        <Btn full loading={busy} title={t(tab !== 'phone' ? 'login.do' : otpUser ? 'login.verify' : 'login.sendCode')} onPress={submit} />
-        <Btn full kind="outline" icon="google" title={t('login.google')} onPress={() => setGoogle(true)} />
-        <Tap onPress={() => router.push('/forgot')} label={t('login.forgot')} style={{ alignSelf: 'center', minHeight: 44, justifyContent: 'center', paddingHorizontal: 12 }}>
-          <Txt v="label" color={c.goldInk}>{t('login.forgot')}</Txt>
-        </Tap>
-      </View>
-      <Sheet open={google} onClose={() => setGoogle(false)} title={t('login.google.t')}>
-        <Notice tone="navy" title={t('login.google.d')} />
-        <View>
-          {Object.values(DEMO).map((id, i) => {
-            const u = users.find((x) => x.id === id)!;
-            return <Row key={id} last={i === 3} left={<Avatar name={u.name} color={ROLE_COLOR[u.role]} />} title={u.name} sub={`${u.email}, ${t(`role.${u.role}`)}`} onPress={() => { setGoogle(false); open(u); }} />;
-          })}
+        {bad && (other ? (
+          <Notice tone="bad" title={t('err.role', { x: t(`login.role.${role}`) })} text={t('err.roleText', { x: t(`login.role.${other}`) })} action={t('err.roleDo', { x: t(`login.role.${other}`) })} onAction={() => pick(other)} />
+        ) : (
+          <Notice tone="bad" title={t(`err.${bad.code}` as Key)} />
+        ))}
+        <Btn full loading={busy} title={t(!phone ? 'login.do' : otpUser ? 'login.verify' : 'login.sendCode')} onPress={submit} />
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
+          <Tap onPress={() => { setPhone(!phone); setOtpUser(null); setBad(null); }} label={t(phone ? 'login.withPassword' : 'login.withPhone')} style={{ minHeight: 44, justifyContent: 'center' }}>
+            <Txt v="label" color={c.goldInk}>{t(phone ? 'login.withPassword' : 'login.withPhone')}</Txt>
+          </Tap>
+          <Tap onPress={() => router.push('/forgot')} label={t('login.forgot')} style={{ minHeight: 44, justifyContent: 'center' }}>
+            <Txt v="label" color={c.goldInk}>{t('login.forgot')}</Txt>
+          </Tap>
         </View>
-      </Sheet>
+      </View>
     </View>
   );
 
@@ -115,13 +124,13 @@ export default function Login() {
           <View style={{ padding: 44, paddingBottom: 12 }}><Logo size={46} /></View>
           <TeamPhoto blend label={t('login.team')} style={{ width: '100%', aspectRatio: 1.5 }} />
           <View style={{ gap: 14, padding: 44, paddingTop: 12 }}>
-            <Txt v="display" color={c.white} style={{ maxWidth: 480 }} heading>{t('login.hero')}</Txt>
+            <Slogan size={30} />
             <Txt v="small" color={c.onNavySoft}>Cezeri AI v.01</Txt>
           </View>
         </View>
-        <ScrollView style={{ flex: 1.05 }} contentContainerStyle={{ padding: 44 }} keyboardShouldPersistTaps="handled">
-          <View style={{ alignItems: 'flex-end', marginBottom: 12 }}><LangSwitch /></View>
-          {form}
+        <ScrollView style={{ flex: 1.05 }} contentContainerStyle={{ flexGrow: 1, padding: 44 }} keyboardShouldPersistTaps="handled">
+          <View style={{ alignItems: 'flex-end' }}><LangSwitch /></View>
+          <View style={{ flexGrow: 1, justifyContent: 'center', paddingVertical: 24 }}>{form}</View>
         </ScrollView>
       </KeyboardRoom>
     );
@@ -133,9 +142,10 @@ export default function Login() {
             <Logo size={38} />
             <LangSwitch dark />
           </View>
-          <TeamPhoto blend label={t('login.team')} style={{ width: '100%', aspectRatio: 1.7 }} />
+          <View style={{ paddingHorizontal: 20, paddingTop: 18 }}><Slogan size={21} /></View>
+          <TeamPhoto blend label={t('login.team')} style={{ width: '100%', aspectRatio: 1.9 }} />
         </View>
-        <View style={{ flex: 1, backgroundColor: c.cream, borderTopLeftRadius: radius.l, borderTopRightRadius: radius.l, marginTop: -40, padding: 22, paddingBottom: inset.bottom + 30 }}>{form}</View>
+        <View style={{ flex: 1, backgroundColor: c.cream, borderTopLeftRadius: radius.l, borderTopRightRadius: radius.l, marginTop: -30, padding: 22, paddingBottom: inset.bottom + 30 }}>{form}</View>
       </ScrollView>
       {/* Keeps the clock and battery readable when the page is scrolled. */}
       <View style={{ position: 'absolute', top: 0, left: 0, right: 0, height: inset.top, backgroundColor: c.deep }} />
