@@ -23,7 +23,7 @@ export default function Studio() {
       <View style={{ gap: 8 }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
           <Txt v="h1">{t('studio.t')}</Txt>
-          <Tag text={t('tutor.demo')} tone="gold" />
+          <View><Tag text={t('tutor.demo')} tone="gold" /></View>
         </View>
         <Txt>{t('studio.text')}</Txt>
       </View>

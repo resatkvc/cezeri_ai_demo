@@ -12,6 +12,7 @@ import { c, radius } from '@/theme/tokens';
 import { Blueprint } from '@/ui/brand';
 import { Avatar, Btn, Card, Cols, Icon, Page, Row, Tag, Txt } from '@/ui/kit';
 import { ROLE_COLOR } from '@/ui/RoleSwitcher';
+import { NAV } from '@/ui/shell';
 
 export default function Profile() {
   const { t, l } = useT();
@@ -36,10 +37,11 @@ export default function Profile() {
         <Card style={{ gap: 12 }}>
           <Txt v="h2">{t('profile.packages')}</Txt>
           {owned.length ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{owned.map((p) => <Tag key={p.id} text={l(p.title)} icon={p.icon} tone="gold" />)}</View> : <Txt>{t('profile.noPackages')}</Txt>}
-          <Btn small kind="outline" icon="package-variant" title={t('nav.market')} onPress={() => router.push('/market')} style={{ alignSelf: 'flex-start' }} />
         </Card>
       )}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+        {/* Phones have no sidebar, so the secondary pages are reached from here. */}
+        {NAV[me.role].more.map((k) => <Btn key={k.href} kind="outline" icon={k.icon} title={t(k.key)} onPress={() => router.push(k.href as never)} style={{ flexGrow: 1 }} />)}
         <Btn kind="outline" icon="cog-outline" title={t('nav.settings')} onPress={() => router.push('/settings')} style={{ flexGrow: 1 }} />
         <Btn kind="danger" icon="logout" title={t('profile.logout')} onPress={() => { logout(); router.replace('/login'); }} style={{ flexGrow: 1 }} />
       </View>
