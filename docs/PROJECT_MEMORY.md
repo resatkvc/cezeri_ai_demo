@@ -10,7 +10,7 @@ Cezeri AI v.01 (0.1.0) tamamlandı ve `v.01` etiketiyle işaretlendi (26 Aralık
 | Renk ve yazı | Navy #0F2E4A / #06213B, altın #D1A14A / #E8B240, krem #F7F5ED, Barlow | Okulun sitesinin CSS'inden ölçüldü |
 | Tasarım fikri | Cezeri'nin su saati, dişliler ve otomatlar | Okulun adını taşıyan mühendise bağlı özgün kimlik |
 | AI öğretmenler | Mizan (Matematik, Bilişim), Damla (Fen), Divit (Türkçe, Sosyal), Echo (İngilizce) | Microsoft Rocketbox (MIT) 3D insanları, `media-pipeline/teacher.mjs` ile saydam WebP kliplere çekildi. Uygulamada 3D motoru yok; klipler üç platformda aynı görünür |
-| Videolar | `media-pipeline/` ile uygulamanın kendi çizimlerinden üretiliyor, seslendirme Piper | Özgün içerik, CC0 / public domain sesler |
+| Videolar | `media-pipeline/video.mjs`: sınıf, yeni öğretmenler ve uygulamanın kendi tahta çizimleri; seslendirme Supertonic 3 | Özgün içerik. Piper'da Türkçe kadın sesi yoktu, Damla ve Echo erkek sesiyle konuşuyordu. Supertonic (OpenRAIL-M) sesin yapay olduğunun belirtilmesini ister; videonun başında ve Ayarlar'da yazıyor |
 | AI | Kural tabanlı, saf fonksiyonlar; gerçek çözücü ve soru üretici | LLM kullanılmaması istendi |
 | Veri | Zustand + AsyncStorage; geçmiş sonuçlar `seededAt` değerinden yeniden üretilir | Küçük ve tekrarlanabilir demo verisi |
 | Rol koruması | Her rol klasörünün `_layout.tsx` dosyasında `RoleArea` | Tek koruma üst düzeyde olunca rol değişimi yanlış sayfaya düşüyordu (#22) |
