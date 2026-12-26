@@ -36,6 +36,7 @@ Durum: uygulama kodunun tamamı (`src/`) TypeScript, JavaScript'ten taşınacak 
 ## Git
 - Doğrudan `main` üzerinde geliştirme yok. Her iş: issue → branch (`feature/…`, `fix/…`, `docs/…`) → push → PR → kontrol → merge → issue kapat.
 - Commit mesajları profesyonel İngilizce ve issue numaralı.
+- Commit ve PR metinlerine Claude ortak yazar satırı (`Co-Authored-By`) veya araç imzası eklenmez (ürün sahibinin isteği).
 - GitHub Actions workflow'u oluşturma veya çalıştırma (limit 12 Ocak 2027'ye kadar dolu).
 - Repo görünürlüğünü ürün sahibinin açık onayı olmadan değiştirme.
 - Okulun resmi logosu repoya eklenmez (`assets/brand-private/` gitignore'dadır).

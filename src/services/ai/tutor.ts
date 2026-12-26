@@ -75,7 +75,7 @@ function explain(t: Topic, intro?: L): Reply {
 const stepsReply = (title: L, steps: L[], topicId: string | undefined, visual?: Block & { t: 'visual' }): Reply => ({
   intent: 'steps', topicId,
   blocks: [{ t: 'text', v: s('Hadi birlikte, adım adım çözelim. | Let us solve it together, step by step.') }, { t: 'steps', title, items: steps }, ...(visual ? [visual] : [])],
-  say: join(s('Hadi birlikte çözelim. | Let us solve it together.'), title, ...steps.map((x) => ({ tr: x.tr.replace(/[.!]?$/, '.'), en: x.en.replace(/[.!]?$/, '.') }))),
+  say: join(s('Hadi birlikte çözelim. | Let us solve it together.'), { tr: title.tr.replace(/[.!?]?$/, (m) => m || '.'), en: title.en.replace(/[.!?]?$/, (m) => m || '.') }, ...steps.map((x) => ({ tr: x.tr.replace(/[.!]?$/, '.'), en: x.en.replace(/[.!]?$/, '.') }))),
   suggestions: [chips.similar, chips.simpler, chips.repeat],
 });
 

@@ -1,0 +1,60 @@
+import { useEvent, useEventListener } from 'expo';
+import { VideoView, useVideoPlayer } from 'expo-video';
+import React, { useState } from 'react';
+import { View } from 'react-native';
+import Svg from 'react-native-svg';
+
+import type { Topic } from '@/content';
+import { media } from '@/content/media';
+import { useT } from '@/i18n';
+import { stopVoice } from '@/services/voice';
+import { c, radius } from '@/theme/tokens';
+import { BOARD, BlueprintBackdrop, Visual } from '@/visuals/Visual';
+
+import { Icon, Notice, Tap } from './kit';
+
+/** Bundled lesson video in the active language. Counts as watched after two thirds. */
+export function LessonVideo({ topic, onWatched, round = radius.l }: { topic: Topic; onWatched?: () => void; round?: number }) {
+  const { lang } = useT();
+  // A new player per language keeps the poster and the sound track in step.
+  return <Player key={`${topic.id}-${lang}`} topic={topic} onWatched={onWatched} round={round} />;
+}
+
+function Player({ topic, onWatched, round }: { topic: Topic; onWatched?: () => void; round: number }) {
+  const { lang, t } = useT();
+  const [started, setStarted] = useState(false);
+  const player = useVideoPlayer(media[topic.id].video[lang], (p) => {
+    p.timeUpdateEventInterval = 1;
+  });
+  const { status } = useEvent(player, 'statusChange', { status: player.status });
+  useEventListener(player, 'timeUpdate', ({ currentTime }) => {
+    if (player.duration > 0 && currentTime / player.duration > 0.66) onWatched?.();
+  });
+  if (status === 'error') return <Notice tone="bad" title={t('video.error')} />;
+  return (
+    <View style={{ width: '100%', aspectRatio: 16 / 9, borderRadius: round, overflow: 'hidden', backgroundColor: c.deep }}>
+      <VideoView player={player} style={{ width: '100%', height: '100%' }} nativeControls={started} contentFit="contain" allowsPictureInPicture={false} accessibilityLabel={topic.title[lang]} />
+      {!started && (
+        <Tap
+          label={t('video.play')}
+          onPress={() => {
+            stopVoice();
+            setStarted(true);
+            player.play();
+          }}
+          style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: c.navy }}
+        >
+          <Svg width="100%" height="100%" viewBox={`0 0 ${BOARD.w} ${BOARD.h}`} style={{ position: 'absolute' }}>
+            <BlueprintBackdrop w={BOARD.w} h={BOARD.h} />
+            <Visual spec={topic.scenes[0].visual} t={1} lang={lang} />
+          </Svg>
+          <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(6,33,59,0.45)' }}>
+            <View style={{ width: 74, height: 74, borderRadius: 37, backgroundColor: c.goldBright, alignItems: 'center', justifyContent: 'center' }}>
+              <Icon name="play" size={40} color={c.deep} />
+            </View>
+          </View>
+        </Tap>
+      )}
+    </View>
+  );
+}
