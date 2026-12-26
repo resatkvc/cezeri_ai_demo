@@ -231,7 +231,8 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
             onFocus={room.pause}
             onSubmitEditing={submit}
             returnKeyType="send"
-            submitBehavior="submit"
+            // On a phone the keyboard covers the classroom, and the answer is given on the board.
+            submitBehavior={wide ? 'submit' : 'blurAndSubmit'}
             placeholder={mic.listening ? t('tutor.listening') : t('tutor.placeholder')}
             placeholderTextColor="#6B7C87"
             style={{ flex: 1, minHeight: 48, borderRadius: radius.pill, backgroundColor: c.cream, borderWidth: 1, borderColor: '#C9D3DB', paddingHorizontal: 18, fontFamily: font.regular, fontSize: 16, color: c.ink }}
