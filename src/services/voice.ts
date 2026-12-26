@@ -3,6 +3,7 @@ import { create } from 'zustand';
 
 import { getTeacher, type Lang, type TeacherId } from '@/content';
 import { sentences, speakable } from '@/domain/speech';
+import { chooseVoice, type DeviceVoice } from '@/domain/voices';
 
 type VoiceState = { id: string | null; caption: string; index: number; total: number; /** Start and expected length of the current sentence. */ at: number; ms: number; missing: boolean };
 /** Who is speaking right now and which sentence; drives captions, mouth movement and the board. */
@@ -15,23 +16,18 @@ export const voiceProgress = (v: Pick<VoiceState, 'index' | 'total' | 'at' | 'ms
 const pace: Record<Lang, number> = { tr: 72, en: 66 };
 
 let token = 0;
-const cache: Partial<Record<Lang, string | null>> = {};
+let known: DeviceVoice[] | null = null;
 
-async function pickVoice(lang: Lang): Promise<string | undefined> {
-  if (cache[lang] === undefined) {
-    let voices: Speech.Voice[] = [];
-    for (let i = 0; i < 4 && !voices.length; i++) {
-      // browsers fill the voice list asynchronously
-      // and never answer at all when they have none
-      voices = await Promise.race([Speech.getAvailableVoicesAsync().catch(() => []), new Promise<Speech.Voice[]>((r) => setTimeout(() => r([]), 500))]);
-      if (!voices.length) await new Promise((r) => setTimeout(r, 150));
-    }
-    const mine = voices.filter((v) => v.language.toLowerCase().startsWith(lang));
-    const best = mine.find((v) => /yelda|google|samantha|enhanced|premium|natural/i.test(`${v.name} ${v.quality}`)) ?? mine[0];
-    cache[lang] = best?.identifier ?? null;
-    useVoice.setState({ missing: voices.length > 0 && !best });
+async function deviceVoices(): Promise<DeviceVoice[]> {
+  if (known) return known;
+  let voices: Speech.Voice[] = [];
+  for (let i = 0; i < 4 && !voices.length; i++) {
+    // browsers fill the voice list asynchronously
+    // and never answer at all when they have none
+    voices = await Promise.race([Speech.getAvailableVoicesAsync().catch(() => []), new Promise<Speech.Voice[]>((r) => setTimeout(() => r([]), 500))]);
+    if (!voices.length) await new Promise((r) => setTimeout(r, 150));
   }
-  return cache[lang] ?? undefined;
+  return (known = voices);
 }
 
 export function stopVoice() {
@@ -47,7 +43,10 @@ export async function say(id: string, text: string, lang: Lang, teacherId: Teach
   const t = getTeacher(teacherId);
   const parts = sentences(text);
   useVoice.setState({ id, caption: parts[0] ?? '', index: 0, total: Math.max(1, parts.length), at: Date.now(), ms: 60_000 });
-  const voice = await pickVoice(lang);
+  const voices = await deviceVoices();
+  const voice = chooseVoice(voices, lang, t.gender);
+  if (mine !== token) return false;
+  useVoice.setState({ missing: voices.length > 0 && !voice.id });
   for (let i = 0; i < parts.length && mine === token; i++) {
     const spoken = speakable(parts[i], lang);
     const speed = t.rate * rate;
@@ -68,7 +67,7 @@ export async function say(id: string, text: string, lang: Lang, teacherId: Teach
         pace[lang] = Math.min(140, Math.max(35, pace[lang] * 0.6 + ((took * speed) / spoken.length) * 0.4));
         end();
       };
-      Speech.speak(spoken, { language: lang === 'tr' ? 'tr-TR' : 'en-US', voice, pitch: t.pitch, rate: speed, onDone: finish, onStopped: end, onError: finish });
+      Speech.speak(spoken, { language: lang === 'tr' ? 'tr-TR' : 'en-US', voice: voice.id, pitch: t.pitch * voice.pitch, rate: speed, onDone: finish, onStopped: end, onError: finish });
     });
   }
   if (mine !== token) return false;

@@ -1,7 +1,7 @@
 import React from 'react';
 import Svg, { Circle, ClipPath, Defs, Ellipse, G, Line, Path, Rect, Text } from 'react-native-svg';
 
-import { useClock } from '@/teachers/TeacherLive';
+import { useClock } from '@/teachers/clock';
 import { font } from '@/theme/tokens';
 import { gearPath } from '@/visuals/Visual';
 

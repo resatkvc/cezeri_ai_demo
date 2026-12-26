@@ -15,7 +15,7 @@ import { useT, type Key } from '@/i18n';
 import { useListen } from '@/services/listen';
 import { stopVoice, useVoice } from '@/services/voice';
 import { useMe, useStore, visibleTopics } from '@/store';
-import { useClock } from '@/teachers/TeacherLive';
+import { useClock } from '@/teachers/clock';
 import { c, font, radius } from '@/theme/tokens';
 import { Appear, Btn, Chip, Icon, IconBtn, Row, Sheet, Tag, Tap, Txt, useWide } from '@/ui/kit';
 import { useKeyboardUp } from '@/ui/keyboard';
@@ -146,7 +146,7 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
             ? <View style={wide ? { paddingHorizontal: 24 } : undefined}><LessonVideo topic={topic} round={wide ? radius.l : 0} onWatched={() => me?.role === 'student' && useStore.getState().markWatched(me.id, topic.id)} /></View>
             : question && !wide ? <BoardQuestion q={question.q} onPick={(i) => answer(question.id, question.q, i)} onSkip={room.resume} /> : (
               <View style={{ width: '100%', aspectRatio: 1.6, maxHeight: '100%' }}>
-              <Room teacher={id} shot={shot} board={board} pointing={speaking && shot.kind !== 'teacher'} mood={busy ? 'think' : mic.listening ? 'listen' : 'idle'}>
+              <Room teacher={id} shot={shot} board={board} clip={busy || mic.listening ? 'listen' : !speaking ? 'idle' : shot.kind === 'teacher' ? 'talk' : 'point'}>
                 {question && (
                   <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', backgroundColor: 'rgba(15,46,74,0.96)' }}>
                     <View style={{ width: '100%', maxWidth: 560, flex: 1 }}><BoardQuestion q={question.q} onPick={(i) => answer(question.id, question.q, i)} onSkip={room.resume} /></View>

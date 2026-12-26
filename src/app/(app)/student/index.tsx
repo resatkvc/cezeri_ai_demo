@@ -9,14 +9,14 @@ import { LevelBar, SubjectDot, WeakList, openLesson } from '@/features/insight/p
 import { useLearner } from '@/features/insight/useLearner';
 import { useT } from '@/i18n';
 import { useMe, useStore } from '@/store';
-import { TeacherLive } from '@/teachers/TeacherLive';
+import { Portrait } from '@/teachers/Portrait';
 import { c, font, radius } from '@/theme/tokens';
 import { Blueprint } from '@/ui/brand';
 import { Trend } from '@/ui/charts';
 import { Appear, Card, Cols, Grid, Head, Icon, Page, Tag, Tap, Txt, useWide } from '@/ui/kit';
 import { WaterClock } from '@/ui/WaterClock';
 
-const PLAN_ICON: Record<PlanItem['kind'], string> = { assignment: 'clipboard-text-outline', review: 'refresh', video: 'play-circle-outline', quiz: 'pencil-outline', tutor: 'robot-happy-outline' };
+const PLAN_ICON: Record<PlanItem['kind'], string> = { assignment: 'clipboard-text-outline', review: 'refresh', video: 'play-circle-outline', quiz: 'pencil-outline', tutor: 'human-male-board' };
 
 export default function StudentHome() {
   const { t, l } = useT();
@@ -89,7 +89,7 @@ export default function StudentHome() {
           {teachers.map((p, i) => (
             <Appear key={p.id} i={i} style={{ flex: 1 }}>
               <Tap onPress={() => router.push(`/tutor/${p.id}`)} label={`${t('tutor.meet', { name: p.name })}, ${l(getSubject(p.subjects[0]).title)}`} style={{ backgroundColor: getSubject(p.subjects[0]).wash, borderRadius: radius.l, alignItems: 'center', overflow: 'hidden', paddingTop: 8 }}>
-                <TeacherLive id={p.id} size={wide ? 128 : 76} bust mood="happy" fps={8} />
+                <Portrait id={p.id} size={wide ? 128 : 76} />
                 <View style={{ alignSelf: 'stretch', backgroundColor: c.white, borderTopWidth: 1, borderColor: c.line, alignItems: 'center', paddingVertical: 8 }}>
                   <Txt v="h3" color={c.deep}>{p.name}</Txt>
                   <Txt v="small" color={c.muted} lines={1}>{l(getSubject(p.subjects[0]).title)}</Txt>

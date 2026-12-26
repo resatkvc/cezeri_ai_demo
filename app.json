@@ -47,7 +47,8 @@
           "microphonePermission": "Öğretmene sesli soru sorabilmen için mikrofon kullanılır. / The microphone lets you ask your teacher questions by voice.",
           "speechRecognitionPermission": "Sorunu yazıya çevirmek için kullanılır. / Used to turn your question into text."
         }
-      ]
+      ],
+      "expo-image"
     ],
     "experiments": {
       "typedRoutes": false

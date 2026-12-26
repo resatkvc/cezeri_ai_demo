@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import { getSubject, teachers, type TeacherId } from '@/content';
 import { useT } from '@/i18n';
-import { TeacherLive } from '@/teachers/TeacherLive';
+import { Portrait } from '@/teachers/Portrait';
 import { c, radius } from '@/theme/tokens';
 import { Blueprint } from '@/ui/brand';
 import { Appear, Grid, Icon, Page, Tag, Tap, Txt } from '@/ui/kit';
@@ -25,7 +25,7 @@ export default function TutorGallery() {
             <Tap onPress={() => router.push(`/tutor/${p.id}`)} label={`${t('tutor.meet', { name: p.name })}. ${l(p.role)}`} style={{ borderRadius: radius.l, overflow: 'hidden' }}>
               <Blueprint style={{ backgroundColor: TONE[p.id], flexDirection: 'row', alignItems: 'flex-end', minHeight: 218 }}>
                 <View style={{ width: 156, marginLeft: 4 }}>
-                  <TeacherLive id={p.id} size={156} mood="happy" fps={10} />
+                  <Portrait id={p.id} size={156} half />
                 </View>
                 <View style={{ flex: 1, padding: 16, paddingLeft: 6, gap: 6, alignSelf: 'center' }}>
                   <Txt v="h1" color={c.white}>{p.name}</Txt>

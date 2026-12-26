@@ -8,7 +8,7 @@ import { useLearner } from '@/features/insight/useLearner';
 import { useT } from '@/i18n';
 import { fold } from '@/services/ai/tutor';
 import { useMe, useStore, visibleTopics } from '@/store';
-import { TeacherLive } from '@/teachers/TeacherLive';
+import { Portrait } from '@/teachers/Portrait';
 import { c, radius } from '@/theme/tokens';
 import { Appear, Bar, Card, Empty, Field, Grid, Page, Tap, Txt } from '@/ui/kit';
 
@@ -44,7 +44,7 @@ export default function Courses() {
                     <Bar value={value ?? 0} color={s.color} track="rgba(6,33,59,0.12)" />
                     <Txt v="small" color={c.body}>{value === null ? t('noData') : `${t('prog.bySubject')}: ${t('pct', { n: value })}`}</Txt>
                   </View>
-                  <TeacherLive id={s.teacherId} size={122} bust fps={6} mood="happy" />
+                  <Portrait id={s.teacherId} size={122} />
                 </Tap>
               </Appear>
             );

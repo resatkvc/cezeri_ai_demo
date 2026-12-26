@@ -9,7 +9,7 @@ import type { Assignment, Attempt } from '@/domain/types';
 import { Option } from '@/features/tutor/Blocks';
 import { useT } from '@/i18n';
 import { useAttempts, useMe, useStore } from '@/store';
-import { TeacherLive } from '@/teachers/TeacherLive';
+import { Portrait } from '@/teachers/Portrait';
 import { c, radius } from '@/theme/tokens';
 import { Blueprint } from '@/ui/brand';
 import { Appear, Bar, Btn, Card, Empty, Icon, MathText, Notice, Page, Tag, Txt } from '@/ui/kit';
@@ -93,7 +93,7 @@ function Quiz({ task, questions, topicId, onAgain }: { task?: Assignment; questi
     return (
       <Page narrow>
         <Blueprint style={{ borderRadius: radius.l, padding: 28, alignItems: 'center', gap: 14 }}>
-          <TeacherLive id={sub.teacherId} size={160} bust />
+          <Portrait id={sub.teacherId} size={160} />
           <Txt v="h1" color={c.white} center>{l(task!.title)}</Txt>
           <Txt color={c.onNavySoft} center>{t('quiz.ready', { n: questions.length, m: task!.minutes ?? 10 })}</Txt>
           <Btn icon="timer-outline" title={t('quiz.start')} onPress={() => setStarted(true)} />
@@ -159,7 +159,7 @@ function Result({ r, questions, picks, timeUp, graded, preview, onAgain }: { r: 
       <Blueprint style={{ borderRadius: radius.l, padding: 24, alignItems: 'center', gap: 12 }}>
         <View style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
           <WaterClock value={r.score / 100} label={t('pct', { n: r.score })} size={150} />
-          <TeacherLive id={sub.teacherId} size={130} mood={r.score >= 60 ? 'happy' : 'idle'} />
+          <Portrait id={sub.teacherId} size={130} half />
         </View>
         <Txt v="display" color={c.white} center heading>{t(r.score >= 80 ? 'quiz.great' : r.score >= 50 ? 'quiz.good' : 'quiz.again')}</Txt>
         <Txt color={c.onNavySoft} center>{t('quiz.score', { c: r.correct, w: r.total - r.correct })}</Txt>
@@ -170,7 +170,7 @@ function Result({ r, questions, picks, timeUp, graded, preview, onAgain }: { r: 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
         {!preview && <Btn icon="chart-line" title={t('quiz.progress')} onPress={() => router.replace('/student/progress')} style={{ flexGrow: 1 }} />}
         {!graded && <Btn kind="outline" icon="refresh" title={t('quiz.retry')} onPress={onAgain} style={{ flexGrow: 1 }} />}
-        <Btn kind="outline" icon="robot-happy-outline" title={t('nav.tutor')} onPress={() => router.replace(`/tutor/${sub.teacherId}?topic=${r.topicId}`)} style={{ flexGrow: 1 }} />
+        <Btn kind="outline" icon="human-male-board" title={t('nav.tutor')} onPress={() => router.replace(`/tutor/${sub.teacherId}?topic=${r.topicId}`)} style={{ flexGrow: 1 }} />
       </View>
       <Txt v="h2">{t('quiz.review')}</Txt>
       <View style={{ gap: 12 }}>

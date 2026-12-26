@@ -36,7 +36,7 @@ export default function AdminHome() {
     ['school-outline', t('ad.students'), String(kids.length)],
     ['human-male-board', t('ad.teachers'), String(users.filter((u) => u.role === 'teacher' && u.active).length)],
     ['gauge', t('ad.avg'), school === null ? t('noData') : t('pct', { n: school })],
-    ['robot-happy-outline', t('ad.ai'), String(usage[6].value)],
+    ['human-male-board', t('ad.ai'), String(usage[6].value)],
   ];
   const w = Math.max(74, Math.floor(room / subjects.length) - 4);
   const hero = (

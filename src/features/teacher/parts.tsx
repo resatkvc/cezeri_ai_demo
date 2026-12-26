@@ -6,7 +6,7 @@ import { getSubject, type SubjectId, type Topic } from '@/content';
 import { SubjectDot } from '@/features/insight/parts';
 import { useT } from '@/i18n';
 import { classes, useStore, visibleTopics } from '@/store';
-import { useClock } from '@/teachers/TeacherLive';
+import { useClock } from '@/teachers/clock';
 import { c, font, radius } from '@/theme/tokens';
 import { HeatCell } from '@/ui/Heat';
 import { Card, Choice, Icon, Row, Sheet, Tap, Txt } from '@/ui/kit';

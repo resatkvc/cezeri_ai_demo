@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { teachers } from '@/content';
 import { useT } from '@/i18n';
 import { useStore } from '@/store';
-import { TeacherLive } from '@/teachers/TeacherLive';
+import { Portrait } from '@/teachers/Portrait';
 import { c, radius } from '@/theme/tokens';
 import { Blueprint, Logo } from '@/ui/brand';
 import { Btn, Icon, Txt, useWide } from '@/ui/kit';
@@ -26,7 +26,7 @@ export default function Onboarding() {
   };
   const art = [
     <View key="a" style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', width: wide ? 620 : 330 }}>
-      {teachers.map((p) => <TeacherLive key={p.id} id={p.id} size={150} mood="happy" fps={10} bust />)}
+      {teachers.map((p) => <Portrait key={p.id} id={p.id} size={150} />)}
     </View>,
     <WaterClock key="b" value={0.68} label={t('pct', { n: 68 })} size={wide ? 270 : 230} />,
     <View key="c" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16, justifyContent: 'center', width: 300 }}>

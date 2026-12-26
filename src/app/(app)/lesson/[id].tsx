@@ -10,7 +10,7 @@ import { useT } from '@/i18n';
 import { openPdf } from '@/services/openPdf';
 import { say, stopVoice, useVoice } from '@/services/voice';
 import { useAttempts, useMe, useStore } from '@/store';
-import { TeacherLive } from '@/teachers/TeacherLive';
+import { Portrait } from '@/teachers/Portrait';
 import { c, radius } from '@/theme/tokens';
 import { BoardPicture } from '@/ui/Board';
 import { Blueprint } from '@/ui/brand';
@@ -59,7 +59,7 @@ export default function Lesson() {
       <Page narrow>
         {head}
         <Blueprint style={{ borderRadius: radius.l, padding: 26, alignItems: 'center', gap: 14 }}>
-          <TeacherLive id={teacher.id} size={150} bust mood="happy" />
+          <Portrait id={teacher.id} size={150} />
           <Icon name="lock-outline" size={30} color={c.goldBright} />
           <Txt v="h2" color={c.white} center>{t('lock.t', { p: l(pack.title) })}</Txt>
           <Txt color={c.onNavySoft} center style={{ maxWidth: 460 }}>{t('lock.student')}</Txt>
@@ -111,7 +111,7 @@ export default function Lesson() {
           )}
           <Tap onPress={() => { stopVoice(); router.push(`/tutor/${teacher.id}?topic=${topic.id}`); }} label={t('class.card')} style={{ borderRadius: radius.l, overflow: 'hidden' }}>
             <Blueprint animate={false} style={{ flexDirection: 'row', alignItems: 'flex-end', paddingRight: 16 }}>
-              <TeacherLive id={teacher.id} size={122} bust mood="happy" />
+              <Portrait id={teacher.id} size={122} />
               <View style={{ flex: 1, gap: 4, paddingVertical: 18 }}>
                 <Txt v="h3" color={c.white}>{t('class.card')}</Txt>
                 <Txt v="small" color={c.onNavySoft}>{t('class.cardText', { name: teacher.name })}</Txt>

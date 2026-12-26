@@ -43,7 +43,7 @@ Uygulama içinde üst çubuktaki **Rol değiştir** düğmesi rolleri değiştir
 
 ## Neler var?
 
-- **AI öğretmenler:** Mizan, Damla, Divit ve Echo. Animasyonlu karakter ve tahta, sesli anlatım, video, yazılı ve sesli soru, adım adım çözüm, benzer soru üretimi, sohbet geçmişi.
+- **AI öğretmenler:** Mizan, Damla, Divit ve Echo. Gerçekçi 3D öğretmenler, akıllı sınıf ve canlı tahta, duraklayıp soruya cevap veren sesli ders, video, yazılı ve sesli soru, adım adım çözüm, benzer soru üretimi, sohbet geçmişi.
 - **Öğrenci:** su saatiyle günlük plan, dersler, testler ve süreli sınavlar, ödevler, gelişim grafikleri, rozetler.
 - **Öğretmen:** konu haritası, öğrenci ayrıntıları, AI Stüdyo (soru, sınav, ders planı, veli mesajı), ödev sonuçları, dokümanlar.
 - **Veli:** canlı günlük plan, sonuçlar, AI asistan, öğretmenle mesajlaşma, paketler.

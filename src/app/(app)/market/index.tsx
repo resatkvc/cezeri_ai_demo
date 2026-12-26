@@ -7,7 +7,7 @@ import type { PlanId } from '@/domain/types';
 import { useChild } from '@/features/family/useChild';
 import { useT } from '@/i18n';
 import { useStore } from '@/store';
-import { TeacherLive } from '@/teachers/TeacherLive';
+import { Portrait } from '@/teachers/Portrait';
 import { c, font, radius } from '@/theme/tokens';
 import { Blueprint } from '@/ui/brand';
 import { Appear, Btn, Card, Choice, Grid, Icon, Page, Tag, Txt, useWide } from '@/ui/kit';
@@ -41,7 +41,7 @@ export default function Market() {
           <Btn title={t('mk.see')} icon="arrow-right" onPress={() => open(premium)} style={{ alignSelf: 'flex-start' }} />
         </View>
         <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
-          {(['mizan', 'damla', 'divit', 'echo'] as const).map((id) => <View key={id} style={{ marginHorizontal: wide ? -8 : -6 }}><TeacherLive id={id} size={wide ? 132 : 88} mood="happy" fps={8} /></View>)}
+          {(['mizan', 'damla', 'divit', 'echo'] as const).map((id) => <View key={id} style={{ marginHorizontal: wide ? -8 : -6 }}><Portrait id={id} size={wide ? 132 : 88} half /></View>)}
         </View>
       </Blueprint>
       <Grid min={wide ? 380 : 300} gap={16}>

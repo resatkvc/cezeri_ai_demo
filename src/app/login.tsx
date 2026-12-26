@@ -8,7 +8,7 @@ import type { User } from '@/domain/types';
 import { useT, type Key } from '@/i18n';
 import { ApiError, DEMO_OTP, api } from '@/services/mockApi';
 import { useStore } from '@/store';
-import { TeacherLive } from '@/teachers/TeacherLive';
+import { Portrait } from '@/teachers/Portrait';
 import { c, radius } from '@/theme/tokens';
 import { Blueprint, Logo } from '@/ui/brand';
 import { Avatar, Btn, Choice, Field, IconBtn, Notice, Row, Sheet, Tap, Txt, useWide } from '@/ui/kit';
@@ -115,8 +115,7 @@ export default function Login() {
           <Logo size={46} />
           <View style={{ gap: 30 }}>
             <View style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
-              <TeacherLive id="mizan" size={250} mood="happy" fps={10} />
-              <View style={{ marginLeft: -40 }}><TeacherLive id="damla" size={190} mood="happy" fps={10} /></View>
+              {(['damla', 'mizan', 'echo', 'divit'] as const).map((id, k) => <View key={id} style={{ marginLeft: k ? -46 : 0 }}><Portrait id={id} size={178} half /></View>)}
             </View>
             <Txt v="display" color={c.white} style={{ maxWidth: 480 }} heading>{t('login.hero')}</Txt>
           </View>
@@ -137,8 +136,8 @@ export default function Login() {
             <LangSwitch dark />
           </View>
           <View style={{ flexDirection: 'row', justifyContent: 'center', height: 132, marginTop: 4 }}>
-            <TeacherLive id="mizan" size={140} mood="happy" fps={10} bust />
-            <TeacherLive id="damla" size={140} mood="happy" fps={10} bust />
+            <Portrait id="mizan" size={140} />
+            <Portrait id="damla" size={140} />
           </View>
         </Blueprint>
         <View style={{ flex: 1, backgroundColor: c.cream, borderTopLeftRadius: radius.l, borderTopRightRadius: radius.l, padding: 22, paddingBottom: inset.bottom + 30 }}>{form}</View>
