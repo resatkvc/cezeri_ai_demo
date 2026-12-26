@@ -2,7 +2,8 @@
 
 Her yeni oturumda önce şunları oku:
 1. `docs/MASTER_PROMPT.md`: değişmez başlangıç gereksinimleri. Ürün sahibinin açık onayı olmadan değiştirilmez.
-2. `docs/PROJECT_MEMORY.md`: kararlar, durum, issue ve PR numaraları, sonraki adımlar. İş ilerledikçe güncellenir.
+2. `docs/ENHANCEMENT_BRIEF.md`: Smart Classroom iyileştirme talimatı (26 Aralık 2026). Aynı kural geçerlidir.
+3. `docs/PROJECT_MEMORY.md`: kararlar, durum, issue ve PR numaraları, sonraki adımlar. İş ilerledikçe güncellenir.
 
 ## Kod
 - Expo SDK 58, Expo Router, TypeScript strict. Rotalar `src/app/`, diğer her şey `src/` altında.

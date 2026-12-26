@@ -44,6 +44,22 @@ PR'lar #15 ile #31 arasında; her biri ilgili issue'yu kapatır. Teknoloji karar
 ## Android APK'yı yeniden üretme
 `npx expo prebuild -p android`, ardından `android/` içinde `./gradlew assembleRelease`. Projenin yolunda boşluk olmamalı; kopyası boşluksuz bir klasörde derlenir. `android/` ve `release/` git dışındadır. Demo APK'sı `release/` klasöründedir ve debug anahtarıyla imzalıdır; mağazaya yüklenemez.
 
+## Smart Classroom turu (26 Aralık 2026)
+Talimat: `docs/ENHANCEMENT_BRIEF.md`. Sürüm v.01 olarak kalır.
+
+**Boşluk analizi (canlı denendi):** soru sorunca sesli ders kapanıyor ve başa dönüyor (#33); öğretmenler robot; sınıf ve kamera yok; tahta sabit süreyle çiziliyor, sesi izlemiyor; öğretmen isimle karşılamıyor; payda sorusunda pizza yok; "anlamadım" ikinci seferde ders metnini tekrarlıyor.
+
+**Rakiplerden öğrenilen:** AİKolej sesli branş öğretmeni ve MEB kazanım kodu; MyLecture konuşurken tahtaya çizme ve dersi bölme; MEBİ video ve çalışma planı; Khanmigo yönlendirme; CENTURY kişiselleştirme. MagicSchool 403 verdi, Chalk'ın yalnızca giriş sayfası okunabildi.
+
+| Karar | Ayrıntı |
+|---|---|
+| Logo | Geçici Cezeri AI logosu kalır; okulun resmi logosu kullanılmaz (ürün sahibi) |
+| 3D öğretmen | Aday: Microsoft Rocketbox (MIT). Klipler bilgisayarda üretilir, uygulamaya paketlenir. Yaklaşık 300 MB indirme ürün sahibinin ev internetine bırakıldı |
+| Fotoğraftan soru (#44) | Cihazda yazı okuma, öğrenci onayı, mevcut çözücü. LLM ve sunucu yok |
+| Web yayını (#42) | Adres ve görünürlük için ürün sahibinin onayı gerekir |
+
+Sıra: #32 hafıza · #33, #36 ders akışı · #35, #37 sınıf, kamera ve ses eşleşmesi · #38 kesirler dersi · #44 fotoğraf · #34 3D öğretmen · #39, #40 görsel yenileme ve videolar · #41 iPhone · #42 web · #43 son kontrol
+
 ## Sonraki adımlar
 1. Sunum yapılacak telefonlarda DEMO_GUIDE'ı bir kez oynat (özellikle iPhone).
 2. Okuldan logo ve marka kullanım izni; sonra `npm run brand:official`.
