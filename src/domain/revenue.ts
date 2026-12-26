@@ -2,7 +2,7 @@ import { packages, priceOf } from './packages';
 import type { Purchase } from './types';
 
 /** Fictional figures for the presentation. Everything built on them is labelled as sample data. */
-const PAST = [38_400, 45_150, 51_900, 58_300, 66_750, 71_200];
+const PAST = [136_900, 160_800, 184_900, 207_700, 237_800, 253_758];
 const SUBSCRIBERS: Record<string, number> = { math: 96, science: 71, english: 64, turkish: 58, premium: 83 };
 
 const monthStart = (now: number, back: number) => {

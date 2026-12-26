@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { initReactI18next } from 'react-i18next';
 
 import type { L, Lang } from '@/content/types';
+import { toEuro } from '@/domain/packages';
 import { useStore } from '@/store';
 
 import { strings, type Key } from './strings';
@@ -35,7 +36,7 @@ export function translator(lang: Lang) {
     date: (at: number) => new Date(at).toLocaleDateString(LOCALE[lang], { day: 'numeric', month: 'short' }),
     time: (at: number) => new Date(at).toLocaleTimeString(LOCALE[lang], { hour: '2-digit', minute: '2-digit' }),
     weekday: (at: number) => new Date(at).toLocaleDateString(LOCALE[lang], { weekday: 'short' }),
-    money: (n: number) => (lang === 'tr' ? `${n.toLocaleString('tr-TR')} TL` : `TRY ${n.toLocaleString('en-GB')}`),
+    money: (n: number) => (lang === 'tr' ? `${n.toLocaleString('tr-TR')} TL` : `€${toEuro(n).toLocaleString('en-GB')}`),
     num: (n: number) => n.toLocaleString(LOCALE[lang]),
     ago: (at: number) => {
       const m = Math.floor((Date.now() - at) / 60_000);
