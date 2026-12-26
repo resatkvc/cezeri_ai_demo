@@ -2,12 +2,13 @@ import { useEvent, useEventListener } from 'expo';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { useFocusEffect } from 'expo-router';
 import React, { useCallback, useState } from 'react';
-import { View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 import Svg from 'react-native-svg';
 
 import type { Topic } from '@/content';
 import { media } from '@/content/media';
 import { useT } from '@/i18n';
+import { usePlayable } from '@/services/playable';
 import { stopVoice } from '@/services/voice';
 import { c, radius } from '@/theme/tokens';
 import { BOARD, BlueprintBackdrop, Visual } from '@/visuals/Visual';
@@ -17,14 +18,15 @@ import { Icon, Notice, Tap } from './kit';
 /** Bundled lesson video in the active language. Counts as watched after two thirds. */
 export function LessonVideo({ topic, onWatched, round = radius.l }: { topic: Topic; onWatched?: () => void; round?: number }) {
   const { lang } = useT();
-  // A new player per language keeps the poster and the sound track in step.
-  return <Player key={`${topic.id}-${lang}`} topic={topic} onWatched={onWatched} round={round} />;
+  const film = usePlayable(media[topic.id].video[lang]);
+  // A new player per language keeps the poster and the sound track in step; it starts with a film that is ready.
+  return <Player key={`${topic.id}-${lang}-${film === null}`} film={film} topic={topic} onWatched={onWatched} round={round} />;
 }
 
-function Player({ topic, onWatched, round }: { topic: Topic; onWatched?: () => void; round: number }) {
+function Player({ film, topic, onWatched, round }: { film: number | string | null; topic: Topic; onWatched?: () => void; round: number }) {
   const { lang, t } = useT();
   const [started, setStarted] = useState(false);
-  const player = useVideoPlayer(media[topic.id].video[lang], (p) => {
+  const player = useVideoPlayer(film, (p) => {
     p.timeUpdateEventInterval = 1;
   });
   const { status } = useEvent(player, 'statusChange', { status: player.status });
@@ -45,7 +47,8 @@ function Player({ topic, onWatched, round }: { topic: Topic; onWatched?: () => v
       <VideoView player={player} playsInline style={{ width: '100%', height: '100%' }} nativeControls={started} contentFit="contain" allowsPictureInPicture={false} accessibilityLabel={topic.title[lang]} />
       {!started && (
         <Tap
-          label={t('video.play')}
+          label={t(film === null ? 'loading' : 'video.play')}
+          disabled={film === null}
           onPress={() => {
             stopVoice();
             setStarted(true);
@@ -59,7 +62,7 @@ function Player({ topic, onWatched, round }: { topic: Topic; onWatched?: () => v
           </Svg>
           <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(6,33,59,0.45)' }}>
             <View style={{ width: 74, height: 74, borderRadius: 37, backgroundColor: c.goldBright, alignItems: 'center', justifyContent: 'center' }}>
-              <Icon name="play" size={40} color={c.deep} />
+              {film === null ? <ActivityIndicator color={c.deep} /> : <Icon name="play" size={40} color={c.deep} />}
             </View>
           </View>
         </Tap>

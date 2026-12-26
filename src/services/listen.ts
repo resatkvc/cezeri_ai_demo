@@ -4,7 +4,7 @@ import { Platform } from 'react-native';
 
 import type { Lang } from '@/content';
 
-type WebRec = { lang: string; interimResults: boolean; onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void; onerror: (e: { error: string }) => void; onend: () => void; start: () => void; stop: () => void };
+type WebRec = { lang: string; interimResults: boolean; onstart: () => void; onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void; onerror: (e: { error: string }) => void; onend: () => void; start: () => void; stop: () => void };
 type WebWindow = { SpeechRecognition?: new () => WebRec; webkitSpeechRecognition?: new () => WebRec };
 
 const webCtor = () => {
@@ -31,6 +31,8 @@ export function listenError(code: string, safari = isSafari()): ListenError {
 /** Some recognisers never report the end (for example when the language pack is missing), so silence ends the turn. */
 const SILENCE_MS = 8000;
 const GRACE_MS = 1500;
+/** The browser may still be asking for permission; people need time to read that. */
+const ASK_MS = 60_000;
 
 export function useListen(lang: Lang, onText: (text: string) => void) {
   const [listening, setListening] = useState(false);
@@ -70,16 +72,16 @@ export function useListen(lang: Lang, onText: (text: string) => void) {
       clearTimeout(timer);
       if (!done) timer = setTimeout(() => finish(why), GRACE_MS);
     };
-    const alive = () => {
+    const alive = (ms = SILENCE_MS) => {
       clearTimeout(timer);
-      timer = setTimeout(() => stop('nospeech'), SILENCE_MS);
+      timer = setTimeout(() => stop('nospeech'), ms);
     };
     const heard = (text: string) => {
       last = text;
       setPartial(text);
       alive();
     };
-    const begin = () => {
+    const begin = (ms?: number) => {
       turn.current = {
         stop: () => stop(),
         drop: () => {
@@ -89,7 +91,7 @@ export function useListen(lang: Lang, onText: (text: string) => void) {
         },
       };
       setListening(true);
-      alive();
+      alive(ms);
     };
     const Ctor = webCtor();
     if (Ctor) {
@@ -98,11 +100,12 @@ export function useListen(lang: Lang, onText: (text: string) => void) {
       const rec = new Ctor();
       rec.lang = lang === 'tr' ? 'tr-TR' : 'en-US';
       rec.interimResults = true;
+      rec.onstart = () => !done && alive();
       rec.onresult = (e) => !done && heard(Array.from(e.results).map((r) => r[0].transcript).join(' '));
       rec.onerror = (e) => !done && setError(listenError(e.error));
       rec.onend = () => finish('nospeech');
       halt = () => rec.stop();
-      begin();
+      begin(ASK_MS);
       try {
         rec.start();
       } catch {
