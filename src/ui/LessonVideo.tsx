@@ -1,6 +1,7 @@
 import { useEvent, useEventListener } from 'expo';
 import { VideoView, useVideoPlayer } from 'expo-video';
-import React, { useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import React, { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import Svg from 'react-native-svg';
 
@@ -30,6 +31,14 @@ function Player({ topic, onWatched, round }: { topic: Topic; onWatched?: () => v
   useEventListener(player, 'timeUpdate', ({ currentTime }) => {
     if (player.duration > 0 && currentTime / player.duration > 0.66) onWatched?.();
   });
+  // Another screen may cover this one while it stays mounted; the film must not play on behind it.
+  useFocusEffect(useCallback(() => () => {
+    try {
+      player.pause();
+    } catch {
+      // the player is already released when the screen is gone for good
+    }
+  }, [player]));
   if (status === 'error') return <Notice tone="bad" title={t('video.error')} />;
   return (
     <View style={{ width: '100%', aspectRatio: 16 / 9, borderRadius: round, overflow: 'hidden', backgroundColor: c.deep }}>

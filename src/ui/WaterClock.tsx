@@ -7,6 +7,7 @@ import { gearPath } from '@/visuals/Visual';
 
 /** Cezerî's water clock as a progress gauge: each finished task raises the water and turns the gear. */
 export function WaterClock({ value, label, size = 170 }: { value: number; label: string; size?: number }) {
+  const uid = React.useId().replace(/[^\w-]/g, '');
   const time = useClock(16);
   const v = Math.max(0, Math.min(1, value));
   const top = 178 - v * 96;
@@ -15,7 +16,7 @@ export function WaterClock({ value, label, size = 170 }: { value: number; label:
   return (
     <Svg width={size} height={(size * 210) / 180} viewBox="0 0 180 210" accessibilityLabel={label}>
       <Defs>
-        <ClipPath id="vessel">
+        <ClipPath id={`vessel-${uid}`}>
           <Path d="M 42 74 L 42 170 Q 42 184 56 184 L 108 184 Q 122 184 122 170 L 122 74 Z" />
         </ClipPath>
       </Defs>
@@ -26,7 +27,7 @@ export function WaterClock({ value, label, size = 170 }: { value: number; label:
       {v < 1 && <Path d="M 82 0 C 86 6 88 8 88 11 A 6 6 0 0 1 76 11 C 76 8 78 6 82 0 Z" fill="#7FD6E8" opacity={1 - drop * 0.4} transform={`translate(0, ${56 + drop * drop * (top - 66)})`} />}
       {/* vessel */}
       <Path d="M 42 74 L 42 170 Q 42 184 56 184 L 108 184 Q 122 184 122 170 L 122 74" fill="rgba(255,255,255,0.07)" />
-      <G clipPath="url(#vessel)">
+      <G clipPath={`url(#vessel-${uid})`}>
         <Path d={`M 38 ${top + wave(0)} Q 62 ${top - 4 + wave(1)} 82 ${top + wave(2)} T 126 ${top + wave(3)} L 126 190 L 38 190 Z`} fill="#3FA9C9" />
         <Path d={`M 38 ${top + 5 + wave(2)} Q 62 ${top + 1 + wave(3)} 82 ${top + 5 + wave(4)} T 126 ${top + 5 + wave(5)} L 126 190 L 38 190 Z`} fill="#2B8BB0" />
       </G>

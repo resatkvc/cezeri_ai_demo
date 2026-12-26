@@ -40,6 +40,8 @@ const DARK = '#0A2238';
  */
 export function TeacherFigure({ id, mouth = 0, blink = 0, look = 0, arm = 0, time = 0, mood = 'idle', bust }: FigureProps) {
   const s = SKIN[id];
+  // Several figures can share a page (even hidden ones), so gradient ids must be unique.
+  const uid = React.useId().replace(/[^\w-]/g, '');
   const tilt = mood === 'think' ? -5 : mood === 'listen' ? 5 : Math.sin(time * 1.1) * 1.6;
   const lx = look * 7;
   const eyeH = 26 * (1 - blink * 0.92) * (mood === 'happy' ? 0.82 : 1);
@@ -51,11 +53,11 @@ export function TeacherFigure({ id, mouth = 0, blink = 0, look = 0, arm = 0, tim
   return (
     <G>
       <Defs>
-        <LinearGradient id={`coat-${id}`} x1="0" y1="0" x2="0" y2="1">
+        <LinearGradient id={`coat-${uid}`} x1="0" y1="0" x2="0" y2="1">
           <Stop offset="0" stopColor={s.coat} />
           <Stop offset="1" stopColor={s.coatDark} />
         </LinearGradient>
-        <LinearGradient id={`head-${id}`} x1="0" y1="0" x2="0" y2="1">
+        <LinearGradient id={`head-${uid}`} x1="0" y1="0" x2="0" y2="1">
           <Stop offset="0" stopColor={s.head} />
           <Stop offset="1" stopColor={s.headDark} />
         </LinearGradient>
@@ -65,7 +67,7 @@ export function TeacherFigure({ id, mouth = 0, blink = 0, look = 0, arm = 0, tim
       <Path d="M 70 236 Q 34 268 50 322" fill="none" stroke={s.coatDark} strokeWidth={30} strokeLinecap="round" />
       <Circle cx={50} cy={326} r={15} fill={GOLD} />
       {/* body */}
-      <Path d="M 62 340 Q 56 226 112 212 L 188 212 Q 244 226 238 340 Z" fill={`url(#coat-${id})`} />
+      <Path d="M 62 340 Q 56 226 112 212 L 188 212 Q 244 226 238 340 Z" fill={`url(#coat-${uid})`} />
       <Path d="M 118 212 L 150 250 L 182 212 Z" fill={s.head} />
       <Path d="M 112 212 L 150 258 L 150 340" fill="none" stroke={GOLD} strokeWidth={4} strokeLinejoin="round" />
       <Path d="M 188 212 L 150 258" fill="none" stroke={GOLD} strokeWidth={4} />
@@ -92,11 +94,11 @@ export function TeacherFigure({ id, mouth = 0, blink = 0, look = 0, arm = 0, tim
       <G transform={`rotate(${tilt.toFixed(2)}, 150, 196)`}>
         <Headgear id={id} time={time} mouth={m} />
         {id === 'damla' ? (
-          <Path d="M 150 26 C 172 62 224 86 224 134 C 224 176 192 196 150 196 C 108 196 76 176 76 134 C 76 86 128 62 150 26 Z" fill={`url(#head-${id})`} stroke={GOLD} strokeWidth={4} />
+          <Path d="M 150 26 C 172 62 224 86 224 134 C 224 176 192 196 150 196 C 108 196 76 176 76 134 C 76 86 128 62 150 26 Z" fill={`url(#head-${uid})`} stroke={GOLD} strokeWidth={4} />
         ) : id === 'echo' ? (
-          <Circle cx={150} cy={124} r={74} fill={`url(#head-${id})`} stroke={GOLD} strokeWidth={4} />
+          <Circle cx={150} cy={124} r={74} fill={`url(#head-${uid})`} stroke={GOLD} strokeWidth={4} />
         ) : (
-          <Rect x={78} y={62} width={144} height={134} rx={id === 'divit' ? 58 : 40} fill={`url(#head-${id})`} stroke={GOLD} strokeWidth={4} />
+          <Rect x={78} y={62} width={144} height={134} rx={id === 'divit' ? 58 : 40} fill={`url(#head-${uid})`} stroke={GOLD} strokeWidth={4} />
         )}
         {id === 'damla' && <Path d={`M 116 68 Q 133 ${62 + Math.sin(time * 2) * 5} 150 68 T 184 68 Q 168 52 150 34 Q 132 52 116 68 Z`} fill="#3FB8A4" opacity={0.75} />}
         {/* face plate */}
