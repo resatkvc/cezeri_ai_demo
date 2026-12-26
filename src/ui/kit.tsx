@@ -110,17 +110,17 @@ export const Tag = ({ text, tone = 'navy', icon }: { text: string; tone?: 'navy'
   );
 };
 
-export const Chip = ({ text, on, onPress, icon }: { text: string; on?: boolean; onPress?: () => void; icon?: string }) => (
-  <Tap onPress={onPress} accessibilityState={{ selected: !!on }} label={text} style={[styles.chip, on && { backgroundColor: c.navy, borderColor: c.navy }]}>
-    {icon && <Icon name={icon} size={17} color={on ? c.white : c.deep} />}
-    <Text style={{ fontFamily: font.semi, fontSize: 14, color: on ? c.white : c.deep, flexShrink: 1 }}>{text}</Text>
+export const Chip = ({ text, on, onPress, icon, dark }: { text: string; on?: boolean; onPress?: () => void; icon?: string; dark?: boolean }) => (
+  <Tap onPress={onPress} accessibilityState={{ selected: !!on }} label={text} style={[styles.chip, dark && { backgroundColor: 'rgba(255,255,255,0.1)', borderColor: c.navyLine }, on && { backgroundColor: dark ? c.goldBright : c.navy, borderColor: dark ? c.goldBright : c.navy }]}>
+    {icon && <Icon name={icon} size={17} color={!!on !== !!dark ? c.white : c.deep} />}
+    <Text style={{ fontFamily: font.semi, fontSize: 14, color: !!on !== !!dark ? c.white : c.deep, flexShrink: 1 }}>{text}</Text>
   </Tap>
 );
-export function Choice<T extends string>({ options, value, onChange }: { options: { id: T; label: string; icon?: string }[]; value: T; onChange: (v: T) => void }) {
+export function Choice<T extends string>({ options, value, onChange, dark }: { options: { id: T; label: string; icon?: string }[]; value: T; onChange: (v: T) => void; dark?: boolean }) {
   return (
     <View style={styles.wrap}>
       {options.map((o) => (
-        <Chip key={o.id} text={o.label} icon={o.icon} on={o.id === value} onPress={() => onChange(o.id)} />
+        <Chip key={o.id} text={o.label} icon={o.icon} on={o.id === value} dark={dark} onPress={() => onChange(o.id)} />
       ))}
     </View>
   );
