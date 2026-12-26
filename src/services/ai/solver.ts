@@ -66,7 +66,7 @@ export function solve(input: string): Solution | null {
     if (!k) return null;
     const left = `${k > 1 ? k : ''}x${c ? ` ${c > 0 ? '+' : '−'} ${Math.abs(c)}` : ''}`;
     const res = show(r - c, k);
-    return { topicId: 'm6-algebra', question: s(`${left} = ${num(r)}`), result: `x = ${res}`, steps: [...(c ? [s(`İki yan${c > 0 ? 'dan' : 'a'} ${Math.abs(c)} ${c > 0 ? 'çıkar' : 'ekle'}: ${k > 1 ? k : ''}x = ${num(r - c)} | ${c > 0 ? 'Take' : 'Add'} ${Math.abs(c)} ${c > 0 ? 'from' : 'to'} both sides: ${k > 1 ? k : ''}x = ${num(r - c)}`)] : []), ...(k > 1 ? [s(`İki yanı ${k} ile böl: x = ${res} | Divide both sides by ${k}: x = ${res}`)] : []), s(`Sonuç: x = ${res}. Yerine yazıp kontrol et! | Result: x = ${res}. Put it back and check!`)], visual: { kind: 'balance', left, right: num(r) } };
+    return { topicId: 'm6-algebra', question: s(`${left} = ${num(r)}`), result: `x = ${res}`, steps: [...(c ? [s(`İki yan${c > 0 ? 'dan' : 'a'} ${Math.abs(c)} ${c > 0 ? 'çıkar' : 'ekle'}: ${k > 1 ? k : ''}x = ${num(r - c)} | ${c > 0 ? 'Take' : 'Add'} ${Math.abs(c)} ${c > 0 ? 'from' : 'to'} both sides: ${k > 1 ? k : ''}x = ${num(r - c)}`)] : []), ...(k > 1 ? [s(`İki yanı ${k} ile böl: x = ${res} | Divide both sides by ${k}: x = ${res}`)] : []), s(`Sonuç: x = ${res} | Result: x = ${res}`)], visual: { kind: 'balance', left, right: num(r) } };
   }
 
   if (/sadele|simplif/.test(t) && (m = t.match(/(\d{1,4})\s*\/\s*(\d{1,4})/)) && Number(m[2])) {
@@ -81,9 +81,8 @@ export function solve(input: string): Solution | null {
     const op = m[2] === '*' ? '×' : m[2] === '-' ? '−' : m[2] === '+' ? '+' : '÷';
     if (op === '÷' && !b) return null;
     const r = op === '+' ? a + b : op === '−' ? a - b : op === '×' ? a * b : a / b;
-    const back = op === '+' ? `${num(r)} − ${num(b)} = ${num(a)}` : op === '−' ? `${num(r)} + ${num(b)} = ${num(a)}` : op === '×' ? `${num(r)} ÷ ${num(b)} = ${num(a)}` : `${num(r)} × ${num(b)} = ${num(a)}`;
     const exact = op !== '÷' || Number.isInteger(r * 1000);
-    return { topicId: 'm6-decimal', question: s(`${num(a)} ${op} ${num(b)}`), result: num(r), steps: [s(`${num(a)} ${op} ${num(b)} ${exact ? '=' : '≈'} ${num(r)}`), ...(exact && (op !== '×' || b) ? [s(`Ters işlemle kontrol: ${back} | Check with the inverse: ${back.replace(/,/g, '.')}`)] : [])] };
+    return { topicId: 'm6-decimal', question: s(`${num(a)} ${op} ${num(b)}`), result: num(r), steps: [s(`${num(a)} ${op} ${num(b)} ${exact ? '=' : '≈'} ${num(r)}`)] };
   }
   return null;
 }
