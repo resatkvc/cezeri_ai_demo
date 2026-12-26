@@ -29,7 +29,7 @@ export default function Lesson() {
   const [pdfErr, setPdfErr] = useState(false);
   const topic = getTopic(id);
   const reading = useVoice((v) => !!v.id?.includes('-summary'));
-  if (!topic || !me || (me.role === 'student' && hiddenTopics.includes(id))) return <Page narrow><Empty icon="book-off-outline" title={t('404.t')} text={t('404.d')} action={t('nav.home')} onAction={() => router.replace('/')} /></Page>;
+  if (!topic || !me || (me.role !== 'admin' && hiddenTopics.includes(id))) return <Page narrow><Empty icon="book-off-outline" title={t('404.t')} text={t('404.d')} action={t('nav.home')} onAction={() => router.replace('/')} /></Page>;
 
   const sub = getSubject(topic.subjectId);
   const teacher = getTeacher(sub.teacherId);

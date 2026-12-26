@@ -8,6 +8,7 @@ import { useT } from '@/i18n';
 import { classes, useStore, visibleTopics } from '@/store';
 import { useClock } from '@/teachers/TeacherLive';
 import { c, font, radius } from '@/theme/tokens';
+import { HeatCell } from '@/ui/Heat';
 import { Card, Choice, Icon, Row, Sheet, Tap, Txt } from '@/ui/kit';
 
 import type { ClassView } from './useClass';
@@ -28,23 +29,12 @@ export function Working({ text }: { text: string }) {
   );
 }
 
-/** One hue, light to dark; the number is always written in the cell. */
-const RAMP: [number, string, string][] = [[90, '#17517F', '#FFFFFF'], [80, '#2C73AB', '#FFFFFF'], [70, '#8DBBE0', c.deep], [60, '#BFD9EE', c.deep], [0, '#E8F1F8', c.deep]];
-const shade = (v: number) => RAMP.find(([min]) => v >= min)!;
-
 export function TopicMap({ x }: { x: ClassView }) {
   const { t, l } = useT();
   const [room, setRoom] = useState(0);
   // Fill wide cards; on phones keep cells readable and scroll sideways.
   const w = Math.max(78, Math.floor(room / Math.max(1, x.map.length)) - 4);
-  const cell = (v: number | null, k: string, strong?: boolean) => {
-    const [, bg, fg] = v === null ? [0, '#F1F1EC', c.muted] : shade(v);
-    return (
-      <View key={k} style={{ width: w, height: 38, borderRadius: 7, backgroundColor: bg, alignItems: 'center', justifyContent: 'center' }}>
-        <Text style={{ fontFamily: strong ? font.heavy : font.semi, fontSize: 14, color: fg }}>{v ?? '–'}</Text>
-      </View>
-    );
-  };
+  const cell = (v: number | null, k: string, strong?: boolean) => <HeatCell key={k} value={v} width={w} strong={strong} />;
   return (
     <Card style={{ gap: 12 }}>
       <View style={{ gap: 3 }}>
