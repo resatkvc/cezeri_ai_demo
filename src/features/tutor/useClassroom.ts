@@ -7,7 +7,7 @@ import { lesson, newLesson } from '@/domain/lesson';
 import { sentences } from '@/domain/speech';
 import { useT } from '@/i18n';
 import type { GenQuestion } from '@/services/ai/generator';
-import { buildLesson } from '@/services/ai/lesson';
+import { buildLesson, LESSON_SEEDS } from '@/services/ai/lesson';
 import { judge, think, welcome } from '@/services/ai/tutor';
 import type { Reply } from '@/services/ai/types';
 import { wait } from '@/services/mockApi';
@@ -32,7 +32,7 @@ export function useClassroom(id: TeacherId, topicParam: string | undefined, topi
   const messages = chat?.messages ?? EMPTY;
   const [st, send] = useReducer(lesson, newLesson);
   const [locked, setLocked] = useState<string | null>(null);
-  const [seed, setSeed] = useState(() => Date.now() % 100_000);
+  const [seed, setSeed] = useState(() => Date.now() % LESSON_SEEDS);
   const wanted = locked ?? chat?.topicId ?? topicParam;
   const topic = topics.find((x) => x.id === wanted) ?? topics[0];
   const student = me?.role === 'student' ? me.id : null;
@@ -180,7 +180,7 @@ export function useClassroom(id: TeacherId, topicParam: string | undefined, topi
   const open = useCallback((topicId: string | null) => {
     stopVoice();
     setLocked(null);
-    setSeed(Date.now() % 100_000);
+    setSeed((x) => (x + 1) % LESSON_SEEDS);
     send({ t: 'reset' });
     if (topicId) push(welcome(id, topicId));
     else useStore.getState().clearChat(id);

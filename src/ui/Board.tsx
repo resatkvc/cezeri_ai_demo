@@ -3,8 +3,9 @@ import { View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 import Svg from 'react-native-svg';
 
+import { voiceProgress } from '@/domain/speech';
 import { useT } from '@/i18n';
-import { useVoice, voiceProgress } from '@/services/voice';
+import { useVoice } from '@/services/voice';
 import { radius } from '@/theme/tokens';
 import { BOARD, BlueprintBackdrop, Visual } from '@/visuals/Visual';
 import type { VisualSpec } from '@/visuals/types';

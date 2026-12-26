@@ -11,6 +11,7 @@ Her yeni oturumda önce şunları oku:
 - Bütün metinler iki dillidir. Arayüz metni `src/i18n/strings.ts`, içerik metni `s('Türkçe | English')`.
 - İş kuralları `src/domain/` içinde saf fonksiyondur ve testi vardır. Ekranlar yalnızca `src/store` ve `src/services` ile konuşur.
 - Gerçek backend, LLM, ödeme veya cloud ekleme. Simüle edilen özellikleri arayüzde dürüstçe belirt.
+- `src/content` veya `src/services/ai` içindeki konuşma metni değişirse `media-pipeline/voices.mjs` yeniden çalıştırılır; `clips.test.ts` eksik kaydı bildirir.
 - Çalışmayan buton, boş ekran, placeholder bırakma.
 
 ## Teknoloji seçimleri ve gerekçeleri
@@ -25,11 +26,13 @@ Durum: uygulama kodunun tamamı (`src/`) TypeScript, JavaScript'ten taşınacak 
 | i18next + `s('TR | EN')` | Arayüz için standart kütüphane, içerik için iki dili yan yana tutan kısa yazım |
 | react-native-svg | Öğretmenler, tahta çizimleri, grafikler ve logo tek teknolojiyle üç platformda aynı görünür |
 | Reanimated | Splash, geçiş ve ilerleme animasyonları |
-| expo-video, expo-speech | Paketlenmiş dersler ve cihazın kendi sesi; sunucu gerekmez |
+| expo-video, expo-audio, expo-speech | Paketlenmiş dersler ve kayıtlı öğretmen sesleri. Kaydı olmayan cümleyi cihazın kendi sesi okur; sunucu gerekmez |
+| expo-image, saydam WebP klipler | 3D öğretmenler önceden çekildi; uygulamada 3D motoru yok, üç platformda aynı görünür |
+| expo-image-picker, react-native-webview, Tesseract | Fotoğraftan soru. Yazı cihazda okunur, fotoğraf hiçbir yere gitmez; Expo Go'da da çalışır |
 | expo-speech-recognition | Mikrofon. Expo Go'da yoktur, orada yazılı giriş devreye girer |
 | Kural tabanlı AI (`src/services/ai`) | LLM istenmedi; sonuçlar tahmin edilebilir ve test edilebilir. `think()` yerine gerçek model bağlanabilir |
 | Jest (jest-expo), ESLint | Expo'nun desteklediği kurulum |
-| `media-pipeline/` (JavaScript + Python) | Yalnızca video, PDF ve ikon üreten yerel araç. Uygulamaya dâhil değildir, TypeScript'e çevrilmesi gerekmez |
+| `media-pipeline/` (JavaScript + Python) | Yalnızca video, ses, PDF, ikon, sınıf ve öğretmen görüntüsü üreten yerel araç. Uygulamaya dâhil değildir, TypeScript'e çevrilmesi gerekmez |
 
 ## Kontrol
 `npm run check` (TypeScript + ESLint + Jest) ve `npm run build:web`. Çalıştırılmamış testi başarılı gösterme.

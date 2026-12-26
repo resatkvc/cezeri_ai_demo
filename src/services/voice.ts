@@ -3,14 +3,15 @@ import { create } from 'zustand';
 
 import { getTeacher, type Lang, type TeacherId } from '@/content';
 import { sentences, speakable } from '@/domain/speech';
+import { voiceKey } from '@/domain/voiceKey';
 import { chooseVoice, type DeviceVoice } from '@/domain/voices';
+
+import { CLIPS } from './voices/clips';
+import { playClip, warmClip } from './voices/play';
 
 type VoiceState = { id: string | null; caption: string; index: number; total: number; /** Start and expected length of the current sentence. */ at: number; ms: number; missing: boolean };
 /** Who is speaking right now and which sentence; drives captions, mouth movement and the board. */
 export const useVoice = create<VoiceState>(() => ({ id: null, caption: '', index: 0, total: 1, at: 0, ms: 1, missing: false }));
-
-/** How far the current speech has come, 0 to 1. The sentence in progress is estimated from the pace measured so far. */
-export const voiceProgress = (v: Pick<VoiceState, 'index' | 'total' | 'at' | 'ms'>, now: number) => (v.index + Math.min(1, Math.max(0, (now - v.at) / v.ms))) / v.total;
 
 /** Milliseconds per character at normal speed, corrected after every spoken sentence. */
 const pace: Record<Lang, number> = { tr: 72, en: 66 };
@@ -30,8 +31,29 @@ async function deviceVoices(): Promise<DeviceVoice[]> {
   return (known = voices);
 }
 
+/** Ends the recorded sentence that is playing, if there is one. */
+let endClip: (() => void) | null = null;
+
+function playSentence(file: number, ms: number, rate: number): Promise<void> {
+  return new Promise((done) => {
+    let silence: () => void = () => {};
+    const end = () => {
+      if (endClip !== end) return;
+      endClip = null;
+      clearTimeout(limit);
+      silence();
+      done();
+    };
+    endClip = end;
+    // Loading may take a moment; a file that never ends must not stop the lesson.
+    const limit = setTimeout(end, ms / rate + 2500);
+    silence = playClip(file, rate, end);
+  });
+}
+
 export function stopVoice() {
   token++;
+  endClip?.();
   void Speech.stop();
   useVoice.setState({ id: null, caption: '', index: 0 });
 }
@@ -43,6 +65,20 @@ export async function say(id: string, text: string, lang: Lang, teacherId: Teach
   const t = getTeacher(teacherId);
   const parts = sentences(text);
   useVoice.setState({ id, caption: parts[0] ?? '', index: 0, total: Math.max(1, parts.length), at: Date.now(), ms: 60_000 });
+  // Recorded when every sentence is available, so the voice never changes in the middle of an answer.
+  const clips = parts.map((p) => CLIPS[voiceKey(teacherId, lang, speakable(p, lang))]);
+  if (clips.length > 0 && clips.every(Boolean)) {
+    for (let i = 0; i < parts.length && mine === token; i++) {
+      const [file, ms] = clips[i];
+      useVoice.setState({ caption: parts[i], index: i, at: Date.now(), ms: ms / rate, missing: false });
+      if (clips[i + 1]) warmClip(clips[i + 1][0]);
+      await playSentence(file, ms, rate);
+      if (mine === token && i + 1 < parts.length) await new Promise((r) => setTimeout(r, 160));
+    }
+    if (mine !== token) return false;
+    useVoice.setState({ id: null, caption: '', index: 0 });
+    return true;
+  }
   const voices = await deviceVoices();
   const voice = chooseVoice(voices, lang, t.gender);
   if (mine !== token) return false;

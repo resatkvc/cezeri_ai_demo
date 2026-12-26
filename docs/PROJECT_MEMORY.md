@@ -11,6 +11,7 @@ Cezeri AI v.01 (0.1.0) tamamlandı ve `v.01` etiketiyle işaretlendi (26 Aralık
 | Tasarım fikri | Cezeri'nin su saati, dişliler ve otomatlar | Okulun adını taşıyan mühendise bağlı özgün kimlik |
 | AI öğretmenler | Mizan (Matematik, Bilişim), Damla (Fen), Divit (Türkçe, Sosyal), Echo (İngilizce) | Microsoft Rocketbox (MIT) 3D insanları, `media-pipeline/teacher.mjs` ile saydam WebP kliplere çekildi. Uygulamada 3D motoru yok; klipler üç platformda aynı görünür |
 | Videolar | `media-pipeline/video.mjs`: sınıf, yeni öğretmenler ve uygulamanın kendi tahta çizimleri; seslendirme Supertonic 3 | Özgün içerik. Piper'da Türkçe kadın sesi yoktu, Damla ve Echo erkek sesiyle konuşuyordu. Supertonic (OpenRAIL-M) sesin yapay olduğunun belirtilmesini ister; videonun başında ve Ayarlar'da yazıyor |
+| Öğretmen sesleri | `src/services/ai/script.ts` her zaman söylenen cümleleri listeler, `media-pipeline/voices.mjs` kaydeder. Bir cevabın bütün cümleleri kayıtlıysa kayıt çalar, yoksa cevabın tamamını cihaz okur | Cihaz sesleri telefondan telefona değişiyor, bazılarında Türkçe ya da kadın sesi yok. Ders soruları bu yüzden konu başına 4 çeşitten seçilir (`LESSON_SEEDS`) |
 | AI | Kural tabanlı, saf fonksiyonlar; gerçek çözücü ve soru üretici | LLM kullanılmaması istendi |
 | Veri | Zustand + AsyncStorage; geçmiş sonuçlar `seededAt` değerinden yeniden üretilir | Küçük ve tekrarlanabilir demo verisi |
 | Rol koruması | Her rol klasörünün `_layout.tsx` dosyasında `RoleArea` | Tek koruma üst düzeyde olunca rol değişimi yanlış sayfaya düşüyordu (#22) |
@@ -65,9 +66,13 @@ Sıra: #32 hafıza · #33, #36 ders akışı · #35, #37 sınıf, kamera ve ses 
 |---|---|
 | #32, #33, #35, #36, #37 | Bitti (PR #45, #46, #47): duran ve süren ders, 3D sınıf, yönlendirilen kamera, tahtada soru |
 | #38 kesirler dersi | Bitti: `src/services/ai/lesson.ts` içindeki `fractions`. Derste en az iki soru cevaplanırsa sonuç gelişime, öğretmene ve veliye işlenir |
-| #34 3D öğretmenler | Bitti: `src/teachers/` (`StageTeacher` sınıfta, `Portrait` kartlarda). Ses, öğretmenin cinsiyetine göre `src/domain/voices.ts` ile seçilir; erkek sesi yoksa ton düşürülür |
+| #34 3D öğretmenler | Bitti: `src/teachers/` (`StageTeacher` sınıfta, `Portrait` kartlarda). Kaydı olmayan cümlede cihaz sesi öğretmenin cinsiyetine göre `src/domain/voices.ts` ile seçilir; erkek sesi yoksa ton düşürülür |
 | #44 fotoğraftan soru | Bitti: `src/features/photo/`, kurallar `src/domain/photoText.ts`. Okuyucu tek bir gizli web sayfasıdır (web'de iframe, telefonda WebView), bu yüzden Expo Go'da da çalışır. Basılı örnekler: `docs/kamera-ornek-sorular.pdf` |
-| #39, #40; #41; #42; #43 | Sırada |
+| #40 videolar | Bitti (PR #51) |
+| #39 giriş ve tanıtım görselleri | Bitti (PR #52): `TeamPhoto`; dişli deseni yalnızca açılış, şifre ve öğrenci ana sayfasında |
+| Kayıtlı öğretmen sesleri (#53) | Bitti: 1.948 cümle, 23 MB, konuşma tanımayla örneklenerek denetlendi |
+| #41 iPhone | Bitti (PR #55): iPhone 17 simülatöründe gerçek dokunuşla (Maestro). Fiziksel iPhone denenmedi |
+| #42; #43 | Sırada |
 
 Yerel araçlar `.local-tools/` klasöründe (git dışında): `pr.sh`, `gh`, Chrome senaryoları `e2e/` (`BASE=http://localhost:8081 node flag.mjs 1280 800 f`), Android betikleri.
 

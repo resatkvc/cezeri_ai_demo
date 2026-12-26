@@ -64,6 +64,9 @@ function fractions(topic: Topic, name: string, seed: number): Beat[] {
 }
 const special: Record<string, typeof fractions> = { 'm6-frac-add': fractions };
 
+/** A lesson picks its questions from this many variants, so that the feedback on all of them is recorded. */
+export const LESSON_SEEDS = 4;
+
 export function questionFor(topic: Topic, seed: number): GenQuestion {
   if (canGenerate(topic.id)) return generateQuestion(topic.id, seed, 'easy');
   const q = topic.questions[seed % topic.questions.length];
@@ -86,7 +89,7 @@ export function buildLesson(topic: Topic, name: string, seed: number): Beat[] {
     ...scenes.slice(0, middle),
     {
       title: s('Sıra sende | Your turn'), ask: q,
-      say: { tr: `Şimdi sıra sende ${name}. ${q.text.tr}`, en: `Now it is your turn, ${name}. ${q.text.en}` },
+      say: s(`Şimdi sıra sende ${name}. Soru tahtada, acele etmeden düşün. | Now it is your turn, ${name}. The question is on the board, take your time.`),
     },
     ...scenes.slice(middle),
     {

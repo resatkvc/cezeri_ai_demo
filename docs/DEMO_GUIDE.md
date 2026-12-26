@@ -47,7 +47,8 @@ Telefonda **Paketler** ve **Dokümanlar** sayfalarına sağ üstteki profil resm
 
 | Durum | Çözüm |
 |---|---|
-| Ses gelmiyor | Altyazı akmaya devam eder. Cihazın sessiz modunu ve Türkçe ses paketini kontrol edin |
+| Ses gelmiyor | Altyazı akmaya devam eder. Cihazın sesini kontrol edin |
+| Ses bir cevapta değişti | Kaydı olmayan yeni bir soruyu cihazın kendi sesi okur. Bu rehberdeki sorular kayıtlıdır |
 | Mikrofon çalışmıyor | Expo Go'da ve bazı tarayıcılarda desteklenmez. Aynı soruyu yazın |
 | Ekran karıştı | Rol değiştir → Demo verisini sıfırla |
 | İnternet yok | Uygulama açıksa sorun değil; dersler, videolar ve cevaplar uygulamanın içindedir |
