@@ -22,6 +22,9 @@ export function useClock(fps = 14, on = true): number {
   return t;
 }
 
+/** Width of a full figure of the given height. */
+export const figureWidth = (tall: number) => (tall * FIGURE.w) / (FIGURE.h + 34);
+
 type Props = { id: TeacherId; size?: number; mood?: Mood; pointing?: boolean; fps?: number; bust?: boolean; still?: boolean };
 /** The animated teacher. The mouth moves only while this teacher is actually speaking. */
 export function TeacherLive({ id, size = 200, mood = 'idle', pointing, fps = 14, bust, still }: Props) {

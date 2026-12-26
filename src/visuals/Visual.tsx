@@ -106,6 +106,33 @@ const arc = (cx: number, cy: number, r: number, a0: number, a1: number) => {
   return `M ${cx} ${cy} L ${p(a0)} A ${r} ${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${p(a1)} Z`;
 };
 
+/** A pizza with `f` of it left on the plate; `cut` adds the finer slices of the common denominator. */
+function Pizza({ f, parts, cut, cx, cy, r, k }: { f: Fr; parts: number; cut: number; cx: number; cy: number; r: number; k: number }) {
+  const from = -Math.PI / 2;
+  const end = from + (Math.PI * 2 * f.n) / f.d;
+  const full = f.n >= f.d;
+  const ray = (i: number, n: number) => from + (i * Math.PI * 2) / n;
+  const line = (a: number, w: number, o: number, key: string) => <Line key={key} x1={cx} y1={cy} x2={cx + r * Math.cos(a)} y2={cy + r * Math.sin(a)} stroke="#8A3B12" strokeWidth={w} opacity={o} />;
+  // toppings sit in the middle of the finest slices, so no cut runs through them
+  const spots = Array.from({ length: Math.round((parts * f.n) / f.d) }, (_, i) => ray(i + 0.5, parts));
+  return (
+    <G opacity={k}>
+      <Circle cx={cx} cy={cy} r={r + 12} fill="#E9EEF2" />
+      <Circle cx={cx} cy={cy} r={r + 4} fill="#CBD5DD" />
+      {full ? <Circle cx={cx} cy={cy} r={r} fill="#C9812F" /> : <Path d={arc(cx, cy, r, from, end)} fill="#C9812F" />}
+      {full ? <Circle cx={cx} cy={cy} r={r * 0.88} fill="#F3C24C" /> : <Path d={arc(cx, cy, r * 0.88, from, end)} fill="#F3C24C" />}
+      {spots.map((a, i) => (
+        <G key={i}>
+          <Circle cx={cx + r * 0.6 * Math.cos(a)} cy={cy + r * 0.6 * Math.sin(a)} r={r * (parts > 8 ? 0.09 : 0.13)} fill="#B8402A" />
+          <Circle cx={cx + r * 0.36 * Math.cos(a)} cy={cy + r * 0.36 * Math.sin(a)} r={r * 0.045} fill="#4F8F56" />
+        </G>
+      ))}
+      {Array.from({ length: Math.round((parts * f.n) / f.d) + 1 }, (_, i) => line(ray(i, parts), 2, cut, `c${i}`))}
+      {Array.from({ length: f.n + 1 }, (_, i) => line(ray(i, f.d), 3, 1, `s${i}`))}
+    </G>
+  );
+}
+
 /** "{1/2} + {1/3}" -> tokens; braces mark stacked fractions. */
 export const formulaTokens = (s: string) =>
   s
@@ -192,6 +219,34 @@ export function Visual({ spec, t, lang }: Props) {
             <Path key={i} d={arc(230, 180, 126, i * step - Math.PI / 2, (i + 1) * step - Math.PI / 2)} fill={i < spec.n ? P.gold : P.panel} opacity={i < spec.n ? seg(t, 0.25 + i * 0.12, 0.45 + i * 0.12) : 1} stroke={P.cream} strokeWidth={3} />
           ))}
           <Frac n={spec.n} d={spec.d} x={470} y={180} size={76} o={seg(t, 0.4, 0.65)} fill={P.gold} />
+        </G>
+      );
+    }
+    case 'pizzas': {
+      const m = lcm(spec.a.d, spec.b.d);
+      const cut = seg(t, 0.42, 0.62);
+      const sum = seg(t, 0.74, 0.9);
+      const parts = [spec.a, spec.b].map((f) => (f.n * m) / f.d);
+      return (
+        <G>
+          {[spec.a, spec.b].map((f, i) => {
+            const x = 100 + i * 200;
+            const col = i ? P.sky : P.gold;
+            return (
+              <G key={i}>
+                <Pizza f={f} parts={m} cut={cut} cx={x} cy={138} r={66} k={seg(t, i * 0.14, 0.22 + i * 0.14)} />
+                <Frac n={f.n} d={f.d} x={x - 40 * cut} y={278} size={36} fill={col} o={seg(t, 0.1 + i * 0.14, 0.3 + i * 0.14)} />
+                <T x={x} y={278} size={28} o={cut}>=</T>
+                <Frac n={parts[i]} d={m} x={x + 40} y={278} size={36} fill={col} o={cut} />
+              </G>
+            );
+          })}
+          <T x={200} y={138} size={36} o={seg(t, 0.2, 0.34)}>+</T>
+          <T x={402} y={138} size={36} o={sum}>=</T>
+          <G opacity={sum}>
+            <Pizza f={{ n: Math.min(parts[0] + parts[1], m), d: m }} parts={m} cut={1} cx={516} cy={138} r={78} k={1} />
+            <Frac n={parts[0] + parts[1]} d={m} x={516} y={284} size={46} fill={P.mint} />
+          </G>
         </G>
       );
     }

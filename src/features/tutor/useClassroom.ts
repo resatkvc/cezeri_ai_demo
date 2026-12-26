@@ -183,7 +183,9 @@ export function useClassroom(id: TeacherId, topicParam: string | undefined, topi
   const inLesson = teaching || st.phase === 'paused' || st.phase === 'done' || (st.phase === 'checking' && st.own) || (st.phase === 'listening' && st.started);
   const board: BoardState = inLesson
     ? { spec: beat.visual ?? beats[Math.max(0, st.beat - 1)].visual, from: st.phase === 'teaching' || st.phase === 'paused' ? line / lines.length : 1, to: st.phase === 'teaching' ? (line + 1) / lines.length : st.phase === 'paused' ? line / lines.length : 1 }
-    : { spec: drawn?.t === 'visual' ? drawn.spec : st.started ? beat.visual : topic.scenes[0].visual, from: 0, to: 1 };
+    : { spec: drawn?.t === 'visual' ? drawn.spec : beat.visual, from: 0, to: 1 };
+  const asked = st.phase === 'checking' ? messages.find((m) => m.id === st.ask)?.blocks?.find((b) => b.t === 'quiz') : undefined;
+  const question = asked?.t === 'quiz' && st.ask ? { id: st.ask, q: asked.q } : null;
 
-  return { messages, topic, state: st, beat, beats, line, lines, saved, last, board, inLesson, ask, answer, start, resume, seek, open, speak, pause: useCallback(() => send({ t: 'pause' }), []), listen: useCallback(() => { stopVoice(); send({ t: 'listen' }); }, []), silent: useCallback(() => send({ t: 'silent' }), []) };
+  return { messages, topic, state: st, beat, beats, line, lines, saved, last, board, question, inLesson, ask, answer, start, resume, seek, open, speak, pause: useCallback(() => send({ t: 'pause' }), []), listen: useCallback(() => { stopVoice(); send({ t: 'listen' }); }, []), silent: useCallback(() => send({ t: 'silent' }), []) };
 }

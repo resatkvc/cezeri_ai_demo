@@ -44,12 +44,6 @@ export function LessonBar({ room }: { room: ReturnType<typeof useClassroom> }) {
           <Btn small kind="onNavy" title={t('class.other')} onPress={() => void room.ask(l(OTHER))} />
         </View>
       )}
-      {phase === 'checking' && (
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-          <Txt color={c.white} style={{ flexShrink: 1 }}>{t('class.answer')}</Txt>
-          <Btn small kind="onNavy" title={t('class.skip')} onPress={room.resume} />
-        </View>
-      )}
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
         <IconBtn icon="skip-previous" label={t('class.prev')} color={c.white} disabled={state.beat === 0} onPress={() => room.seek(-1)} />
         {phase === 'teaching'

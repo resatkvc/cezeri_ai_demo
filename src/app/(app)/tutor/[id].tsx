@@ -1,25 +1,25 @@
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Keyboard, ScrollView, TextInput, View, useWindowDimensions, type ScrollViewInstance, type TextInputInstance } from 'react-native';
+import { Keyboard, ScrollView, TextInput, View, type ScrollViewInstance, type TextInputInstance } from 'react-native';
 
 import { getSubject, getTeacher, teachers, type TeacherId } from '@/content';
 import { s } from '@/content/build';
 import { hasAccess } from '@/domain/packages';
 import { Blocks } from '@/features/tutor/Blocks';
+import { BoardQuestion } from '@/features/room/BoardQuestion';
+import { Room } from '@/features/room/Room';
+import { shotOf, type Shot } from '@/features/room/stage';
 import { LessonBar } from '@/features/tutor/LessonBar';
 import { useClassroom } from '@/features/tutor/useClassroom';
 import { useT, type Key } from '@/i18n';
 import { useListen } from '@/services/listen';
 import { stopVoice, useVoice } from '@/services/voice';
 import { useMe, useStore, visibleTopics } from '@/store';
-import { TeacherLive, useClock } from '@/teachers/TeacherLive';
+import { useClock } from '@/teachers/TeacherLive';
 import { c, font, radius } from '@/theme/tokens';
-import { LiveBoard } from '@/ui/Board';
-import { Blueprint } from '@/ui/brand';
 import { Appear, Btn, Chip, Icon, IconBtn, Row, Sheet, Tag, Tap, Txt, useWide } from '@/ui/kit';
 import { useKeyboardUp } from '@/ui/keyboard';
 import { LessonVideo } from '@/ui/LessonVideo';
-import { BOARD } from '@/visuals/Visual';
 import type { VisualSpec } from '@/visuals/types';
 
 /** Older messages stay in history behind a button so long chats open fast. */
@@ -39,7 +39,6 @@ export default function TutorScreen() {
 function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
   const { t, l, lang } = useT();
   const wide = useWide();
-  const short = useWindowDimensions().height < 760;
   const me = useMe();
   const teacher = getTeacher(id);
   const voice = useVoice();
@@ -88,6 +87,17 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
     if (y === undefined) list.current?.scrollToEnd({ animated: true });
     else list.current?.scrollTo({ y: Math.max(0, y - 10), animated: true });
   };
+  const followRef = useRef(follow);
+  useEffect(() => {
+    followRef.current = follow;
+  });
+
+  // New rows are measured a moment after they arrive; then the latest question or answer moves into view.
+  const count = messages.length;
+  useEffect(() => {
+    const h = setTimeout(() => followRef.current(), 160);
+    return () => clearTimeout(h);
+  }, [count]);
 
   const submit = () => {
     if (busy || !draft.trim()) return;
@@ -110,63 +120,63 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
   };
 
   const status = mic.listening ? t('tutor.listening') : busy ? t('tutor.thinking', { name: teacher.name }) : speaking ? t('tutor.speaking') : t('tutor.idle');
-  const size = wide ? 190 : short ? 100 : 116;
+  const answering = state.phase === 'answering' || state.phase === 'feedback';
+  const shot: Shot = pin ? { kind: 'board' } : shotOf({ phase: state.phase, beat: room.beat, first: state.beat === 0, line: room.line, lines: room.lines.length, spec: board.spec, ok: state.ok, said: answering ? voice.index : 0, saying: voice.total });
+  const { question } = room;
+  const caption = (speaking ? voice.caption : '').replace(/[{}]/g, '');
 
   const stage = (
-    <Blueprint style={wide ? { flex: 1.05, padding: 24, gap: 14 } : { padding: 12, gap: 8 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+    <View style={[{ backgroundColor: c.navy }, wide && { flex: 1.5 }]}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: wide ? 8 : 2, paddingHorizontal: wide ? 24 : 12, paddingVertical: wide ? 10 : 4 }}>
         <View style={{ flex: 1 }}>
           <Txt v={wide ? 'h1' : 'h2'} color={c.white}>{teacher.name}</Txt>
           <View style={{ flexDirection: 'row', gap: 7, alignItems: 'center' }}>
             <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: mic.listening ? '#F0906F' : busy ? c.goldBright : '#63CDB0' }} />
-            <Txt v="small" color={c.onNavySoft}>{status}</Txt>
+            <Txt v="small" color={c.onNavySoft} lines={1}>{status}</Txt>
           </View>
         </View>
         <Tag text={t('tutor.demo')} tone="gold" />
+        <IconBtn icon={mode === 'video' ? 'google-classroom' : 'play-circle-outline'} label={t(mode === 'video' ? 'tutor.class' : 'tutor.video')} color={c.white} onPress={() => { room.pause(); setFolded(false); setMode(mode === 'video' ? 'class' : 'video'); }} />
         <IconBtn icon="account-switch-outline" label={t('tutor.others')} color={c.white} onPress={() => router.replace('/tutor')} />
         {!wide && <IconBtn icon={folded ? 'chevron-down' : 'chevron-up'} label={t(folded ? 'tutor.show' : 'tutor.hide')} color={c.white} onPress={() => { Keyboard.dismiss(); setFolded(!folded); }} />}
       </View>
       {(wide || !folded) && (
-        <>
-          <View style={{ flexDirection: 'row', gap: 6 }}>
-            {([['class', 'tutor.class', 'google-classroom'], ['video', 'tutor.video', 'play-circle-outline']] as const).map(([m, key, icon]) => (
-              <Tap key={m} accessibilityRole="tab" accessibilityState={{ selected: mode === m }} label={t(key)} onPress={() => { room.pause(); setMode(m); }} style={{ flexDirection: 'row', gap: 6, alignItems: 'center', minHeight: 40, paddingHorizontal: 12, borderRadius: radius.pill, backgroundColor: mode === m ? c.goldBright : 'rgba(255,255,255,0.1)' }}>
-                <Icon name={icon} size={18} color={mode === m ? c.deep : c.white} />
-                <Txt v="label" color={mode === m ? c.deep : c.white}>{t(key)}</Txt>
-              </Tap>
-            ))}
-          </View>
-          {mode === 'class' && (
-            <View style={wide ? { flex: 1, justifyContent: 'center' } : undefined}>
-              <View style={{ backgroundColor: 'rgba(6,33,59,0.55)', borderRadius: radius.l, borderWidth: 1, borderColor: c.navyLine, marginRight: size * (wide ? 0.78 : 0.74) }}>
-                <View style={{ width: '100%', aspectRatio: BOARD.w / BOARD.h }}>{board.spec && <LiveBoard key={JSON.stringify(board.spec)} spec={board.spec} from={board.from} to={board.to} />}</View>
+        <View style={wide ? { flex: 1, minHeight: 240, justifyContent: 'center' } : undefined}>
+          {mode === 'video'
+            ? <View style={wide ? { paddingHorizontal: 24 } : undefined}><LessonVideo topic={topic} round={wide ? radius.l : 0} onWatched={() => me?.role === 'student' && useStore.getState().markWatched(me.id, topic.id)} /></View>
+            : question && !wide ? <BoardQuestion q={question.q} onPick={(i) => answer(question.id, question.q, i)} onSkip={room.resume} /> : (
+              <View style={{ width: '100%', aspectRatio: 1.6, maxHeight: '100%' }}>
+              <Room teacher={id} shot={shot} board={board} pointing={speaking && shot.kind !== 'teacher'} mood={busy ? 'think' : mic.listening ? 'listen' : 'idle'}>
+                {question && (
+                  <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', backgroundColor: 'rgba(15,46,74,0.96)' }}>
+                    <View style={{ width: '100%', maxWidth: 560, flex: 1 }}><BoardQuestion q={question.q} onPick={(i) => answer(question.id, question.q, i)} onSkip={room.resume} /></View>
+                  </View>
+                )}
+              </Room>
               </View>
-              <View pointerEvents="none" style={{ position: 'absolute', right: wide ? -8 : -10, bottom: wide ? '14%' : -8 }}>
-                <TeacherLive id={id} size={size} pointing={speaking} mood={busy ? 'think' : mic.listening ? 'listen' : 'idle'} />
-              </View>
+            )}
+          {wide && mode === 'class' && (
+            <View accessibilityLiveRegion="polite" style={{ minHeight: 66, justifyContent: 'center', paddingHorizontal: 24 }}>
+              <Txt v="h2" color={c.white} center>{caption}</Txt>
             </View>
           )}
-          {mode === 'video' && <LessonVideo topic={topic} onWatched={() => me?.role === 'student' && useStore.getState().markWatched(me.id, topic.id)} />}
-          {mode === 'class' && wide && (
-            <View accessibilityLiveRegion="polite" style={{ minHeight: 48, justifyContent: 'center', backgroundColor: 'rgba(6,33,59,0.7)', borderRadius: radius.m, paddingHorizontal: 14, paddingVertical: 8 }}>
-              <Txt v="small" color={c.white} center lines={3}>{(speaking ? voice.caption : '').replace(/[{}]/g, '') || t('tutor.demoText')}</Txt>
-            </View>
-          )}
-        </>
-      )}
-      {!wide && speaking && mode === 'class' && !folded ? (
-        <View accessibilityLiveRegion="polite" style={{ height: 46, justifyContent: 'center' }}>
-          <Txt v="small" color={c.white} lines={2}>{voice.caption.replace(/[{}]/g, '')}</Txt>
         </View>
-      ) : (
-        <Tap onPress={() => setPicker(true)} label={`${t('tutor.topic')}: ${l(topic.title)}. ${t('tutor.change')}`} style={{ flexDirection: 'row', gap: 8, alignItems: 'center', height: 46 }}>
-          <Icon name="bookmark-outline" size={19} color={c.goldBright} />
-          <Txt v="label" color={c.white} lines={1} style={{ flexShrink: 1 }}>{l(topic.title)}</Txt>
-          <Txt v="label" color={c.goldBright}>{t('tutor.change')}</Txt>
-        </Tap>
       )}
-      {mode === 'class' && <LessonBar room={room} />}
-    </Blueprint>
+      <View style={{ paddingHorizontal: wide ? 24 : 12, paddingBottom: wide ? 18 : 10, paddingTop: 4, gap: wide ? 8 : 4 }}>
+        {!wide && !!caption && mode === 'class' ? (
+          <View accessibilityLiveRegion="polite" style={{ height: 46, justifyContent: 'center' }}>
+            <Txt color={c.white} lines={2}>{caption}</Txt>
+          </View>
+        ) : (
+          <Tap onPress={() => setPicker(true)} label={`${t('tutor.topic')}: ${l(topic.title)}. ${t('tutor.change')}`} style={{ flexDirection: 'row', gap: 8, alignItems: 'center', height: 46 }}>
+            <Icon name="bookmark-outline" size={19} color={c.goldBright} />
+            <Txt v="label" color={c.white} lines={1} style={{ flexShrink: 1 }}>{l(topic.title)}</Txt>
+            <Txt v="label" color={c.goldBright}>{t('tutor.change')}</Txt>
+          </Tap>
+        )}
+        {mode === 'class' && <LessonBar room={room} />}
+      </View>
+    </View>
   );
 
   const chat = (
