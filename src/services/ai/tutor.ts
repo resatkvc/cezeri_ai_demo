@@ -1,7 +1,7 @@
 import { getSubject, getTeacher, getTopic, topics, type L, type TeacherId, type Topic } from '@/content';
 import { s } from '@/content/build';
 
-import { generateQuestion, type GenQuestion } from './generator';
+import { canGenerate, generateQuestion, type GenQuestion } from './generator';
 import { solve } from './solver';
 import type { Block, Reply, TutorContext } from './types';
 
@@ -72,10 +72,12 @@ export function welcome(teacherId: TeacherId, topicId?: string): Reply {
 function explain(t: Topic, intro?: L): Reply {
   return { intent: 'explain', topicId: t.id, blocks: [{ t: 'text', v: intro ? join(intro, t.summary) : t.summary }, { t: 'visual', spec: t.scenes[0].visual }, { t: 'points', items: t.keyPoints }], say: intro ? join(intro, t.summary) : t.summary, suggestions: [chips.simpler, chips.why, chips.example, chips.similar] };
 }
+/** Ends a line with a full stop so the voice pauses there. */
+const stop = (x: L): L => ({ tr: x.tr.replace(/[.!?]?$/, (m) => m || '.'), en: x.en.replace(/[.!?]?$/, (m) => m || '.') });
 const stepsReply = (title: L, steps: L[], topicId: string | undefined, visual?: Block & { t: 'visual' }): Reply => ({
   intent: 'steps', topicId,
   blocks: [{ t: 'text', v: s('Hadi birlikte, adım adım çözelim. | Let us solve it together, step by step.') }, { t: 'steps', title, items: steps }, ...(visual ? [visual] : [])],
-  say: join(s('Hadi birlikte çözelim. | Let us solve it together.'), { tr: title.tr.replace(/[.!?]?$/, (m) => m || '.'), en: title.en.replace(/[.!?]?$/, (m) => m || '.') }, ...steps.map((x) => ({ tr: x.tr.replace(/[.!]?$/, '.'), en: x.en.replace(/[.!]?$/, '.') }))),
+  say: join(s('Hadi birlikte çözelim. | Let us solve it together.'), stop(title), ...steps.map(stop)),
   suggestions: [chips.similar, chips.simpler, chips.repeat],
 });
 
@@ -96,10 +98,18 @@ export function think(text: string, ctx: TutorContext): Reply {
 
   if (has(x, 'daha basit', 'basitce', 'basit anlat', 'kolay anlat', 'anlamadim', 'anlayamadim', 'simpler', 'more simply', 'easier', "don't understand", 'do not understand', 'dont get it')) {
     const t = found ?? fallbackTopic;
-    const v = t.scenes[Math.min(1 + ctx.simplerCount, t.scenes.length - 1)];
-    const lead = ctx.simplerCount > 0 ? s('Tamam, bu kez resimle bakalım. | All right, let us look at a picture this time.') : s('Tabii! Günlük hayattan bakalım. | Of course! Let us use everyday life.');
-    const body = ctx.simplerCount > 0 ? v.say : t.simple;
-    return { intent: 'simpler', topicId: t.id, blocks: [{ t: 'text', v: join(lead, body) }, { t: 'visual', spec: v.visual }], say: join(lead, body), suggestions: [chips.example, chips.similar, chips.simpler] };
+    const again = [chips.simpler, chips.similar, chips.why];
+    // First everyday life, then the worked example, then a new example with other numbers every time.
+    if (ctx.simplerCount > 0) {
+      const fresh = ctx.simplerCount > 1 && canGenerate(t.id) ? generateQuestion(t.id, ctx.seed, 'easy') : null;
+      const lead = fresh ? s('Sorun değil, bir de başka sayılarla deneyelim. | No problem, let us try it with other numbers.') : s('Tamam, bu kez bir örneği birlikte çözelim. | All right, this time let us solve one example together.');
+      const [title, steps, spec] = fresh ? [fresh.text, fresh.steps, fresh.visual] : [t.example.question, t.example.steps, t.example.visual];
+      const r = stepsReply(title, steps, t.id, spec && { t: 'visual', spec });
+      return { ...r, intent: 'simpler', blocks: [{ t: 'text', v: lead }, ...r.blocks.slice(1)], say: join(lead, title, ...steps.map(stop)), suggestions: again };
+    }
+    const v = t.scenes[Math.min(1, t.scenes.length - 1)];
+    const body = join(s('Tabii! Günlük hayattan bakalım. | Of course! Let us use everyday life.'), t.simple);
+    return { intent: 'simpler', topicId: t.id, blocks: [{ t: 'text', v: body }, { t: 'visual', spec: v.visual }], say: body, suggestions: again };
   }
   if (has(x, 'benzer', 'baska soru', 'soru sor', 'yeni soru', 'similar', 'another question', 'ask me', 'quiz me', 'test et', 'pratik yap')) {
     const t = found ?? fallbackTopic;
