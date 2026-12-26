@@ -60,18 +60,12 @@ Talimat: `docs/ENHANCEMENT_BRIEF.md`. Sürüm v.01 olarak kalır.
 
 Sıra: #32 hafıza · #33, #36 ders akışı · #35, #37 sınıf, kamera ve ses eşleşmesi · #38 kesirler dersi · #44 fotoğraf · #34 3D öğretmen · #39, #40 görsel yenileme ve videolar · #41 iPhone · #42 web · #43 son kontrol
 
-### Kaldığımız yer (26 Aralık 2026, akşam)
+### İlerleme
 | İş | Durum |
 |---|---|
-| #32, #33, #35, #36, #37 | `main`'de (PR #45, #46, #47): duran ve süren ders, 3D sınıf, yönlendirilen kamera, tahtada soru |
-| #38 kesirler dersi | Kod `feature/fractions-lesson` dalında, yalnızca yerel commit; push ve PR yapılmadı. TypeScript, ESLint, 108 test ve Chrome senaryosu (390 ve 1280 px) geçti |
-| #38'de kalan | Ekran görüntülerine gözle bakmak, İngilizce akış, sonucun öğrenci gelişimine yazılması, DEMO_GUIDE'daki eski "Sesli anlatım" adımı ve rehber testi |
-| #34, #39, #40, #41, #42, #43, #44 | Başlanmadı. 3D öğretmen indirmesi (yaklaşık 300 MB) ve fotoğraftan soru paketleri ev internetini bekliyor |
-
-Devam ederken:
-1. `git fetch origin`, `main` dalını güncelle, sonra `feature/fractions-lesson` içinde `git rebase --onto origin/main feature/smart-classroom`. Dal, squash edilen PR #47'nin dalından açıldı.
-2. `npm run check`, #38'de kalanlar, push, PR, merge.
-3. Sıradaki: #34 indirme arka planda başlar, bu sırada #44 ve #41.
+| #32, #33, #35, #36, #37 | Bitti (PR #45, #46, #47): duran ve süren ders, 3D sınıf, yönlendirilen kamera, tahtada soru |
+| #38 kesirler dersi | Bitti: `src/services/ai/lesson.ts` içindeki `fractions`. Derste en az iki soru cevaplanırsa sonuç gelişime, öğretmene ve veliye işlenir |
+| #34 → #39, #40; #44; #41; #42; #43 | Sırada |
 
 Yerel araçlar `.local-tools/` klasöründe (git dışında): `pr.sh`, `gh`, Chrome senaryoları `e2e/` (`BASE=http://localhost:8081 node flag.mjs 1280 800 f`), Android betikleri.
 
