@@ -12,6 +12,7 @@ import { c, font, radius } from '@/theme/tokens';
 
 import { Avatar, Icon, IconBtn, Tap, Txt, useWide } from './kit';
 import { Logo } from './brand';
+import { KeyboardRoom, useKeyboardUp } from './keyboard';
 import { RoleSwitcher } from './RoleSwitcher';
 
 type Item = { href: string; key: Key; icon: string };
@@ -56,7 +57,8 @@ export function LangSwitch({ dark }: { dark?: boolean }) {
       style={{ flexDirection: 'row', borderRadius: radius.pill, padding: 3, backgroundColor: dark ? 'rgba(255,255,255,0.14)' : c.mist, minHeight: 40, alignItems: 'center' }}
     >
       {(['tr', 'en'] as const).map((x) => (
-        <View key={x} style={{ paddingHorizontal: 10, height: 34, justifyContent: 'center', borderRadius: radius.pill, backgroundColor: x === lang ? (dark ? c.goldBright : c.navy) : 'transparent' }}>
+        // The key changes with the state: Android draws square corners when a rounded view goes from transparent to a colour.
+        <View key={`${x}-${x === lang}`} style={{ paddingHorizontal: 10, height: 34, justifyContent: 'center', borderRadius: radius.pill, backgroundColor: x === lang ? (dark ? c.goldBright : c.navy) : 'transparent' }}>
           <Text style={{ fontFamily: font.bold, fontSize: 14, color: x === lang ? (dark ? c.deep : c.white) : dark ? c.white : c.navy }}>{x.toUpperCase()}</Text>
         </View>
       ))}
@@ -87,6 +89,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const me = useMe();
   const [sw, setSw] = useState(false);
+  const typing = useKeyboardUp();
   if (!me) return null;
   const nav = NAV[me.role];
   const all = [...nav.main, ...nav.more];
@@ -100,7 +103,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const side = (it: Item) => {
     const on = isOn(path, it.href, all);
     return (
-      <Tap key={it.href} onPress={() => go(it.href)} label={t(it.key)} accessibilityState={{ selected: on }} style={{ flexDirection: 'row', gap: 13, alignItems: 'center', minHeight: 48, paddingHorizontal: 14, borderRadius: radius.m, backgroundColor: on ? c.goldBright : 'transparent' }}>
+      <Tap key={it.href} onPress={() => go(it.href)} label={t(it.key)} accessibilityState={{ selected: on }} style={{ flexDirection: 'row', gap: 13, alignItems: 'center', minHeight: 48, paddingHorizontal: 14, borderRadius: radius.m, backgroundColor: on ? c.goldBright : c.deep }}>
         <Icon name={it.icon} color={on ? c.deep : c.onNavySoft} />
         <Text style={{ fontFamily: on ? font.bold : font.semi, fontSize: 16, color: on ? c.deep : c.white }}>{t(it.key)}</Text>
       </Tap>
@@ -108,7 +111,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <View style={{ flex: 1, flexDirection: wide ? 'row' : 'column', backgroundColor: c.navy }}>
+    <KeyboardRoom style={{ flex: 1, flexDirection: wide ? 'row' : 'column', backgroundColor: c.navy }}>
       {wide && (
         <View accessibilityLabel={t('nav.main')} style={{ width: 252, backgroundColor: c.deep, paddingTop: inset.top + 22, paddingBottom: 18 }}>
           <View style={{ paddingHorizontal: 22, paddingBottom: 24 }}>
@@ -148,13 +151,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </Tap>
         </View>
         <View style={{ flex: 1, backgroundColor: c.cream }}>{children}</View>
-        {!wide && (
+        {!wide && !typing && (
           <View accessibilityLabel={t('nav.main')} accessibilityRole="tablist" style={{ flexDirection: 'row', backgroundColor: c.white, borderTopWidth: 1, borderTopColor: c.line, paddingBottom: Math.max(inset.bottom, 6), paddingTop: 6 }}>
             {nav.main.map((it) => {
               const on = isOn(path, it.href, all);
               return (
                 <Tap key={it.href} accessibilityRole="tab" accessibilityState={{ selected: on }} label={t(it.key)} onPress={() => go(it.href)} style={{ flex: 1, alignItems: 'center', gap: 3, minHeight: 50, justifyContent: 'center' }}>
-                  <View style={{ paddingHorizontal: 16, paddingVertical: 3, borderRadius: radius.pill, backgroundColor: on ? c.goldBright : 'transparent' }}>
+                  <View key={String(on)} style={{ paddingHorizontal: 16, paddingVertical: 3, borderRadius: radius.pill, backgroundColor: on ? c.goldBright : 'transparent' }}>
                     <Icon name={on || SOLID_ONLY.has(it.icon) ? it.icon : `${it.icon}-outline`} color={on ? c.deep : c.muted} size={23} />
                   </View>
                   <Text numberOfLines={1} style={{ fontFamily: on ? font.bold : font.semi, fontSize: 12, color: on ? c.deep : c.muted }}>{t(it.key)}</Text>
@@ -165,6 +168,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
         )}
       </View>
       <RoleSwitcher open={sw} onClose={() => setSw(false)} />
-    </View>
+    </KeyboardRoom>
   );
 }

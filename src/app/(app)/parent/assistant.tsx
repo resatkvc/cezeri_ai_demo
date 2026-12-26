@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, TextInput, View, type ScrollViewInstance } from 'react-native';
+import { ScrollView, TextInput, View, type ScrollViewInstance } from 'react-native';
 
 import type { L } from '@/content';
 import { useChild } from '@/features/family/useChild';
@@ -55,7 +55,7 @@ export default function Assistant() {
   const last = [...items].reverse().find((x) => x.reply)?.reply;
   const chips = last ? last.suggestions : Object.values(parentChips);
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={60} style={{ flex: 1 }}>
+    <View style={{ flex: 1 }}>
       <ScrollView ref={box} onContentSizeChange={() => box.current?.scrollToEnd({ animated: true })} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 18, gap: 14, width: '100%', maxWidth: 760, alignSelf: 'center' }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
           <Txt v="h1">{t('as.t')}</Txt>
@@ -86,7 +86,7 @@ export default function Assistant() {
           <IconBtn icon="send" size={48} label={t('send')} bg={c.navy} color={c.white} disabled={busy || !draft.trim()} onPress={send} />
         </View>
       </View>
-    </KeyboardAvoidingView>
+    </View>
   );
 }
 

@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DEMO } from '@/domain/seed';
@@ -12,6 +12,7 @@ import { TeacherLive } from '@/teachers/TeacherLive';
 import { c, radius } from '@/theme/tokens';
 import { Blueprint, Logo } from '@/ui/brand';
 import { Avatar, Btn, Choice, Field, IconBtn, Notice, Row, Sheet, Tap, Txt, useWide } from '@/ui/kit';
+import { KeyboardRoom } from '@/ui/keyboard';
 import { ROLE_COLOR, RoleCards, enter } from '@/ui/RoleSwitcher';
 import { LangSwitch, homeOf } from '@/ui/shell';
 
@@ -109,7 +110,7 @@ export default function Login() {
 
   if (wide)
     return (
-      <View style={{ flex: 1, flexDirection: 'row', backgroundColor: c.cream }}>
+      <KeyboardRoom style={{ flex: 1, flexDirection: 'row', backgroundColor: c.cream }}>
         <Blueprint style={{ flex: 1, padding: 44, justifyContent: 'space-between' }}>
           <Logo size={46} />
           <View style={{ gap: 30 }}>
@@ -125,10 +126,10 @@ export default function Login() {
           <View style={{ alignItems: 'flex-end', marginBottom: 12 }}><LangSwitch /></View>
           {form}
         </ScrollView>
-      </View>
+      </KeyboardRoom>
     );
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, backgroundColor: c.navy }}>
+    <KeyboardRoom style={{ flex: 1, backgroundColor: c.navy }}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1 }}>
         <Blueprint style={{ paddingTop: inset.top + 14, paddingHorizontal: 20 }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -142,6 +143,6 @@ export default function Login() {
         </Blueprint>
         <View style={{ flex: 1, backgroundColor: c.cream, borderTopLeftRadius: radius.l, borderTopRightRadius: radius.l, padding: 22, paddingBottom: inset.bottom + 30 }}>{form}</View>
       </ScrollView>
-    </KeyboardAvoidingView>
+    </KeyboardRoom>
   );
 }
