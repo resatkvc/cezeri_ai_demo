@@ -27,7 +27,7 @@ export const Logo = ({ size = 36, onLight, compact }: { size?: number; onLight?:
   <View accessible accessibilityLabel="Cezeri AI" style={{ flexDirection: 'row', alignItems: 'center', gap: size * 0.28 }}>
     <Mark size={size} onLight={onLight} />
     {!compact && <Text style={{ fontFamily: font.heavy, fontSize: size * 0.62, letterSpacing: -0.3, color: onLight ? c.deep : c.white }}>Cezeri AI</Text>}
-    {!compact && school !== null && <Image source={school} accessibilityLabel="Cezeri Bilim ve Teknoloji Okulları" resizeMode="contain" style={{ height: size, width: size * 2.53, marginLeft: size * 0.3 }} />}
+    {!compact && school !== null && <Image source={school} accessibilityLabel="Okul logosu" resizeMode="contain" style={{ height: size, width: size * 2.53, marginLeft: size * 0.3 }} />}
   </View>
 );
 
