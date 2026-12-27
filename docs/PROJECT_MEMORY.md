@@ -98,9 +98,28 @@ Yerel araçlar `.local-tools/` klasöründe (git dışında): `pr.sh`, `gh`, Chr
 
 Uyarı: Chrome'un sahte mikrofon ayarı ses tanımada geçerli değildir, gerçek mikrofon açılır. Testte `rec.start(track)` ile yalnızca üretilmiş ses ver (`.local-tools/e2e/talk.mjs`).
 
+## Tanıtım sitesi ve herkese açık erişim (27 Aralık 2026)
+Ürün sahibinin istekleri. Sunum 28 veya 29 Aralık 2026'da.
+
+| Konu | Karar |
+|---|---|
+| Kişiler (#74) | Öğrenci Nesrin Kavcı, sınıf arkadaşı Kerem Kavcı, veli Halil Kavcı, öğretmen Reşat Kavcı, yönetici Ersin İşçioğlu |
+| Makineler (#71) | `src/visuals/Machines.tsx`: Filli Su Saati, müzisyen otomatlı kayık, kale saati. Açılış ve tanıtım ekranlarında |
+| Ders ekranı (#72) | Telefonda "Sınıf / Video" sekmesi, "Sohbeti büyüt", "Klavyeyi kapat"; videonun kendi düğmeleri |
+| Hızlı erişim (#73) | "Kaldığın yerden devam et", tek dokunuşla etkinlikler, hafıza kartları |
+| Web ile mobil ayrıldı (#80) | Web tanıtım sitesiyle açılır (`src/features/site`), mobil uygulama eskisi gibi açılış, tanıtım, giriş. Ana ekrana eklenen web sürümü de uygulama gibi başlar |
+| Giriş alanının adı | "Cezeri Kampüs", düğme "Kampüse gir". AİKolej "Portal" dediği için ayrı ad seçildi; marka araştırması yapılmadı |
+| Uygulama dağıtımı (#75) | `/indir` sayfası. Android: GitHub Release `demo-2026-12` içindeki APK. iPhone: Safari'den ana ekrana ekleme. TestFlight veya App Store ücretli Apple Developer hesabı ister |
+
+**Yayın sınırı.** Expo Hosting'in ücretsiz planı kısa sürede yaklaşık 160 istekten sonra 429 veriyor (ölçüldü, belgelerde yazmıyor). Bir ziyaret 35 istek yapıyordu, 5 kişi aynı anda girince sayfa açılmıyordu. `npm run web:open` artık `tools/web/prepare.mjs` ile açılış dosyalarını tek pakette toplar ve bir service worker ekler: ilk ziyaret yaklaşık 8, sonraki 1 istek; reddedilen istek bekleyip yeniden denenir. Canlıda 20 eş zamanlı ziyaretçi 5-7 saniyede açtı. Aylık sınır 100.000 istek.
+
+APK bağlantısı repo private yapılırsa çalışmaz. Yeni APK için aynı Release'teki dosya değiştirilir ve `versionCode` artırılır; yalnızca `armeabi-v7a,arm64-v8a` derlenir.
+
+**Doğrulama:** 181 Jest testi; Chrome 390 ve 1366 px; canlı bağlantıda dört hesap ve video; iPhone 17 simülatöründe Safari, ana ekrana ekleme ve Expo Go'da video düğmeleri; Android emülatöründe yeni APK (giriş, soru, video). Gerçek telefonda, gerçek konuşmayla ve kamerayla çekilen fotoğrafla denenmedi.
+
 ## Sonraki adımlar
 1. Sunum yapılacak telefonlarda DEMO_GUIDE'ı bir kez oynat (özellikle iPhone), kamerayla gerçek bir soru çek ve mikrofona konuş.
 2. Sunumlar bitince `npm run web:close` ile web yayınını kapat.
 3. Okuldan logo ve marka kullanım izni; sonra `npm run brand:official`.
 4. Repo görünürlüğü kararı (ürün sahibi).
-5. Demo sonrası: gerçek backend ve model bağlantısı için kapsam (`src/services`).
+5. En son iş, ürün sahibi isteyince: gerçek ürüne geçiş raporu (sunucu, veritabanı, backend, frontend, loglar, AI ve yaklaşık maliyet).

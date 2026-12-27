@@ -20,10 +20,10 @@ const PICTURE: Record<TeacherId, number> = {
   echo: require('../../../assets/classroom/echo.jpg'),
 };
 
-type Props = { teacher: TeacherId; shot: Shot; board: { spec?: VisualSpec; from: number; to: number }; clip: Clip; children?: React.ReactNode };
+type Props = { teacher: TeacherId; shot: Shot; board: { spec?: VisualSpec; from: number; to: number }; clip: Clip; light?: boolean; children?: React.ReactNode };
 
 /** The smart classroom: one picture, a live board and the teacher, filmed by a moving camera. Tap to look at the board or back at the class. */
-export function Room({ teacher, shot, board, clip, children }: Props) {
+export function Room({ teacher, shot, board, clip, light, children }: Props) {
   const { t } = useT();
   const still = useReducedMotion();
   const [box, setBox] = useState({ w: 0, h: 0 });
@@ -60,7 +60,7 @@ export function Room({ teacher, shot, board, clip, children }: Props) {
             <View style={{ position: 'absolute', left: SCREEN.x * base, top: SCREEN.y * base, width: SCREEN.w * base, height: SCREEN.h * base, backgroundColor: c.navy, overflow: 'hidden' }}>
               {board.spec && <LiveBoard key={JSON.stringify(board.spec)} spec={board.spec} from={board.from} to={board.to} />}
             </View>
-            <StageTeacher id={teacher} clip={clip} style={{ position: 'absolute', left: FILMED.x * base, top: FILMED.y * base, width: FILMED.w * base, height: FILMED.h * base }} />
+            <StageTeacher id={teacher} clip={clip} light={light} style={{ position: 'absolute', left: FILMED.x * base, top: FILMED.y * base, width: FILMED.w * base, height: FILMED.h * base }} />
           </Animated.View>
         )}
       </Tap>

@@ -87,7 +87,7 @@ function LiveRoom() {
   return (
     <View style={{ width: '100%', gap: 12 }}>
       <View style={{ width: '100%', aspectRatio: 1.6, borderRadius: radius.l, overflow: 'hidden', borderWidth: 6, borderColor: c.ink, boxShadow: '0 30px 70px rgba(0,0,0,0.45)' } as ViewStyle}>
-        <Room key={teacher} teacher={teacher} shot={shot} board={{ spec, from: 0, to: 1 }} clip={n % 2 ? 'point' : 'talk'} />
+        <Room key={teacher} teacher={teacher} shot={shot} board={{ spec, from: 0, to: 1 }} clip="talk" light />
         <View pointerEvents="none" style={{ position: 'absolute', left: 14, bottom: 14, flexDirection: 'row', gap: 8, alignItems: 'center', borderRadius: radius.pill, backgroundColor: 'rgba(6,33,59,0.86)', paddingHorizontal: 14, paddingVertical: 8 }}>
           <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: '#63CDB0' }} />
           <Txt v="label" color={c.white}>{`${who.name} · ${l(about.title)}`}</Txt>

@@ -21,9 +21,9 @@ function useSettled(clip: Clip): Clip {
 
 /**
  * The teacher in the classroom. Every clip starts and ends in the same pose, so the next one can fade in over the last.
- * The old clip stays until the new one is on screen.
+ * The old clip stays until the new one is on screen. `light` fetches a clip only when it is needed.
  */
-export function StageTeacher({ id, clip, style }: { id: TeacherId; clip: Clip; style?: ViewStyle }) {
+export function StageTeacher({ id, clip, style, light }: { id: TeacherId; clip: Clip; style?: ViewStyle; light?: boolean }) {
   const still = useReducedMotion();
   const focused = useIsFocused();
   const settled = useSettled(clip);
@@ -33,8 +33,8 @@ export function StageTeacher({ id, clip, style }: { id: TeacherId; clip: Clip; s
   const [shown, setShown] = useState<Clip | null>(null);
 
   useEffect(() => {
-    if (!still) void Asset.loadAsync(Object.values(CLIPS[id])).catch(() => {});
-  }, [id, still]);
+    if (!still && !light) void Asset.loadAsync(Object.values(CLIPS[id])).catch(() => {});
+  }, [id, still, light]);
   // Once the new clip covers the old one, the old one may go.
   useEffect(() => {
     if (shown !== want) return;

@@ -40,7 +40,7 @@ npm run android    # Android emülatörü (Expo Go)
 | `npm run web:open` | Web sürümünü derler ve Expo Hosting'de açar (yaklaşık 2 dakika) |
 | `npm run web:close` | Demoyu kapatır; bağlantıda "Lütfen geliştirici ile görüşün" yazar (birkaç saniye) |
 
-Adres hep aynıdır: https://cezeri-ai-demo.expo.app. Bağlantıyı bilen herkes sayfayı görür, girmek için hesap bilgisi gerekir ([docs/GIRIS_BILGILERI.md](docs/GIRIS_BILGILERI.md)). Sayfa arama motorlarına kapalıdır (`noindex`). Değişikliğin herkese ulaşması bir iki dakika sürebilir. Komutlar için bilgisayarda Expo hesabına giriş yapılmış olmalıdır (`npx expo login`).
+Adres hep aynıdır: https://cezeri-ai-demo.expo.app. Tanıtım sitesi açılır, **Kampüse gir** ile hesaplara geçilir. Telefona kurma sayfası: https://cezeri-ai-demo.expo.app/indir (Android dosyası ve iPhone adımları). Bağlantıyı bilen herkes sayfayı görür, girmek için hesap bilgisi gerekir ([docs/GIRIS_BILGILERI.md](docs/GIRIS_BILGILERI.md)). Sayfa arama motorlarına kapalıdır (`noindex`). Değişikliğin herkese ulaşması bir iki dakika sürebilir. Komutlar için bilgisayarda Expo hesabına giriş yapılmış olmalıdır (`npx expo login`).
 
 ## Demo hesapları
 
@@ -50,6 +50,7 @@ Hesap değiştirmek için sağ üstteki profil resmi → **Çıkış yap**. Demo
 
 ## Neler var?
 
+- **Web tanıtım sitesi:** canlı sınıf, öğretmenler, müfredat, dört rolün gerçek ekranları, paketler, kurulum. Mobil uygulama doğrudan açılış ve giriş ekranıyla başlar.
 - **AI öğretmenler:** Mizan, Damla, Divit ve Echo. Gerçekçi 3D öğretmenler, akıllı sınıf ve canlı tahta, duraklayıp soruya cevap veren sesli ders, fotoğraftan soru sorma, video, yazılı ve sesli soru, adım adım çözüm, benzer soru üretimi, sohbet geçmişi.
 - **Öğrenci:** su saatiyle günlük plan, dersler, testler ve süreli sınavlar, ödevler, gelişim grafikleri, rozetler.
 - **Öğretmen:** konu haritası, öğrenci ayrıntıları, AI Stüdyo (soru, sınav, ders planı, veli mesajı), ödev sonuçları, dokümanlar.
