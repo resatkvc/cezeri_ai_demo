@@ -47,7 +47,7 @@ it('persists data and keeps it when the language changes', async () => {
   expect(saved).toMatchObject({ lang: 'en' });
   expect(saved.purchases).toHaveLength(1);
   useStore.setState({ purchases: [], lang: 'tr' });
-  await AsyncStorage.setItem('cezeri-ai-demo', JSON.stringify({ state: saved, version: 2 }));
+  await AsyncStorage.setItem('cezeri-ai-demo', JSON.stringify({ state: saved, version: useStore.persist.getOptions().version }));
   await useStore.persist.rehydrate();
   expect(st().purchases).toHaveLength(1);
   expect(st().lang).toBe('en');

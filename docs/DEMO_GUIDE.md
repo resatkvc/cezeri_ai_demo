@@ -1,6 +1,6 @@
 # Canlı demo rehberi
 
-Süre: 8 dakika. Tek bir hikâye anlatılır: **Elif yüzdelerde zorlanıyor; okul, öğretmen ve ailesi aynı anda yardımcı oluyor.**
+Süre: 8 dakika. Tek bir hikâye anlatılır: **Nesrin yüzdelerde zorlanıyor; okul, öğretmen ve ailesi aynı anda yardımcı oluyor.**
 
 ## Sunumdan önce
 
@@ -14,17 +14,17 @@ Süre: 8 dakika. Tek bir hikâye anlatılır: **Elif yüzdelerde zorlanıyor; ok
 | Süre | Ekran | Yapılacak | Söylenecek |
 |---|---|---|---|
 | 0:00 | Açılış (yalnızca mobil uygulama) | Su damlası logoyu tamamlasın, slogan görünsün | "Geleceğe hazırlanan değil, geleceği şekillendiren nesiller." |
-| 0:30 | Giriş | Dört hesap türünü gösterin, **Öğrenci** seçip `6101` / `elif2026` yazın | "Herkes kendi hesabıyla giriyor ve yalnızca kendi sayfalarını görüyor." |
-| 0:50 | Öğrenci ana sayfa | Su saatini ve günlük planı gösterin | "Plan, Elif'in sonuçlarından kendiliğinden oluşuyor. Her adım saati dolduruyor." |
-| 1:20 | AI Öğretmen → **Mizan** → **Derse başla** | Konu: Kesirlerle Toplama ve Çıkarma. Elif'i ismiyle karşılamasını ve pizzaları izletin | "Mizan bir video değil; dersi Elif'e anlatıyor." |
+| 0:30 | Giriş | Dört hesap türünü gösterin, **Öğrenci** seçip `6101` / `nesrin2026` yazın | "Herkes kendi hesabıyla giriyor ve yalnızca kendi sayfalarını görüyor." |
+| 0:50 | Öğrenci ana sayfa | Su saatini ve günlük planı gösterin | "Plan, Nesrin'in sonuçlarından kendiliğinden oluşuyor. Her adım saati dolduruyor." |
+| 1:20 | AI Öğretmen → **Mizan** → **Derse başla** | Konu: Kesirlerle Toplama ve Çıkarma. Nesrin'i ismiyle karşılamasını ve pizzaları izletin | "Mizan bir video değil; dersi Nesrin'e anlatıyor." |
 | 1:50 | Mizan | Ders sürerken `Paydaları neden eşitliyoruz?` yazın veya mikrofona sorun. Tahtadaki soruyu doğru cevaplayın | "Ders durdu, soruyu pizzayla açıkladı, anladığını ölçtü ve kaldığı yerden sürdü." |
 | 2:30 | Mizan | `3/4 + 1/6 kaç eder?` yazın, sonra **Anlamadım, başka türlü anlatır mısın?** | "Hazır cevap değil: işlemi gerçekten çözüyor, anlaşılmazsa başka bir örnek buluyor." |
 | 3:00 | Mizan | **Anladım, devam edelim**, sonra sağ üstteki **TR** düğmesine basın | "Arayüz, ders, soru ve ses aynı anda İngilizce oluyor." Yeniden basınca Türkçeye döner |
 | 3:20 | Çıkış → **Öğretmen** girişi | Konu haritasını gösterin | "Öğretmen kimin nerede takıldığını tek bakışta görüyor." |
 | 3:50 | **Soru ve sınav üret** | Konu: Yüzdeler, 3 soru, **Soruları hazırla**, **Sınıfa ver**, **6-A sınıfına gönder** | "Ödev birkaç saniyede hazır; istediği soruyu düzenleyebiliyor." |
-| 4:40 | Çıkış → **Öğrenci** girişi → **Görevler** | Yeni ödevi çözün | "Elif'e hemen ulaştı." |
+| 4:40 | Çıkış → **Öğrenci** girişi → **Görevler** | Yeni ödevi çözün | "Nesrin'e hemen ulaştı." |
 | 5:30 | Çıkış → **Öğretmen** girişi → **Ödevler** | Yeni ödevi açın | "Sonuç, soru soru öğretmenin önünde." |
-| 6:00 | Çıkış → **Veli** girişi | Son sonuçları gösterin, **Evde nasıl destek olabilirim?** seçin | "Asistan, Elif'in gerçek demo sonuçlarından öneri çıkarıyor." |
+| 6:00 | Çıkış → **Veli** girişi | Son sonuçları gösterin, **Evde nasıl destek olabilirim?** seçin | "Asistan, Nesrin'in gerçek demo sonuçlarından öneri çıkarıyor." |
 | 6:40 | **Paketler → Matematik Paketi** | **Onaylanan demo kartı**, ödemeyi simüle edin, **Açılan ilk konuya git** | "Kilitli konular o anda açılıyor. Gerçek ödeme alınmıyor." |
 | 7:20 | Çıkış → **Yönetici** girişi | Genel bakış, sonra **Raporlar** | "Az önceki satın alma rapora eklendi. Geçmiş aylar örnek veridir." |
 | 7:50 | Kapanış | Ana ekranda durun | "Tek uygulama, dört rol, iki dil, üç platform." |
