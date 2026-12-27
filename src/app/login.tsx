@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import React, { useRef, useState } from 'react';
-import { ScrollView, Text, View, type TextInputInstance } from 'react-native';
+import { Platform, ScrollView, Text, View, type TextInputInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { Role, User } from '@/domain/types';
@@ -10,7 +10,7 @@ import { useStore } from '@/store';
 import { c, font, radius } from '@/theme/tokens';
 import { Logo, Slogan, TeamPhoto } from '@/ui/brand';
 import { Btn, Field, Icon, IconBtn, Notice, Tap, Txt, useWide } from '@/ui/kit';
-import { KeyboardRoom } from '@/ui/keyboard';
+import { KeyboardRoom, dragCloses } from '@/ui/keyboard';
 import { ROLE_ICON } from '@/ui/roles';
 import { LangSwitch, homeOf } from '@/ui/shell';
 
@@ -82,7 +82,7 @@ export default function Login() {
       <View style={{ gap: 14 }}>
         {!phone && (
           <>
-            <Field label={t(role === 'student' ? 'login.id' : 'login.email')} value={f.name} onChangeText={put('name')} keyboardType={role === 'student' ? 'default' : 'email-address'} autoCapitalize="none" autoCorrect={false} autoComplete="username" returnKeyType="next" onSubmitEditing={() => secret.current?.focus()} submitBehavior="submit" />
+            <Field label={t(role === 'student' ? 'login.id' : 'login.email')} value={f.name} onChangeText={put('name')} keyboardType={role === 'student' ? 'default' : 'email-address'} autoCapitalize="none" autoCorrect={false} autoComplete={Platform.OS === 'web' ? 'username' : 'off'} textContentType="none" returnKeyType="next" onSubmitEditing={() => secret.current?.focus()} submitBehavior="submit" />
             <View>
               {/* This content type keeps iOS from offering to save a demo password over the first lesson. */}
               <Field ref={secret} label={t('login.password')} value={f.password} onChangeText={put('password')} secureTextEntry={!show} textContentType="oneTimeCode" autoCapitalize="none" autoCorrect={false} returnKeyType="go" onSubmitEditing={submit} style={{ paddingRight: 54 }} />
@@ -136,7 +136,7 @@ export default function Login() {
     );
   return (
     <KeyboardRoom style={{ flex: 1, backgroundColor: c.deep }}>
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1 }}>
+      <ScrollView keyboardShouldPersistTaps="handled" {...dragCloses} contentContainerStyle={{ flexGrow: 1 }}>
         <View style={{ backgroundColor: c.deep, paddingTop: inset.top + 14 }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20 }}>
             <Logo size={38} />

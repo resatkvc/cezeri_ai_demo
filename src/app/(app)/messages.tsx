@@ -8,6 +8,7 @@ import { useT } from '@/i18n';
 import { useMe, useStore } from '@/store';
 import { c, radius } from '@/theme/tokens';
 import { Avatar, Btn, Empty, Field, IconBtn, Row, Sheet, Txt, useWide } from '@/ui/kit';
+import { dragCloses } from '@/ui/keyboard';
 
 export default function Messages() {
   const { t, l, ago } = useT();
@@ -82,7 +83,7 @@ function Thread({ me, other, about }: { me: User; other: User; about: string }) 
         <Avatar name={other.name} />
         <View style={{ flex: 1 }}><Txt v="h3" color={c.deep}>{other.name}</Txt><Txt v="small" color={c.muted}>{about}</Txt></View>
       </View>
-      <ScrollView ref={box} onContentSizeChange={() => box.current?.scrollToEnd({ animated: false })} contentContainerStyle={{ padding: 18, gap: 10, flexGrow: 1, justifyContent: 'flex-end' }}>
+      <ScrollView ref={box} keyboardShouldPersistTaps="handled" {...dragCloses} onContentSizeChange={() => box.current?.scrollToEnd({ animated: false })} contentContainerStyle={{ padding: 18, gap: 10, flexGrow: 1, justifyContent: 'flex-end' }}>
         {!list.length && <Txt center color={c.muted}>{t('chat.start')}</Txt>}
         {list.map((m) => {
           const own = m.from === me.id;
