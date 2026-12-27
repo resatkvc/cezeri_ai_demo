@@ -13,6 +13,7 @@ import { Portrait } from '@/teachers/Portrait';
 import { c, radius } from '@/theme/tokens';
 import { Blueprint } from '@/ui/brand';
 import { Appear, Bar, Btn, Card, Empty, Icon, MathText, Notice, Page, Tag, Txt } from '@/ui/kit';
+import { firstPage } from '@/ui/shell';
 import { WaterClock } from '@/ui/WaterClock';
 
 const buzz = (ok: boolean) => {
@@ -27,7 +28,7 @@ export default function QuizScreen() {
   const task = useStore((s) => s.assignments.find((a) => a.id === p.task));
   const topic = getTopic(p.id);
   const [round, setRound] = useState(0);
-  if (!topic || !me || (p.task && !task)) return <Page narrow><Empty icon="clipboard-remove-outline" title={t('quiz.gone')} text={t('quiz.goneText')} action={t('nav.home')} onAction={() => router.replace('/')} /></Page>;
+  if (!topic || !me || (p.task && !task)) return <Page narrow><Empty icon="clipboard-remove-outline" title={t('quiz.gone')} text={t('quiz.goneText')} action={t('nav.home')} onAction={() => router.replace(firstPage() as never)} /></Page>;
   return <Quiz key={`${p.id}-${p.task ?? ''}-${round}`} task={task} questions={task?.questions ?? topic.questions} topicId={topic.id} onAgain={() => setRound((x) => x + 1)} />;
 }
 

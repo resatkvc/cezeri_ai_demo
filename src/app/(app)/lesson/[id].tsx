@@ -16,6 +16,7 @@ import { c, radius } from '@/theme/tokens';
 import { BoardPicture } from '@/ui/Board';
 import { Blueprint } from '@/ui/brand';
 import { Bar, Btn, Card, Cols, Empty, Icon, MathText, Notice, Page, Reveal, Tap, Txt } from '@/ui/kit';
+import { firstPage } from '@/ui/shell';
 import { LessonVideo } from '@/ui/LessonVideo';
 
 export default function Lesson() {
@@ -34,7 +35,7 @@ export default function Lesson() {
     if (mine) visit(mine, id, 'video');
   }, [mine, id, visit]);
   const reading = useVoice((v) => !!v.id?.includes('-summary'));
-  if (!topic || !me || (me.role !== 'admin' && hiddenTopics.includes(id))) return <Page narrow><Empty icon="book-off-outline" title={t('404.t')} text={t('404.d')} action={t('nav.home')} onAction={() => router.replace('/')} /></Page>;
+  if (!topic || !me || (me.role !== 'admin' && hiddenTopics.includes(id))) return <Page narrow><Empty icon="book-off-outline" title={t('404.t')} text={t('404.d')} action={t('nav.home')} onAction={() => router.replace(firstPage() as never)} /></Page>;
 
   const sub = getSubject(topic.subjectId);
   const teacher = getTeacher(sub.teacherId);

@@ -65,6 +65,7 @@ export default function Login() {
   const form = (
     <View style={{ gap: 20, width: '100%', maxWidth: 460, alignSelf: 'center' }}>
       <View style={{ gap: 4 }}>
+        {Platform.OS === 'web' && <Txt v="label" color={c.goldInk}>{t('login.campus')}</Txt>}
         <Txt v="display" heading>{t('login.title')}</Txt>
         <Txt>{t('login.sub')}</Txt>
       </View>
@@ -121,7 +122,7 @@ export default function Login() {
     return (
       <KeyboardRoom style={{ flex: 1, flexDirection: 'row', backgroundColor: c.cream }}>
         <View style={{ flex: 1, backgroundColor: c.deep, justifyContent: 'space-between' }}>
-          <View style={{ padding: 44, paddingBottom: 12 }}><Logo size={46} /></View>
+          <View style={{ padding: 44, paddingBottom: 12 }}><Home><Logo size={46} /></Home></View>
           <TeamPhoto blend label={t('login.team')} style={{ width: '100%', aspectRatio: 1.5 }} />
           <View style={{ gap: 14, padding: 44, paddingTop: 12 }}>
             <Slogan size={30} />
@@ -139,7 +140,7 @@ export default function Login() {
       <ScrollView keyboardShouldPersistTaps="handled" {...dragCloses} contentContainerStyle={{ flexGrow: 1 }}>
         <View style={{ backgroundColor: c.deep, paddingTop: inset.top + 14 }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20 }}>
-            <Logo size={38} />
+            <Home><Logo size={38} /></Home>
             <LangSwitch dark />
           </View>
           <View style={{ paddingHorizontal: 20, paddingTop: 18 }}><Slogan size={21} /></View>
@@ -152,3 +153,6 @@ export default function Login() {
     </KeyboardRoom>
   );
 }
+
+/** In a browser the logo leads back to the product site. */
+const Home = ({ children }: { children: React.ReactElement }) => (Platform.OS === 'web' ? <Tap accessibilityRole="link" label="Cezeri AI" onPress={() => router.replace('/')} style={{ alignSelf: 'flex-start' }}>{children}</Tap> : children);
