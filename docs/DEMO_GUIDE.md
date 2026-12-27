@@ -6,14 +6,16 @@ Süre: 8 dakika. Tek bir hikâye anlatılır: **Nesrin yüzdelerde zorlanıyor; 
 
 1. Herhangi bir hesapla girin, **Ayarlar → Demo verisini sıfırla → Sıfırla**. Hesap bilgileri: [GIRIS_BILGILERI.md](GIRIS_BILGILERI.md).
 2. Dili **TR** yapın, sesi açın. **Ayarlar → Sesi dene** ile Mizan'ın sesini duyun.
-3. **Çıkış yapın**. Mobil uygulamayı kapatıp açarsanız sunum açılış animasyonuyla başlar; web'de animasyon yoktur.
-4. Büyük ekranda Web, elinizde telefon varsa ikisini de açık tutun. İki cihazın verisi ayrıdır.
+3. **Çıkış yapın**. Mobil uygulamayı kapatıp açarsanız sunum açılış animasyonuyla başlar; web tanıtım sitesiyle açılır.
+4. Web'i sunumdan önce sunum bilgisayarında bir kez açın; dosyalar cihazda kalır ve sayfa hızlı açılır. İzleyiciler telefonlarına sitedeki QR kodla kurar.
+5. Büyük ekranda Web, elinizde telefon varsa ikisini de açık tutun. İki cihazın verisi ayrıdır.
 
 ## Akış
 
 | Süre | Ekran | Yapılacak | Söylenecek |
 |---|---|---|---|
 | 0:00 | Açılış (yalnızca mobil uygulama) | Su damlası logoyu tamamlasın, slogan görünsün | "Geleceğe hazırlanan değil, geleceği şekillendiren nesiller." |
+| 0:00 | Web'de sunuyorsanız: tanıtım sitesi | Canlı sınıfı gösterin, **Kimler için** ve **Paketler** bölümüne inin, **Kampüse gir** | "Ürünü önce burada tanıyorlar, sonra kampüse giriyorlar." |
 | 0:30 | Giriş | Dört hesap türünü gösterin, **Öğrenci** seçip `6101` / `nesrin2026` yazın | "Herkes kendi hesabıyla giriyor ve yalnızca kendi sayfalarını görüyor." |
 | 0:50 | Öğrenci ana sayfa | Su saatini ve günlük planı gösterin | "Plan, Nesrin'in sonuçlarından kendiliğinden oluşuyor. Her adım saati dolduruyor." |
 | 1:20 | AI Öğretmen → **Mizan** → **Derse başla** | Konu: Kesirlerle Toplama ve Çıkarma. Nesrin'i ismiyle karşılamasını ve pizzaları izletin | "Mizan bir video değil; dersi Nesrin'e anlatıyor." |
