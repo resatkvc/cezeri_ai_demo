@@ -38,6 +38,13 @@ const ACCOUNT: Item[] = [{ href: '/profile', key: 'nav.profile', icon: 'account-
 const SOLID_ONLY = new Set(['human-male-board', 'chart-line', 'creation', 'finance', 'bookshelf']);
 export const homeOf = (r: Role) => NAV[r].main[0].href;
 
+/** Where the app itself begins: the own home page, the sign-in page or, on the first start, the introduction. */
+export const firstPage = () => {
+  const st = useStore.getState();
+  const me = st.users.find((u) => u.id === st.userId);
+  return me ? homeOf(me.role) : st.onboarded ? '/login' : '/onboarding';
+};
+
 const go = (href: string) => {
   stopVoice();
   router.navigate(href as never);

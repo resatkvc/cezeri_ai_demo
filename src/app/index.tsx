@@ -1,32 +1,20 @@
-import { Redirect, router } from 'expo-router';
+import { router } from 'expo-router';
 import React, { useCallback, useEffect, useRef } from 'react';
-import { Platform, Pressable, Text, useWindowDimensions, View } from 'react-native';
+import { Pressable, Text, useWindowDimensions, View } from 'react-native';
 import Animated, { Easing, FadeIn, FadeInUp, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { APP } from '@/brand';
 import { useT } from '@/i18n';
-import { useStore } from '@/store';
 import { c, font } from '@/theme/tokens';
 import { Blueprint, Slogan } from '@/ui/brand';
-import { homeOf } from '@/ui/shell';
+import { firstPage } from '@/ui/shell';
 import { ElephantClock } from '@/visuals/Machines';
 
 /** The opening never keeps anyone waiting longer than three seconds. */
 const SHOWN_MS = 2800;
 
-const firstPage = () => {
-  const s = useStore.getState();
-  const me = s.users.find((u) => u.id === s.userId);
-  return (me ? homeOf(me.role) : s.onboarded ? '/login' : '/onboarding') as never;
-};
-
-/** The animated opening belongs to the mobile app; a browser goes straight to the page. */
-export default function Start() {
-  return Platform.OS === 'web' ? <Redirect href={firstPage()} /> : <Splash />;
-}
-
-/** The elephant clock comes alive once while the name appears. Tap to skip. */
-function Splash() {
+/** Mobile opening: the elephant clock comes alive once while the name appears. Tap to skip. Browsers have index.web.tsx. */
+export default function Splash() {
   const { t } = useT();
   const still = useReducedMotion();
   const { width, height } = useWindowDimensions();
@@ -36,7 +24,7 @@ function Splash() {
   const leave = useCallback(() => {
     if (left.current) return;
     left.current = true;
-    router.replace(firstPage());
+    router.replace(firstPage() as never);
   }, []);
 
   useEffect(() => {
