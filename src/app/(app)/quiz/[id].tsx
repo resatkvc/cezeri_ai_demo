@@ -48,6 +48,10 @@ function Quiz({ task, questions, topicId, onAgain }: { task?: Assignment; questi
   const [left, setLeft] = useState((task?.minutes ?? 10) * 60);
   const [timeUp, setTimeUp] = useState(false);
   const sent = useRef(false);
+  const visit = useStore((s) => s.visit);
+  useEffect(() => {
+    if (isStudent && !task) visit(me.id, topicId, 'quiz');
+  }, [isStudent, task, me.id, topicId, visit]);
   const latest = useRef(picks);
   useEffect(() => {
     latest.current = picks;

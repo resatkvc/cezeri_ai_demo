@@ -91,6 +91,11 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
   const speaking = !!voice.id?.startsWith(`${id}-`);
   const micMsg: Key | null = mic.error ? `tutor.mic.${mic.error}` : tip;
 
+  const visit = useStore((st) => st.visit);
+  useEffect(() => {
+    if (me?.role === 'student') visit(me.id, topic.id, 'tutor');
+  }, [me?.role, me?.id, topic.id, visit]);
+
   const chips = (state.started && state.phase !== 'offer' ? LESSON_CHIPS : last?.suggestions) ?? [];
   const shown = older ? messages : messages.slice(-SHOWN);
   /** Keep the question on top and its answer right below it, instead of jumping to the end of a long answer. */
