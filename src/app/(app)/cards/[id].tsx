@@ -10,6 +10,7 @@ import { useT } from '@/i18n';
 import { useMe, useStore } from '@/store';
 import { c, radius } from '@/theme/tokens';
 import { Bar, Btn, Card, Empty, Icon, MathText, Page, Tap, Txt } from '@/ui/kit';
+import { firstPage } from '@/ui/shell';
 import { WaterClock } from '@/ui/WaterClock';
 
 export default function CardsScreen() {
@@ -20,7 +21,7 @@ export default function CardsScreen() {
   const hidden = useStore((s) => s.hiddenTopics);
   const [round, setRound] = useState(0);
   const topic = getTopic(id);
-  if (!topic || !me || (me.role !== 'admin' && hidden.includes(id))) return <Page narrow><Empty icon="book-off-outline" title={t('404.t')} text={t('404.d')} action={t('nav.home')} onAction={() => router.replace('/')} /></Page>;
+  if (!topic || !me || (me.role !== 'admin' && hidden.includes(id))) return <Page narrow><Empty icon="book-off-outline" title={t('404.t')} text={t('404.d')} action={t('nav.home')} onAction={() => router.replace(firstPage() as never)} /></Page>;
   if ((me.role === 'student' || me.role === 'parent') && !hasAccess(topic, purchases, me.childId ?? me.id)) return <Redirect href={`/lesson/${id}`} />;
   return <Deck key={`${id}-${round}`} topic={topic} student={me.role === 'student' ? me.id : null} onAgain={() => setRound(round + 1)} />;
 }
