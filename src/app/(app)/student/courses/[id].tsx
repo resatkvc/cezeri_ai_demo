@@ -27,6 +27,8 @@ function SubjectView({ id }: { id: SubjectId }) {
   const grades = ([5, 6, 7] as const).filter((g) => all.some((k) => k.grade === g));
   const [grade, setGrade] = useState<string>(String(x.cls?.grade ?? 6));
   const list = all.filter((k) => String(k.grade) === grade);
+  /** The topic the student was working on, or the first one that is not locked. */
+  const start = list.find((k) => k.id === x.recent?.topicId)?.id ?? list.find((k) => x.open.some((o) => o.id === k.id))?.id;
   return (
     <Page>
       <View style={{ backgroundColor: sub.wash, borderRadius: radius.l, flexDirection: 'row', alignItems: 'flex-end', overflow: 'hidden' }}>
@@ -42,7 +44,7 @@ function SubjectView({ id }: { id: SubjectId }) {
         return (
           <View key={u.id} style={{ gap: 10 }}>
             <Txt v="h2">{l(u.title)}</Txt>
-            <Card pad={4} style={{ paddingHorizontal: 18 }}>{own.map((k, i) => <TopicRow key={k.id} topic={k} x={x} last={i === own.length - 1} />)}</Card>
+            <Card pad={4} style={{ paddingHorizontal: 18 }}>{own.map((k, i) => <TopicRow key={k.id} topic={k} x={x} last={i === own.length - 1} first={k.id === start} />)}</Card>
           </View>
         );
       })}

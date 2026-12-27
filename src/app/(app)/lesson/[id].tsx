@@ -1,10 +1,11 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
 
 import { getSubject, getTeacher, getTopic, units } from '@/content';
 import { today, topicMastery } from '@/domain/analytics';
 import { hasAccess, packageFor } from '@/domain/packages';
+import { Activities } from '@/features/learn/Activities';
 import { PointList, StepList } from '@/features/tutor/Blocks';
 import { useT } from '@/i18n';
 import { openPdf } from '@/services/openPdf';
@@ -14,11 +15,11 @@ import { Portrait } from '@/teachers/Portrait';
 import { c, radius } from '@/theme/tokens';
 import { BoardPicture } from '@/ui/Board';
 import { Blueprint } from '@/ui/brand';
-import { Bar, Btn, Card, Cols, Empty, Icon, MathText, Notice, Page, Tap, Txt } from '@/ui/kit';
+import { Bar, Btn, Card, Cols, Empty, Icon, MathText, Notice, Page, Reveal, Tap, Txt } from '@/ui/kit';
 import { LessonVideo } from '@/ui/LessonVideo';
 
 export default function Lesson() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, at } = useLocalSearchParams<{ id: string; at?: string }>();
   const { t, l, lang } = useT();
   const me = useMe();
   const attempts = useAttempts();
@@ -27,6 +28,11 @@ export default function Lesson() {
   const [pdfErr, setPdfErr] = useState(false);
   const topic = getTopic(id);
   useFocusEffect(useCallback(() => stopVoice, []));
+  const visit = useStore((x) => x.visit);
+  const mine = me?.role === 'student' && topic && hasAccess(topic, purchases, me.id) ? me.id : null;
+  useEffect(() => {
+    if (mine) visit(mine, id, 'video');
+  }, [mine, id, visit]);
   const reading = useVoice((v) => !!v.id?.includes('-summary'));
   if (!topic || !me || (me.role !== 'admin' && hiddenTopics.includes(id))) return <Page narrow><Empty icon="book-off-outline" title={t('404.t')} text={t('404.d')} action={t('nav.home')} onAction={() => router.replace('/')} /></Page>;
 
@@ -74,6 +80,8 @@ export default function Lesson() {
       <Cols ratio={[1.5, 1]}>
         <>
           <LessonVideo topic={topic} onWatched={watched} />
+          {learner && <Activities topic={topic} studentId={studentId} here="video" />}
+          <Reveal when={at === 'summary' ? id : null}>
           <Card style={{ gap: 14 }}>
             <Txt v="h2">{t('lesson.summary')}</Txt>
             <MathText>{l(topic.summary)}</MathText>
@@ -85,6 +93,7 @@ export default function Lesson() {
             <Txt v="h3" color={c.deep}>{t('lesson.points')}</Txt>
             <PointList items={topic.keyPoints} />
           </Card>
+          </Reveal>
           <Card style={{ gap: 14 }}>
             <Txt v="h2">{t('lesson.example')}</Txt>
             <MathText bold color={c.deep}>{l(topic.example.question)}</MathText>

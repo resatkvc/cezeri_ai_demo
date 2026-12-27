@@ -38,6 +38,13 @@ export default function StudentHome() {
     return openLesson(p.topicId);
   };
 
+  const last = x.recent ? getTopic(x.recent.topicId) : undefined;
+  const resume = x.recent && last && {
+    title: l(last.title),
+    kind: t(`act.${x.recent.kind}`),
+    href: { video: `/lesson/${last.id}`, cards: `/cards/${last.id}`, quiz: `/quiz/${last.id}`, tutor: `/tutor/${getSubject(last.subjectId).teacherId}?topic=${last.id}` }[x.recent.kind],
+  };
+
   const hero = (
     <Blueprint gears style={{ paddingHorizontal: wide ? 32 : 18, paddingTop: wide ? 34 : 18, paddingBottom: wide ? 34 : 24 }}>
       <View style={{ width: '100%', maxWidth: 1116, alignSelf: 'center', flexDirection: wide ? 'row' : 'column', gap: wide ? 40 : 18, alignItems: wide ? 'center' : 'stretch' }}>
@@ -54,6 +61,16 @@ export default function StudentHome() {
           </View>
         </View>
         <View style={{ flex: wide ? 1.05 : undefined, gap: 9 }}>
+          {resume && (
+            <Tap onPress={() => router.push(resume.href as never)} label={`${t('go.t')}: ${resume.title}, ${resume.kind}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: radius.m, backgroundColor: c.goldBright, paddingHorizontal: 14, paddingVertical: 10, marginBottom: 6 }}>
+              <Icon name="play-circle" size={34} color={c.deep} />
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontFamily: font.bold, fontSize: 16, lineHeight: 21, color: c.deep }}>{t('go.t')}</Text>
+                <Txt v="small" color={c.deep}>{`${resume.title} · ${resume.kind}`}</Txt>
+              </View>
+              <Icon name="arrow-right" size={22} color={c.deep} />
+            </Tap>
+          )}
           <Txt v="h3" color={c.white}>{t('st.plan')}</Txt>
           {x.plan.map((p) => {
             const done = x.planDone.includes(p.id);
