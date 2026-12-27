@@ -11,7 +11,7 @@ export const FILMED = { x: 0, y: 270, w: 640, h: 700 };
 export type Shot = { kind: 'wide' | 'teacher' | 'board' } | { kind: 'zoom'; at: [x: number, y: number, width: number] };
 type Rect = { x: number; y: number; w: number; h: number };
 
-export function frameOf(shot: Shot): Rect {
+function frameOf(shot: Shot): Rect {
   if (shot.kind === 'zoom') {
     const [x, y, w] = shot.at;
     return { x: SCREEN.x + SCREEN.w * (x - w / 2), y: SCREEN.y + SCREEN.h * (y - w / 2), w: SCREEN.w * w, h: SCREEN.h * w };

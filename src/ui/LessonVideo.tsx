@@ -19,7 +19,7 @@ const SPEEDS = [1, 1.25, 1.5, 0.75];
 const SKIP = 10;
 /** The controls leave the picture free after a moment. */
 const HIDE_MS = 3200;
-export const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 /** The player is an object of the device: its place, speed and sound are set on it directly. */
 const tune = (p: VideoPlayer, x: Partial<Pick<VideoPlayer, 'currentTime' | 'playbackRate' | 'muted'>>) => void Object.assign(p, x);

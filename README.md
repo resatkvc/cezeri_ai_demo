@@ -1,87 +1,104 @@
-# Cezeri AI v.01
+<div align="center">
 
-Cezeri Bilim ve Teknoloji Okulları için hazırlanan interaktif eğitim platformu demosu. Tek Expo kod tabanı Android, iOS ve Web'de çalışır; bütün arayüz ve içerik Türkçe ve İngilizcedir.
+<img src="assets/icon.png" width="96" alt="Cezeri AI logosu" />
 
-*Interactive education platform demo. One Expo code base for Android, iOS and Web, fully in Turkish and English.*
+# Cezeri AI
 
-> **Bu bir ürün demosudur.** AI cevapları, ödeme, Google girişi ve SMS kodu simüle edilir ve ekranda böyle belirtilir. Kişiler, sonuçlar ve gelir rakamları kurgudur. Logo geçici demo logosudur, okulun resmi logosu değildir.
+**Geleceğe Hazırlanan Değil, Geleceği Şekillendiren Nesiller**
 
-## Kurulum
+AI öğretmenlerle sesli ders, soru çözümü ve okul, öğretmen, aile takibini tek yerde toplayan eğitim platformunun tanıtım sürümü
 
-Gerekenler: Node.js 22 veya üzeri. Simülatör için Xcode ya da Android Studio.
+[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-v0.1.0-E8B240?style=flat-square)](https://github.com/resatkvc/cezeri_ai_demo/releases)
+[![Durum](https://img.shields.io/badge/durum-demo-0F2E4A?style=flat-square)](#demo-hakkında)
+[![Lisans](https://img.shields.io/badge/lisans-t%C3%BCm%20haklar%C4%B1%20sakl%C4%B1d%C4%B1r-A92F41?style=flat-square)](LICENSE)
+![Diller](https://img.shields.io/badge/dil-T%C3%BCrk%C3%A7e%20%7C%20English-1A806A?style=flat-square)
+
+![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white)
+![iOS](https://img.shields.io/badge/iOS-000000?style=flat-square&logo=apple&logoColor=white)
+![Web](https://img.shields.io/badge/Web-4285F4?style=flat-square&logo=googlechrome&logoColor=white)
+
+![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Expo](https://img.shields.io/badge/Expo_SDK-58-000020?style=flat-square&logo=expo&logoColor=white)
+![React Native](https://img.shields.io/badge/React_Native-0.88-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![React](https://img.shields.io/badge/React-19.3-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Expo Router](https://img.shields.io/badge/Expo_Router-58-000020?style=flat-square&logo=expo&logoColor=white)
+![Zustand](https://img.shields.io/badge/Zustand-5-443E38?style=flat-square)
+![i18next](https://img.shields.io/badge/i18next-27-26A69A?style=flat-square&logo=i18next&logoColor=white)
+![Jest](https://img.shields.io/badge/Jest-30-C21325?style=flat-square&logo=jest&logoColor=white)
+![ESLint](https://img.shields.io/badge/ESLint-9-4B32C3?style=flat-square&logo=eslint&logoColor=white)
+
+### [Canlı demoyu aç](https://cezeri-ai-demo.expo.app) · [Telefona kur](https://cezeri-ai-demo.expo.app/indir) · [Demo hesapları](docs/GIRIS_BILGILERI.md)
+
+</div>
+
+> [!IMPORTANT]
+> Bu depo yalnızca tanıtım amaçlı bir demodur. Kaynak kodu herkese açık görünse de **açık kaynak değildir**: yazılı izin olmadan kullanılamaz, kopyalanamaz, değiştirilemez ve dağıtılamaz. Ayrıntılar: [LICENSE](LICENSE).
+
+## Ekranlar
+
+| Öğrenci | AI öğretmen | Öğretmen | Veli | Yönetici |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="assets/site/student-tr.webp" width="160" alt="Öğrenci ana sayfası: günlük plan" /> | <img src="assets/site/lesson-tr.webp" width="160" alt="AI öğretmen kesir sorusunu tahtada adım adım çözüyor" /> | <img src="assets/site/teacher-tr.webp" width="160" alt="Öğretmen ana sayfası: sınıf durumu" /> | <img src="assets/site/parent-tr.webp" width="160" alt="Veli ana sayfası: haftalık gelişim" /> | <img src="assets/site/admin-tr.webp" width="160" alt="Yönetici ana sayfası: okula genel bakış" /> |
+
+## Özellikler
+
+- **Dört AI öğretmen:** Mizan, Damla, Divit ve Echo dersi sesli anlatır, tahtaya çizer, soru gelince durur ve kaldığı yerden sürdürür.
+- **Üç yoldan soru:** yazarak, konuşarak veya sorunun fotoğrafını çekerek.
+- **Öğrenci:** kişisel günlük plan, dersler, videolar, hafıza kartları, testler, ödevler ve gelişim.
+- **Öğretmen:** sınıfın konu haritası; soru, sınav ve ders planı hazırlayan AI Stüdyo; ödev takibi.
+- **Veli:** haftalık gelişim, evde destek önerileri, öğretmenle mesajlaşma, paketler.
+- **Yönetici:** okul geneli başarı, kullanıcı ve içerik yönetimi, raporlar.
+- **İçerik:** 6 ders, 25 konu, 106 soru, 50 video ve 50 PDF; hepsi Türkçe ve İngilizce.
+
+## Denemek
+
+| Cihaz | Yol |
+|---|---|
+| Bilgisayar, telefon, tablet | https://cezeri-ai-demo.expo.app adresini açın, **Kampüse gir**'e basın |
+| Android uygulaması | [Kurma sayfasından](https://cezeri-ai-demo.expo.app/indir) APK dosyasını indirin |
+| iPhone ve iPad | Aynı sayfayı Safari'de açıp **Ana Ekrana Ekle** deyin |
+
+Giriş bilgileri tek yerdedir: [docs/GIRIS_BILGILERI.md](docs/GIRIS_BILGILERI.md). Fotoğraftan soru denemek için örnek sayfa: [docs/kamera-ornek-sorular.pdf](docs/kamera-ornek-sorular.pdf).
+
+## Demo hakkında
+
+- AI cevapları kural tabanlı bir çözücüden ve hazır derslerden gelir; gerçek bir yapay zekâ modeli bağlı değildir.
+- Ödeme ve SMS kodu simüledir, ücret alınmaz.
+- Kişiler, sonuçlar ve gelir rakamları kurgudur. Fiyatlar örnektir.
+- Veriler yalnızca kullanılan cihazda tutulur, cihazlar arasında eşitlenmez.
+- Fotoğraftaki yazı cihazda okunur ve fotoğraf gönderilmez. Sesli soruyu tarayıcının veya telefonun kendi ses tanıma hizmeti yazıya çevirir.
+- Öğretmen sesleri ve ders videolarının sesi yapay zekâ ile üretilmiştir.
+
+## Geliştirme
+
+Yetkili geliştiriciler içindir. Node.js 22 veya üzeri gerekir.
 
 ```bash
 npm install
-npm run web        # tarayıcı
-npm run ios        # iPhone simülatörü (Expo Go)
-npm run android    # Android emülatörü (Expo Go)
+npm start          # Expo geliştirme sunucusu (Android, iOS, Web)
+npm run check      # TypeScript, ESLint ve Jest
+npm run web:open   # web demosunu derler ve yayınlar
+npm run web:close  # web demosunu kapatır
 ```
 
-### Telefonda deneme
+```text
+src/app        Sayfalar (Expo Router)
+src/features   Ekran bölümleri
+src/ui         Ortak bileşenler
+src/domain     İş kuralları (saf fonksiyonlar, testli)
+src/services   AI, ses, mikrofon ve sahte API
+src/store      Cihazda saklanan demo verisi
+src/content    Dersler, sorular, videolar, PDF'ler
+tools          Web yayını
+media-pipeline Video, ses ve görselleri üreten yerel araç
+```
 
-1. Telefona **Expo Go** uygulamasını kurun. Telefon ve bilgisayar aynı Wi-Fi ağında olmalı.
-2. Bilgisayarda `npm start` çalıştırın.
-3. **Android:** Expo Go içinden QR kodu okutun. **iPhone:** önce hem bilgisayarda (`npx expo login`) hem de telefondaki Expo Go'da **aynı Expo hesabıyla** giriş yapın, sonra kamerayla QR kodu okutun.
-4. Bağlanmazsa `npx expo start --tunnel` deneyin (ilk seferde yardımcı bir paket kurmayı önerir); bazı okul ve misafir ağları cihazları birbirinden ayırır.
+## Lisans
 
-### Diğer komutlar
+© 2026 Reşat Kavcı. Tüm hakları saklıdır. İzin istemek için [GitHub üzerinden](https://github.com/resatkvc) iletişime geçin.
 
-| Komut | Ne yapar |
-|---|---|
-| `npm run check` | TypeScript, ESLint ve Jest |
-| `npm run build:web` | Web çıktısını `dist/` klasörüne üretir |
-| `npx expo prebuild -p android`, ardından `cd android && ./gradlew assembleRelease` | Android APK üretir (mikrofon dâhil). Yolunda boşluk olmayan bir klasör kullanın |
-| `npm run brand:official -- logo.png` | İzin varsa resmi logoyu yalnızca bu bilgisayarda gösterir |
+Kullanılan açık kaynak yazılımlar, yazı tipleri ve modeller kendi lisanslarına tabidir: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Okul adı ve markalar sahiplerine aittir; bu demo resmi bir okul yayını değildir.
 
-### Web sürümünü paylaşma
+---
 
-| Komut | Ne yapar |
-|---|---|
-| `npm run web:open` | Web sürümünü derler ve Expo Hosting'de açar (yaklaşık 2 dakika) |
-| `npm run web:close` | Demoyu kapatır; bağlantıda "Lütfen geliştirici ile görüşün" yazar (birkaç saniye) |
-
-Adres hep aynıdır: https://cezeri-ai-demo.expo.app. Tanıtım sitesi açılır, **Kampüse gir** ile hesaplara geçilir. Telefona kurma sayfası: https://cezeri-ai-demo.expo.app/indir (Android dosyası ve iPhone adımları). Bağlantıyı bilen herkes sayfayı görür, girmek için hesap bilgisi gerekir ([docs/GIRIS_BILGILERI.md](docs/GIRIS_BILGILERI.md)). Sayfa arama motorlarına kapalıdır (`noindex`). Değişikliğin herkese ulaşması bir iki dakika sürebilir. Komutlar için bilgisayarda Expo hesabına giriş yapılmış olmalıdır (`npx expo login`).
-
-## Demo hesapları
-
-Öğrenci, öğretmen, veli ve yönetici hesaplarının bilgileri: [docs/GIRIS_BILGILERI.md](docs/GIRIS_BILGILERI.md)
-
-Hesap değiştirmek için sağ üstteki profil resmi → **Çıkış yap**. Demo verisi **Ayarlar** sayfasından sıfırlanır. Her hesap yalnızca kendi sayfalarını açar.
-
-## Neler var?
-
-- **Web tanıtım sitesi:** canlı sınıf, öğretmenler, müfredat, dört rolün gerçek ekranları, paketler, kurulum. Mobil uygulama doğrudan açılış ve giriş ekranıyla başlar.
-- **AI öğretmenler:** Mizan, Damla, Divit ve Echo. Gerçekçi 3D öğretmenler, akıllı sınıf ve canlı tahta, duraklayıp soruya cevap veren sesli ders, fotoğraftan soru sorma, video, yazılı ve sesli soru, adım adım çözüm, benzer soru üretimi, sohbet geçmişi.
-- **Öğrenci:** su saatiyle günlük plan, dersler, testler ve süreli sınavlar, ödevler, gelişim grafikleri, rozetler.
-- **Öğretmen:** konu haritası, öğrenci ayrıntıları, AI Stüdyo (soru, sınav, ders planı, veli mesajı), ödev sonuçları, dokümanlar.
-- **Veli:** canlı günlük plan, sonuçlar, AI asistan, öğretmenle mesajlaşma, paketler.
-- **Yönetici:** okul geneli, kullanıcı ve içerik yönetimi, AI kullanımı, örnek gelir raporu.
-- **İçerik:** 6 ders, 25 konu, 106 soru, 50 özgün video, 50 PDF. En derin alan 6. sınıf Matematik.
-
-Sunum akışı: [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md)
-
-## Bilinen kısıtlar
-
-- Fotoğraftan soru: basılı, tek satırlık metni cihazın üzerinde okur (Tesseract). Fotoğraf hiçbir yere gönderilmez. El yazısı ve üst üste yazılmış kesirler güvenilir okunmaz; bu yüzden öğrenci metni gönderilmeden önce onaylar.
-- AI öğretmen kural tabanlıdır. Kesir, yüzde, oran, dört işlem ve basit denklem sorularını çözer, içerikteki konuları anlatır; bunların dışındaki sorularda bunu söyler.
-- Derslerin ve sık sorulan soruların sesi önceden yapay zekâ ile kaydedilmiştir (Supertonic 3). Yeni sorulan bir sorunun cevabı ve "Kerem" dışındaki isimler cihazın kendi sesiyle okunur; Türkçe ses kurulu değilse yalnızca altyazı görünür.
-- Sesle soru sormak web'de Chrome ve Safari'de (yalnızca `https` bağlantısında), Android'de yüklenen uygulamada çalışır; tarayıcı sesi kendi bulut servisinde yazıya çevirir. Expo Go'da ses tanıma yoktur, orada klavyenin mikrofon tuşu kullanılır.
-- Veriler yalnızca o cihazda saklanır; iki telefon arasında eşitlenmez.
-- Öğretmenin elle yazdığı metinler çevrilmez, iki dilde de yazıldığı gibi görünür.
-- Bildirimler uygulama içindedir, anlık bildirim (push) yoktur.
-
-## Proje yapısı
-
-| Klasör | İçerik |
-|---|---|
-| `src/app` | Rotalar (Expo Router) |
-| `src/features`, `src/ui` | Ekran parçaları ve ortak bileşenler |
-| `src/domain` | İş kuralları (saf fonksiyonlar) |
-| `src/services` | Sahte API, AI, ses ve mikrofon |
-| `src/store` | Kalıcı demo verisi |
-| `src/content` | Dersler, sorular, video ve PDF bağlantıları |
-| `media-pipeline` | Video, ses, PDF, 3D sınıf ve öğretmenleri üreten yerel araç |
-
-Gerçek bir ürüne geçerken `src/services/mockApi.ts` ve `src/services/ai` gerçek servislerle değiştirilir; ekranlar aynı kalır.
-
-Belgeler: [gereksinimler](docs/MASTER_PROMPT.md), [proje hafızası](docs/PROJECT_MEMORY.md), [çalışma kuralları](CLAUDE.md). Seslerin ve modellerin lisansları: [media-pipeline/README.md](media-pipeline/README.md).
+<sub>**English:** Cezeri AI is a demo of an education platform with speaking AI teachers for students, teachers, parents and schools, built with one TypeScript code base for Android, iOS and Web. The source is visible but **not open source**: no use, copying, modification or distribution without written permission. See [LICENSE](LICENSE).</sub>

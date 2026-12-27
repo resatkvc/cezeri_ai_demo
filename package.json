@@ -1,6 +1,18 @@
 {
   "name": "cezeri-ai",
   "version": "0.1.0",
+  "description": "Interactive education platform demo for Android, iOS and Web",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Reşat Kavcı",
+  "homepage": "https://cezeri-ai-demo.expo.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/resatkvc/cezeri_ai_demo.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "main": "expo-router/entry",
   "dependencies": {
     "@expo-google-fonts/barlow": "^0.4.1",
@@ -16,7 +28,6 @@
     "expo-haptics": "~58.0.8",
     "expo-image": "~58.0.19",
     "expo-image-picker": "~58.0.10",
-    "expo-linear-gradient": "~58.0.4",
     "expo-linking": "~58.0.18",
     "expo-router": "~58.1.2",
     "expo-sharing": "~58.0.25",
@@ -62,9 +73,8 @@
     "lint": "eslint src --max-warnings 0",
     "test": "jest",
     "check": "npm run typecheck && npm run lint && npm test",
-    "brand:official": "node scripts/brand.mjs"
+    "brand:official": "node tools/brand.mjs"
   },
-  "private": true,
   "jest": {
     "preset": "jest-expo",
     "moduleNameMapper": {
