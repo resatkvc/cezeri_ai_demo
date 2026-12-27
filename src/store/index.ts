@@ -197,7 +197,7 @@ export const useStore = create<State>()(
     }),
     {
       name: 'cezeri-ai-demo',
-      version: 3,
+      version: 4,
       // Older demo data had other people, passwords and prices; the story starts again and the settings stay.
       migrate: (old) => ({ ...(old as State), ...freshData(), userId: null }),
       storage: createJSONStorage(() => AsyncStorage),

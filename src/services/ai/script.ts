@@ -4,7 +4,7 @@ import { buildLesson, LESSON_SEEDS } from './lesson';
 import { judge, think, welcome } from './tutor';
 
 /** The name the recorded greetings use: the demo student. Other names are spoken by the device voice. */
-export const RECORDED_NAME = 'Nesrin';
+export const RECORDED_NAME = 'Kerem';
 
 /** Questions of docs/DEMO_GUIDE.md and of the sample photos, so a presentation keeps one voice throughout. */
 const ASKED: Record<TeacherId, string[]> = {

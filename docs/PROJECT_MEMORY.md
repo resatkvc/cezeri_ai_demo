@@ -103,7 +103,7 @@ Uyarı: Chrome'un sahte mikrofon ayarı ses tanımada geçerli değildir, gerçe
 
 | Konu | Karar |
 |---|---|
-| Kişiler (#74) | Öğrenci Nesrin Kavcı, sınıf arkadaşı Kerem Kavcı, veli Halil Kavcı, öğretmen Reşat Kavcı, yönetici Ersin İşçioğlu |
+| Kişiler (#74, #84; yönetici adı bilerek mizahi) | Öğrenci Kerem Kavcı, sınıf arkadaşı Nesrin Kavcı, veli Halil Kavcı, öğretmen Reşat Kavcı, yönetici Erwin Eastwood |
 | Makineler (#71) | `src/visuals/Machines.tsx`: Filli Su Saati, müzisyen otomatlı kayık, kale saati. Açılış ve tanıtım ekranlarında |
 | Ders ekranı (#72) | Telefonda "Sınıf / Video" sekmesi, "Sohbeti büyüt", "Klavyeyi kapat"; videonun kendi düğmeleri |
 | Hızlı erişim (#73) | "Kaldığın yerden devam et", tek dokunuşla etkinlikler, hafıza kartları |
