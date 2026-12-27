@@ -1,6 +1,7 @@
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Keyboard, Platform, ScrollView, TextInput, View, type ScrollViewInstance, type TextInputInstance } from 'react-native';
+import { Keyboard, Platform, ScrollView, TextInput, useWindowDimensions, View, type ScrollViewInstance, type TextInputInstance } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getSubject, getTeacher, teachers, type TeacherId } from '@/content';
 import { s } from '@/content/build';
@@ -19,8 +20,9 @@ import { useMe, useStore, visibleTopics } from '@/store';
 import { useClock } from '@/teachers/clock';
 import { c, font, radius } from '@/theme/tokens';
 import { Appear, Btn, Chip, Icon, IconBtn, Row, Sheet, Tag, Tap, Txt, useWide } from '@/ui/kit';
-import { useKeyboardUp } from '@/ui/keyboard';
+import { dragCloses, useKeyboardUp } from '@/ui/keyboard';
 import { LessonVideo } from '@/ui/LessonVideo';
+import { goBack } from '@/ui/shell';
 import type { VisualSpec } from '@/visuals/types';
 
 /** Older messages stay in history behind a button so long chats open fast. */
@@ -31,6 +33,9 @@ const LESSON_CHIPS = [s('Neden böyle yapıyoruz? | Why do we do it this way?'),
 
 type Mode = 'class' | 'video';
 
+/** In a phone browser, touching the conversation puts the keyboard away; in the app `dragCloses` does. */
+const webCloses = Platform.OS === 'web' ? ({ onClick: Keyboard.dismiss, onTouchMove: Keyboard.dismiss } as object) : {};
+
 export default function TutorScreen() {
   const p = useLocalSearchParams<{ id: string; topic?: string }>();
   if (!teachers.some((x) => x.id === p.id)) return <Redirect href="/tutor" />;
@@ -40,6 +45,8 @@ export default function TutorScreen() {
 function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
   const { t, l, lang } = useT();
   const wide = useWide();
+  const win = useWindowDimensions();
+  const inset = useSafeAreaInsets();
   const me = useMe();
   const teacher = getTeacher(id);
   const voice = useVoice();
@@ -63,7 +70,13 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
   const list = useRef<ScrollViewInstance>(null);
   const tops = useRef<Record<string, number>>({});
   const input = useRef<TextInputInstance>(null);
-  const mic = useListen(lang, (text) => void ask(text));
+  /** On a phone the film shrinks to a strip and waits, so the answer has the screen; otherwise the classroom answers. */
+  const discuss = (q: string) => {
+    if (mode === 'video' && !wide) setFolded(true);
+    else setMode('class');
+    void ask(q);
+  };
+  const mic = useListen(lang, (text) => discuss(text));
   const { drop, listening } = mic;
   useFocusEffect(useCallback(() => drop, [drop]));
   // The microphone may close without a question: silence, refusal or an error.
@@ -106,8 +119,8 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
     const q = draft;
     setDraft('');
     setTip(null);
-    setMode('class');
-    void ask(q);
+    Keyboard.dismiss();
+    discuss(q);
   };
   const talk = () => {
     if (mic.listening) return mic.stop();
@@ -128,27 +141,69 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
   const { question } = room;
   const caption = (speaking ? voice.caption : '').replace(/[{}]/g, '');
 
+  const show = (next: Mode) => {
+    room.pause();
+    Keyboard.dismiss();
+    setFolded(false);
+    setMode(next);
+  };
+  const film = (
+    <LessonVideo
+      topic={topic}
+      round={wide ? radius.l : 0}
+      onWatched={() => me?.role === 'student' && useStore.getState().markWatched(me.id, topic.id)}
+      mini={!wide && folded ? { onOpen: () => { Keyboard.dismiss(); setFolded(false); } } : undefined}
+      hold={typing || busy || mic.listening || speaking}
+    />
+  );
+  const light = <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: mic.listening ? '#F0906F' : busy ? c.goldBright : '#63CDB0' }} />;
+  /** Phones: the classroom replaces the header of the app, so the lesson and the chat get its room. */
+  const phoneHead = (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2, paddingTop: inset.top + 2, paddingBottom: 4, paddingLeft: 4, paddingRight: 10 }}>
+      <IconBtn icon="arrow-left" label={t('back')} color={c.white} onPress={() => me && goBack(me.role)} />
+      <View style={{ flex: 1 }}>
+        <Txt v="h3" color={c.white} heading>{teacher.name}</Txt>
+        <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>
+          {light}
+          <Txt v="small" color={c.onNavySoft} lines={1} style={{ flexShrink: 1 }}>{`${status} · ${t('tutor.demo')}`}</Txt>
+        </View>
+      </View>
+      <View accessibilityRole="tablist" style={{ flexDirection: 'row', padding: 3, borderRadius: radius.pill, backgroundColor: 'rgba(255,255,255,0.14)' }}>
+        {(['class', 'video'] as const).map((k) => (
+          <Tap key={`${k}-${k === mode}`} accessibilityRole="tab" accessibilityState={{ selected: k === mode }} label={t(`tutor.${k}`)} onPress={() => show(k)} hitSlop={6} style={{ height: 36, paddingHorizontal: 13, justifyContent: 'center', borderRadius: radius.pill, backgroundColor: k === mode ? c.goldBright : 'transparent' }}>
+            <Txt v="label" color={k === mode ? c.deep : c.white}>{t(`tutor.${k}`)}</Txt>
+          </Tap>
+        ))}
+      </View>
+    </View>
+  );
+  const wideHead = (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 24, paddingVertical: 10 }}>
+      <View style={{ flex: 1 }}>
+        <Txt v="h1" color={c.white}>{teacher.name}</Txt>
+        <View style={{ flexDirection: 'row', gap: 7, alignItems: 'center' }}>
+          {light}
+          <Txt v="small" color={c.onNavySoft} lines={1}>{status}</Txt>
+        </View>
+      </View>
+      <Tag text={t('tutor.demo')} tone="gold" />
+      <IconBtn icon={mode === 'video' ? 'google-classroom' : 'play-circle-outline'} label={t(mode === 'video' ? 'tutor.class' : 'tutor.video')} color={c.white} onPress={() => show(mode === 'video' ? 'class' : 'video')} />
+      <IconBtn icon="account-switch-outline" label={t('tutor.others')} color={c.white} onPress={() => router.replace('/tutor')} />
+    </View>
+  );
+  const talking = !wide && !!caption && mode === 'class';
+  const phoneRoom = Math.round(Math.max(130, Math.min(win.width / 1.6, win.height * 0.26)));
+
   const stage = (
     <View style={[{ backgroundColor: c.navy }, wide && { flex: 1.5 }]}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: wide ? 8 : 2, paddingHorizontal: wide ? 24 : 12, paddingVertical: wide ? 10 : 4 }}>
-        <View style={{ flex: 1 }}>
-          <Txt v={wide ? 'h1' : 'h2'} color={c.white}>{teacher.name}</Txt>
-          <View style={{ flexDirection: 'row', gap: 7, alignItems: 'center' }}>
-            <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: mic.listening ? '#F0906F' : busy ? c.goldBright : '#63CDB0' }} />
-            <Txt v="small" color={c.onNavySoft} lines={1}>{status}</Txt>
-          </View>
-        </View>
-        <Tag text={t('tutor.demo')} tone="gold" />
-        <IconBtn icon={mode === 'video' ? 'google-classroom' : 'play-circle-outline'} label={t(mode === 'video' ? 'tutor.class' : 'tutor.video')} color={c.white} onPress={() => { room.pause(); setFolded(false); setMode(mode === 'video' ? 'class' : 'video'); }} />
-        <IconBtn icon="account-switch-outline" label={t('tutor.others')} color={c.white} onPress={() => router.replace('/tutor')} />
-        {!wide && <IconBtn icon={folded ? 'chevron-down' : 'chevron-up'} label={t(folded ? 'tutor.show' : 'tutor.hide')} color={c.white} onPress={() => { Keyboard.dismiss(); setFolded(!folded); }} />}
-      </View>
-      {(wide || !folded) && (
+      {wide ? wideHead : phoneHead}
+      {mode === 'video' && !wide && <View style={folded ? { paddingHorizontal: 12, paddingBottom: 8 } : { width: '100%', maxWidth: (win.height * 0.42 * 16) / 9, alignSelf: 'center' }}>{film}</View>}
+      {(wide || (!folded && mode === 'class')) && (
         <View style={wide ? { flex: 1, minHeight: 240, justifyContent: 'center' } : undefined}>
           {mode === 'video'
-            ? <View style={wide ? { paddingHorizontal: 24 } : undefined}><LessonVideo topic={topic} round={wide ? radius.l : 0} onWatched={() => me?.role === 'student' && useStore.getState().markWatched(me.id, topic.id)} /></View>
+            ? <View style={{ paddingHorizontal: 24 }}>{film}</View>
             : question && !wide ? <BoardQuestion q={question.q} onPick={(i) => answer(question.id, question.q, i)} onSkip={room.resume} /> : (
-              <View style={{ width: '100%', aspectRatio: 1.6, maxHeight: '100%' }}>
+              <View style={wide ? { width: '100%', aspectRatio: 1.6, maxHeight: '100%' } : { height: phoneRoom }}>
               <Room teacher={id} shot={shot} board={board} clip={busy || mic.listening ? 'listen' : !speaking ? 'idle' : shot.kind === 'teacher' ? 'talk' : 'point'}>
                 {question && (
                   <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', backgroundColor: 'rgba(15,46,74,0.96)' }}>
@@ -165,26 +220,34 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
           )}
         </View>
       )}
-      <View style={{ paddingHorizontal: wide ? 24 : 12, paddingBottom: wide ? 18 : 10, paddingTop: 4, gap: wide ? 8 : 4 }}>
-        {!wide && !!caption && mode === 'class' ? (
-          <View accessibilityLiveRegion="polite" style={{ height: 46, justifyContent: 'center' }}>
-            <Txt color={c.white} lines={2}>{caption}</Txt>
+      {(wide || (!typing && !(folded && mode === 'video'))) && (
+        <View style={{ paddingHorizontal: wide ? 24 : 12, paddingBottom: wide ? 18 : 8, paddingTop: wide ? 4 : 0, gap: wide ? 8 : 2 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, height: 46 }}>
+            {talking ? (
+              <View accessibilityLiveRegion="polite" style={{ flex: 1 }}><Txt color={c.white} lines={2} style={{ lineHeight: 21 }}>{caption}</Txt></View>
+            ) : (
+              <Tap onPress={() => setPicker(true)} label={`${t('tutor.topic')}: ${l(topic.title)}. ${t('tutor.change')}`} style={{ flex: 1, flexDirection: 'row', gap: 7, alignItems: 'center', height: 46 }}>
+                <Icon name="bookmark-outline" size={19} color={c.goldBright} />
+                <Txt v="label" color={c.white} lines={1} style={{ flexShrink: 1 }}>{l(topic.title)}</Txt>
+                {wide ? <Txt v="label" color={c.goldBright}>{t('tutor.change')}</Txt> : <Icon name="chevron-down" size={19} color={c.goldBright} />}
+              </Tap>
+            )}
+            {!wide && (
+              <Tap onPress={() => setFolded(!folded)} label={t(folded ? 'tutor.moreClass' : 'tutor.moreChat')} style={{ flexDirection: 'row', gap: 4, alignItems: 'center', height: 44 }}>
+                <Icon name={folded ? 'chevron-double-down' : 'chevron-double-up'} size={19} color={c.goldBright} />
+                {!talking && <Txt v="label" color={c.goldBright}>{t(folded ? 'tutor.moreClass' : 'tutor.moreChat')}</Txt>}
+              </Tap>
+            )}
           </View>
-        ) : (
-          <Tap onPress={() => setPicker(true)} label={`${t('tutor.topic')}: ${l(topic.title)}. ${t('tutor.change')}`} style={{ flexDirection: 'row', gap: 8, alignItems: 'center', height: 46 }}>
-            <Icon name="bookmark-outline" size={19} color={c.goldBright} />
-            <Txt v="label" color={c.white} lines={1} style={{ flexShrink: 1 }}>{l(topic.title)}</Txt>
-            <Txt v="label" color={c.goldBright}>{t('tutor.change')}</Txt>
-          </Tap>
-        )}
-        {mode === 'class' && <LessonBar room={room} />}
-      </View>
+          {mode === 'class' && <LessonBar room={room} />}
+        </View>
+      )}
     </View>
   );
 
   const chat = (
     <View style={{ flex: 1, backgroundColor: c.cream }}>
-      <ScrollView ref={list} contentContainerStyle={{ padding: wide ? 24 : 14, gap: 14 }} onContentSizeChange={follow} keyboardShouldPersistTaps="handled">
+      <ScrollView {...webCloses} ref={list} {...dragCloses} contentContainerStyle={{ padding: wide ? 24 : 14, gap: 14 }} onContentSizeChange={follow} keyboardShouldPersistTaps="handled">
         {shown.length < messages.length && <Btn small kind="ghost" icon="history" title={t('tutor.older')} onPress={() => setOlder(true)} style={{ alignSelf: 'center' }} />}
         {shown.map((m) => (
           <View key={m.id} onLayout={(e) => { tops.current[m.id] = e.nativeEvent.layout.y; }}>
@@ -207,10 +270,10 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
         ))}
         {busy && <Thinking name={teacher.name} />}
       </ScrollView>
-      <View style={{ borderTopWidth: 1, borderTopColor: c.line, backgroundColor: c.white, paddingVertical: 9, gap: 8 }}>
-        {!!chips.length && !busy && (
+      <View style={{ borderTopWidth: 1, borderTopColor: c.line, backgroundColor: c.white, paddingTop: 9, paddingBottom: wide || typing ? 9 : Math.max(9, inset.bottom), gap: 8 }}>
+        {!!chips.length && !busy && (wide || !typing) && (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 8, paddingHorizontal: 14 }}>
-            {chips.map((x) => <Chip key={x.en} text={l(x)} onPress={() => { setMode('class'); void ask(l(x)); }} />)}
+            {chips.map((x) => <Chip key={x.en} text={l(x)} onPress={() => discuss(l(x))} />)}
           </ScrollView>
         )}
         {micMsg && (
@@ -221,7 +284,9 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
         )}
         {voice.missing && <Txt v="small" color={c.warn} style={{ paddingHorizontal: 16 }}>{t('tutor.noVoice')}</Txt>}
         <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', paddingHorizontal: 12 }}>
-          <IconBtn icon="camera-outline" label={t('photo.btn')} onPress={() => { room.pause(); setTip(null); setPhoto(true); }} size={44} color={c.navy} disabled={busy || mic.listening} />
+          {typing && !wide
+            ? <IconBtn icon="keyboard-close" label={t('keyboard.close')} onPress={Keyboard.dismiss} size={44} color={c.navy} />
+            : <IconBtn icon="camera-outline" label={t('photo.btn')} onPress={() => { room.pause(); setTip(null); setPhoto(true); }} size={44} color={c.navy} disabled={busy || mic.listening} />}
           <IconBtn icon={mic.listening ? 'stop' : 'microphone'} label={t(mic.listening ? 'tutor.micStop' : 'tutor.mic')} onPress={talk} size={48} bg={mic.listening ? c.bad : c.goldBright} color={mic.listening ? c.white : c.deep} />
           <TextInput
             ref={input}
@@ -248,13 +313,19 @@ function Tutor({ id, topicParam }: { id: TeacherId; topicParam?: string }) {
     <View style={{ flex: 1, flexDirection: wide ? 'row' : 'column' }}>
       {stage}
       {chat}
-      <PhotoSheet open={photo} onClose={() => setPhoto(false)} teacher={id} name={teacher.name} onAsk={(q) => { setMode('class'); void ask(q); }} />
+      <PhotoSheet open={photo} onClose={() => setPhoto(false)} teacher={id} name={teacher.name} onAsk={discuss} />
       <Sheet open={picker} onClose={() => setPicker(false)} title={t('tutor.change')}>
         <View>
           {topics.map((x, i) => (
             <Row key={x.id} last={i === topics.length - 1} title={l(x.title)} sub={l(getSubject(x.subjectId).title)} left={<Icon name={getSubject(x.subjectId).icon} color={getSubject(x.subjectId).color} />} onPress={() => { setPicker(false); setMode('class'); room.open(x.id); }} />
           ))}
         </View>
+        {!wide && (
+          <Tap onPress={() => { setPicker(false); router.replace('/tutor'); }} label={t('tutor.others')} style={{ flexDirection: 'row', gap: 8, alignItems: 'center', minHeight: 44 }}>
+            <Icon name="account-switch-outline" size={20} color={c.navy} />
+            <Txt v="label" color={c.navy}>{t('tutor.others')}</Txt>
+          </Tap>
+        )}
         <Tap onPress={() => { setPicker(false); room.open(null); }} label={t('tutor.clear')} style={{ flexDirection: 'row', gap: 8, alignItems: 'center', minHeight: 44 }}>
           <Icon name="broom" size={20} color={c.bad} />
           <Txt v="label" color={c.bad}>{t('tutor.clear')}</Txt>
