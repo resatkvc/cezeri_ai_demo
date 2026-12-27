@@ -1,8 +1,10 @@
-# Giriş bilgileri
+# Demo hesapları
 
-Dört ana hesabın adlarını ürün sahibi seçti; sonuçlar ve diğer kişiler kurgudur. Bu hesaplar yalnızca demoda çalışır, gerçek bir sisteme bağlı değildir.
+Bu bilgiler yalnızca tanıtım sürümünde çalışır, gerçek bir sisteme bağlı değildir.
 
-| Hesap türü | Kişi | Kullanıcı bilgisi | Şifre | Telefonla giriş |
+**Adres:** https://cezeri-ai-demo.expo.app → **Kampüse gir**
+
+| Hesap türü | Kişi | Kullanıcı | Şifre | Telefonla giriş |
 |---|---|---|---|---|
 | Öğrenci (6-A) | Kerem Kavcı | `6101` veya `kerem@cezeri.demo` | `kerem2026` | `5550000001` |
 | Öğretmen | Reşat Kavcı | `resat@cezeri.demo` | `resat2026` | `5550000002` |
@@ -10,17 +12,7 @@ Dört ana hesabın adlarını ürün sahibi seçti; sonuçlar ve diğer kişiler
 | Yönetici | Erwin Eastwood | `erwin@cezeri.demo` | `erwin2026` | `5550000004` |
 
 - Önce hesap türünü seçin, sonra bilgileri yazın. Her hesap yalnızca kendi türünün girişinden açılır.
-- Telefonla girişte SMS gönderilmez, kod ekranda görünür: `246810`.
+- Telefonla girişte SMS gönderilmez, ekranda görünen kod yazılır: `246810`.
+- Diğer kurgu öğrenci, öğretmen ve velilerin şifresi `1234` (örnek: Kerem'in sınıf arkadaşı Nesrin Kavcı, `6102`).
 - Hesap değiştirmek için sağ üstteki profil resmi → **Çıkış yap**.
-- Nesrin Kavcı, Kerem'in sınıf arkadaşıdır (öğrenci no `6102`, şifre `1234`).
-- Diğer kurgu öğrenci, öğretmen ve velilerin, ayrıca yönetici ekranından eklenen kişilerin şifresi `1234`.
-
-## Hata mesajları
-
-| Durum | Mesaj |
-|---|---|
-| Alan boş | Lütfen bütün alanları doldurun. |
-| Bilgi veya şifre yanlış | Kullanıcı bilgisi veya şifre hatalı. |
-| Öğrenci, öğretmen girişini denerse | Bu hesabın Öğretmen girişi için yetkisi yok. |
-| Başka hesabın sayfası açılırsa | Bu sayfa için yetkiniz yok. |
-| Yönetici hesabı durdurduysa | Bu hesap okul yönetimi tarafından durduruldu. |
+- Demo verisini başa almak için **Ayarlar → Demo verisini sıfırla**.

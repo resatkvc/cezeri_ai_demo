@@ -7,7 +7,7 @@ export type Package = { id: string; title: L; tagline: L; features: L[]; monthly
 
 const base = [s('Kilitli tüm konular açılır | Unlocks every locked topic'), s('Türkçe ve İngilizce video dersler | Video lessons in Turkish and English'), s('PDF özet ve testler | PDF summaries and quizzes')];
 
-/** Sample prices in Turkish lira: comparable grade 6 products in December 2026 plus 30 percent (sources in PROJECT_MEMORY). */
+/** Sample prices in Turkish lira: comparable grade 6 products in December 2026 plus 30 percent. */
 export const packages: Package[] = [
   { id: 'math', title: s('Matematik Paketi | Maths Package'), tagline: s('Veri, olasılık ve 5–7. sınıf konuları | Data, probability and grades 5–7'), features: [...base, s('Mizan ile sınırsız soru çözümü | Unlimited problem solving with Mizan')], monthly: 449, yearly: 4429, subjects: ['math'], icon: 'calculator-variant-outline', color: '#1F6FB2' },
   { id: 'turkish', title: s('Türkçe Paketi | Turkish Package'), tagline: s('Mecaz anlam ve paragraf becerileri | Figurative meaning and paragraph skills'), features: [...base, s('Divit ile okuma ve anlam çalışması | Reading and meaning practice with Divit')], monthly: 389, yearly: 3839, subjects: ['turkish'], icon: 'feather', color: '#A8324A' },

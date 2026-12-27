@@ -1,7 +1,7 @@
 import { s } from './build';
 import { mathTopics } from './math';
 import { otherTopics } from './others';
-import type { Question, Subject, SubjectId, TeacherId, Topic, Unit, L } from './types';
+import type { Subject, SubjectId, TeacherId, Topic, Unit, L } from './types';
 
 export * from './types';
 
@@ -37,11 +37,9 @@ export const topics: Topic[] = [...mathTopics, ...otherTopics];
 
 const topicMap = new Map(topics.map((t) => [t.id, t]));
 const subjectMap = new Map(subjects.map((x) => [x.id, x]));
-const questionMap = new Map<string, Question>(topics.flatMap((t) => t.questions).map((q) => [q.id, q]));
 
 export const getTopic = (id: string) => topicMap.get(id);
 export const getSubject = (id: SubjectId) => subjectMap.get(id)!;
-export const getQuestion = (id: string) => questionMap.get(id);
 export const topicsOf = (subjectId: SubjectId, grade?: number) => topics.filter((t) => t.subjectId === subjectId && (!grade || t.grade === grade));
 
 export type Teacher = { id: TeacherId; name: string; role: L; style: L; bio: L; subjects: SubjectId[]; gender: 'f' | 'm'; pitch: number; rate: number };

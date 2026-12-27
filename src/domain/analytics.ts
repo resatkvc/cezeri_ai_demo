@@ -3,7 +3,7 @@ import type { SubjectId, Topic } from '@/content/types';
 import type { Assignment, Attempt } from './types';
 
 export const DAY = 86_400_000;
-export const WEEK = 7 * DAY;
+const WEEK = 7 * DAY;
 export const PASS = 70;
 
 const mean = (xs: number[]) => (xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null);

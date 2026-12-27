@@ -67,7 +67,7 @@ const special: Record<string, typeof fractions> = { 'm6-frac-add': fractions };
 /** A lesson picks its questions from this many variants, so that the feedback on all of them is recorded. */
 export const LESSON_SEEDS = 4;
 
-export function questionFor(topic: Topic, seed: number): GenQuestion {
+function questionFor(topic: Topic, seed: number): GenQuestion {
   if (canGenerate(topic.id)) return generateQuestion(topic.id, seed, 'easy');
   const q = topic.questions[seed % topic.questions.length];
   return { ...q, steps: [q.explain] };

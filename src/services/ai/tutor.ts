@@ -12,7 +12,7 @@ const has = (t: string, ...words: string[]) => words.some((w) => t.includes(w));
 
 const index = topics.map((t) => ({ t, keys: t.keywords.map(fold) }));
 /** Best matching topic: the longest keyword wins, the teacher's own subjects break ties. */
-export function findTopic(text: string, teacherId?: string): Topic | undefined {
+function findTopic(text: string, teacherId?: string): Topic | undefined {
   const x = ` ${fold(text)} `;
   let best: { t: Topic; score: number } | undefined;
   for (const { t, keys } of index) {

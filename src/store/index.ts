@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
-import { getSubject, getTopic, subjects, topics, type L, type Lang, type Question, type SubjectId, type TeacherId } from '@/content';
+import { getTopic, subjects, topics, type L, type Lang, type Question, type SubjectId, type TeacherId } from '@/content';
 import { s } from '@/content/build';
 import { dayKey, grade } from '@/domain/analytics';
 import { packages, priceOf } from '@/domain/packages';
@@ -74,7 +74,7 @@ export type State = Data & Settings & Actions;
 let n = 0;
 export const uid = (p: string) => `${p}-${Date.now().toString(36)}-${(n++).toString(36)}`;
 
-export function freshData(now = Date.now()): Data {
+function freshData(now = Date.now()): Data {
   const users = seedUsers();
   const assignments = seedAssignments(now);
   const day = 86_400_000;
@@ -220,4 +220,4 @@ export const useAttempts = () => useStore(allAttempts);
 export const useMe = () => useStore((st) => st.users.find((u) => u.id === st.userId) ?? null);
 export const subjectIds: SubjectId[] = subjects.map((x) => x.id);
 export const visibleTopics = (hidden: string[]) => topics.filter((t) => !hidden.includes(t.id));
-export { classes, getSubject };
+export { classes };
