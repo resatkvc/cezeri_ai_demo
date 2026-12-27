@@ -4,15 +4,15 @@ Dört ana hesabın adlarını ürün sahibi seçti; sonuçlar ve diğer kişiler
 
 | Hesap türü | Kişi | Kullanıcı bilgisi | Şifre | Telefonla giriş |
 |---|---|---|---|---|
-| Öğrenci (6-A) | Nesrin Kavcı | `6101` veya `nesrin@cezeri.demo` | `nesrin2026` | `5550000001` |
+| Öğrenci (6-A) | Kerem Kavcı | `6101` veya `kerem@cezeri.demo` | `kerem2026` | `5550000001` |
 | Öğretmen | Reşat Kavcı | `resat@cezeri.demo` | `resat2026` | `5550000002` |
-| Veli (Nesrin'in babası) | Halil Kavcı | `halil@cezeri.demo` | `halil2026` | `5550000003` |
-| Yönetici | Ersin İşçioğlu | `ersin@cezeri.demo` | `ersin2026` | `5550000004` |
+| Veli (Kerem'in babası) | Halil Kavcı | `halil@cezeri.demo` | `halil2026` | `5550000003` |
+| Yönetici | Erwin Eastwood | `erwin@cezeri.demo` | `erwin2026` | `5550000004` |
 
 - Önce hesap türünü seçin, sonra bilgileri yazın. Her hesap yalnızca kendi türünün girişinden açılır.
 - Telefonla girişte SMS gönderilmez, kod ekranda görünür: `246810`.
 - Hesap değiştirmek için sağ üstteki profil resmi → **Çıkış yap**.
-- Kerem Kavcı, Nesrin'in sınıf arkadaşıdır (öğrenci no `6102`, şifre `1234`).
+- Nesrin Kavcı, Kerem'in sınıf arkadaşıdır (öğrenci no `6102`, şifre `1234`).
 - Diğer kurgu öğrenci, öğretmen ve velilerin, ayrıca yönetici ekranından eklenen kişilerin şifresi `1234`.
 
 ## Hata mesajları

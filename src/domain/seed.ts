@@ -11,10 +11,10 @@ export const classes: SchoolClass[] = [
 ];
 
 /** The four demo accounts carry names chosen by the product owner; every result and all other people are made up. Sign-in details for the presentation: docs/GIRIS_BILGILERI.md */
-export const DEMO = { student: 'st-nesrin', teacher: 'te-resat', parent: 'pa-halil', admin: 'ad-ersin' } as const;
+export const DEMO = { student: 'st-kerem', teacher: 'te-resat', parent: 'pa-halil', admin: 'ad-erwin' } as const;
 
 const names: Record<string, string[]> = {
-  '6a': ['Nesrin Kavcı', 'Kerem Kavcı', 'Zeynep Koru', 'Arda Yalın', 'Mira Tunalı', 'Ege Soylu', 'Nehir Bozkır', 'Can Erim'],
+  '6a': ['Kerem Kavcı', 'Nesrin Kavcı', 'Zeynep Koru', 'Arda Yalın', 'Mira Tunalı', 'Ege Soylu', 'Nehir Bozkır', 'Can Erim'],
   '6b': ['Azra Çınar', 'Efe Tanrıöver', 'Duru Sayar', 'Bora Ilgaz', 'Lina Özer', 'Deniz Kutlu', 'Poyraz Uysal', 'Ada Gürsoy'],
   '7a': ['Yağız Temel', 'İpek Saran', 'Atlas Dinç', 'Derin Balkan', 'Rüzgâr Altay', 'Asya Kural', 'Toprak Esen', 'Ela Vural'],
 };
@@ -23,7 +23,7 @@ export function seedUsers(): User[] {
   const st = classes.flatMap((k) =>
     names[k.id].map((name, i): User => {
       const main = k.id === '6a' && i === 0;
-      return { id: main ? DEMO.student : `st-${k.id}-${i}`, role: 'student', name, number: `${k.grade}${k.id.endsWith('a') ? 1 : 2}${String(i + 1).padStart(2, '0')}`, email: main ? 'nesrin@cezeri.demo' : `${k.id}.${i + 1}@cezeri.demo`, password: main ? 'nesrin2026' : '1234', phone: main ? '5550000001' : undefined, classId: k.id, active: true };
+      return { id: main ? DEMO.student : `st-${k.id}-${i}`, role: 'student', name, number: `${k.grade}${k.id.endsWith('a') ? 1 : 2}${String(i + 1).padStart(2, '0')}`, email: main ? 'kerem@cezeri.demo' : `${k.id}.${i + 1}@cezeri.demo`, password: main ? 'kerem2026' : '1234', phone: main ? '5550000001' : undefined, classId: k.id, active: true };
     }),
   );
   const staff: User[] = [
@@ -33,7 +33,7 @@ export function seedUsers(): User[] {
     { id: 'te-4', role: 'teacher', name: 'Sena Ulu', email: 'sena@cezeri.demo', password: '1234', subjectId: 'english', active: true },
     { id: 'te-5', role: 'teacher', name: 'Tolga Er', email: 'tolga@cezeri.demo', password: '1234', subjectId: 'social', active: true },
     { id: DEMO.parent, role: 'parent', name: 'Halil Kavcı', email: 'halil@cezeri.demo', phone: '5550000003', password: 'halil2026', childId: DEMO.student, active: true },
-    { id: DEMO.admin, role: 'admin', name: 'Ersin İşçioğlu', email: 'ersin@cezeri.demo', phone: '5550000004', password: 'ersin2026', active: true },
+    { id: DEMO.admin, role: 'admin', name: 'Erwin Eastwood', email: 'erwin@cezeri.demo', phone: '5550000004', password: 'erwin2026', active: true },
   ];
   // every other student gets a parent so teachers can write to anyone
   const parents = st.filter((x) => x.id !== DEMO.student).map((x): User => ({ id: `pa-${x.id}`, role: 'parent', name: `${['Aylin', 'Hakan', 'Gül', 'Serkan', 'Nil', 'Barış', 'Ebru', 'Cem'][Number(x.number!.slice(-1)) % 8]} ${x.name.split(' ').pop()}`, email: `veli.${x.number}@cezeri.demo`, password: '1234', childId: x.id, active: true }));
@@ -109,7 +109,7 @@ export function seedSubmissions(users: User[], assignments: Assignment[], now: n
 
 export function seedMessages(now: number): Message[] {
   return [
-    { id: 'ms-1', from: DEMO.teacher, to: DEMO.parent, at: now - 3 * DAY, read: true, text: s('Merhaba Halil Bey, Nesrin bu hafta kesirlerde çok iyi ilerledi. Yüzdeler konusunda kısa bir tekrar faydalı olur. | Hello Mr Kavcı, Nesrin made very good progress with fractions this week. A short review of percentages would help.') },
+    { id: 'ms-1', from: DEMO.teacher, to: DEMO.parent, at: now - 3 * DAY, read: true, text: s('Merhaba Halil Bey, Kerem bu hafta kesirlerde çok iyi ilerledi. Yüzdeler konusunda kısa bir tekrar faydalı olur. | Hello Mr Kavcı, Kerem made very good progress with fractions this week. A short review of percentages would help.') },
     { id: 'ms-2', from: DEMO.parent, to: DEMO.teacher, at: now - 3 * DAY + 5_400_000, read: true, text: s('Teşekkür ederim hocam, akşam birlikte bakarız. | Thank you, we will look at it together this evening.') },
   ];
 }
@@ -120,7 +120,7 @@ export function seedNotices(now: number): Notice[] {
     { id: 'no-1', userId: DEMO.student, icon: 'clipboard-text-outline', title: s('Yeni ödev | New homework'), body: s('Yüzdeler Alıştırması seni bekliyor. | Percentages Practice is waiting for you.'), at: now - 5 * H, read: false, href: '/student/tasks' },
     { id: 'no-2', userId: DEMO.student, icon: 'fire', title: s('Seriyi sürdür | Keep your streak'), body: s('Bugün bir test çözersen serin devam eder. | Take one quiz today to keep your streak alive.'), at: now - 9 * H, read: false, href: '/student/courses' },
     { id: 'no-3', userId: DEMO.teacher, icon: 'account-check-outline', title: s('Ödev sonuçları geliyor | Homework results are coming in'), body: s('6-A sınıfından yeni teslimler var. | There are new submissions from 6-A.'), at: now - 3 * H, read: false, href: '/teacher/tasks' },
-    { id: 'no-4', userId: DEMO.parent, icon: 'chart-line', title: s('Haftalık özet hazır | Weekly summary is ready'), body: s('Nesrin’in bu haftaki gelişimini inceleyin. | See Nesrin’s progress this week.'), at: now - 7 * H, read: false, href: '/parent/progress' },
+    { id: 'no-4', userId: DEMO.parent, icon: 'chart-line', title: s('Haftalık özet hazır | Weekly summary is ready'), body: s('Kerem’in bu haftaki gelişimini inceleyin. | See Kerem’s progress this week.'), at: now - 7 * H, read: false, href: '/parent/progress' },
     { id: 'no-5', userId: DEMO.admin, icon: 'school-outline', title: s('Aylık rapor hazır | Monthly report is ready'), body: s('Sınıf ve ders başarı oranları güncellendi. | Class and subject success rates were updated.'), at: now - 6 * H, read: false, href: '/admin/reports' },
   ];
 }
