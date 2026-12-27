@@ -7,7 +7,7 @@ import { useT } from '@/i18n';
 import { api } from '@/services/mockApi';
 import { c, radius } from '@/theme/tokens';
 import { Blueprint, Logo } from '@/ui/brand';
-import { KeyboardRoom } from '@/ui/keyboard';
+import { KeyboardRoom, dragCloses } from '@/ui/keyboard';
 import { Btn, Field, Notice, Txt } from '@/ui/kit';
 
 export default function Forgot() {
@@ -28,7 +28,7 @@ export default function Forgot() {
   return (
     <Blueprint gears style={{ flex: 1 }}>
       <KeyboardRoom style={{ flex: 1 }}>
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 20, paddingTop: inset.top + 20 }}>
+      <ScrollView keyboardShouldPersistTaps="handled" {...dragCloses} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 20, paddingTop: inset.top + 20 }}>
         <View style={{ width: '100%', maxWidth: 460, alignSelf: 'center', gap: 24 }}>
           <Logo size={42} />
           <View style={{ backgroundColor: c.white, borderRadius: radius.l, padding: 24, gap: 16 }}>
@@ -38,7 +38,7 @@ export default function Forgot() {
             ) : (
               <>
                 <Txt>{t('forgot.text')}</Txt>
-                <Field label={t('login.email')} value={email} onChangeText={(v) => { setEmail(v); setState('form'); }} keyboardType="email-address" autoCapitalize="none" placeholder="veli@cezeri.demo" error={state === 'bad' ? t('err.email') : undefined} onSubmitEditing={send} />
+                <Field label={t('login.email')} value={email} onChangeText={(v) => { setEmail(v); setState('form'); }} keyboardType="email-address" autoCapitalize="none" placeholder="halil@cezeri.demo" error={state === 'bad' ? t('err.email') : undefined} onSubmitEditing={send} />
                 <Btn full title={t('forgot.do')} loading={state === 'busy'} onPress={send} />
               </>
             )}

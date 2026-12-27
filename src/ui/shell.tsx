@@ -42,6 +42,14 @@ const go = (href: string) => {
   stopVoice();
   router.navigate(href as never);
 };
+/** One step back, or home when the page was opened from a link. */
+export const goBack = (r: Role) => {
+  stopVoice();
+  if (router.canGoBack()) router.back();
+  else router.replace(homeOf(r) as never);
+};
+/** The classroom needs the whole phone screen: it has its own header and no tab bar. */
+const isRoom = (path: string) => /^\/tutor\/./.test(path);
 const isOn = (path: string, href: string, all: Item[]) => path === href || (path.startsWith(`${href}/`) && !all.some((x) => x.href !== href && x.href.length > href.length && path.startsWith(x.href)));
 
 export function LangSwitch({ dark }: { dark?: boolean }) {
@@ -110,11 +118,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   /** Phones have no sidebar, so the menu also lists the secondary pages. */
   const account = [...ACCOUNT, ...(wide ? [] : nav.more)];
   const root = all.some((x) => x.href === path);
-  const back = () => {
-    stopVoice();
-    if (router.canGoBack()) router.back();
-    else router.replace(homeOf(me.role) as never);
-  };
+  const room = !wide && isRoom(path);
 
   const side = (it: Item) => {
     const on = isOn(path, it.href, all);
@@ -127,7 +131,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <KeyboardRoom style={{ flex: 1, flexDirection: wide ? 'row' : 'column', backgroundColor: c.navy }}>
+    <KeyboardRoom ownClose={room} style={{ flexDirection: wide ? 'row' : 'column', backgroundColor: c.navy }}>
       {wide && (
         <View accessibilityLabel={t('nav.main')} style={{ width: 252, backgroundColor: c.deep, paddingTop: inset.top + 22, paddingBottom: 18 }}>
           <View style={{ paddingHorizontal: 22, paddingBottom: 24 }}>
@@ -142,8 +146,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </View>
       )}
       <View style={{ flex: 1, minWidth: 0 }}>
-        <View style={{ paddingTop: inset.top + (wide ? 10 : 4), paddingBottom: wide ? 10 : 6, paddingLeft: wide ? 24 : 12, paddingRight: wide ? 24 : 8, flexDirection: 'row', alignItems: 'center', gap: wide ? 10 : 4, backgroundColor: c.navy }}>
-          {!root && <IconBtn icon="arrow-left" label={t('back')} onPress={back} color={c.white} />}
+        {!room && <View style={{ paddingTop: inset.top + (wide ? 10 : 4), paddingBottom: wide ? 10 : 6, paddingLeft: wide ? 24 : 12, paddingRight: wide ? 24 : 8, flexDirection: 'row', alignItems: 'center', gap: wide ? 10 : 4, backgroundColor: c.navy }}>
+          {!root && <IconBtn icon="arrow-left" label={t('back')} onPress={() => goBack(me.role)} color={c.white} />}
           {!wide && <Tap onPress={() => go(homeOf(me.role))} label={t('shell.home')} style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: root ? 4 : 0 }}><Logo size={32} compact={!root && width < 350} /></Tap>}
           <View style={{ flex: 1 }} />
           <LangBtn />
@@ -157,9 +161,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
               </View>
             )}
           </Tap>
-        </View>
+        </View>}
         <View style={{ flex: 1, backgroundColor: c.cream }}>{children}</View>
-        {!wide && !typing && (
+        {!wide && !typing && !room && (
           <View accessibilityLabel={t('nav.main')} accessibilityRole="tablist" style={{ flexDirection: 'row', backgroundColor: c.white, borderTopWidth: 1, borderTopColor: c.line, paddingBottom: Math.max(inset.bottom, 6), paddingTop: 6 }}>
             {nav.main.map((it) => {
               const on = isOn(path, it.href, all);

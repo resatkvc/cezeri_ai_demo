@@ -11,12 +11,14 @@ import { wait } from '@/services/mockApi';
 import { allAttempts, useStore } from '@/store';
 import { useClock } from '@/teachers/clock';
 import { c, font, radius } from '@/theme/tokens';
-import { Appear, Chip, Icon, IconBtn, MathText, Tag, Txt } from '@/ui/kit';
+import { Appear, Chip, Icon, IconBtn, MathText, Tag, Txt, useWide } from '@/ui/kit';
+import { dragCloses } from '@/ui/keyboard';
 
 type Item = { id: number; me?: L; reply?: AssistantReply };
 
 export default function Assistant() {
   const { t, l } = useT();
+  const wide = useWide();
   const { q } = useLocalSearchParams<{ q?: string }>();
   const { child, first } = useChild();
   const [items, setItems] = useState<Item[]>([]);
@@ -56,7 +58,7 @@ export default function Assistant() {
   const chips = last ? last.suggestions : Object.values(parentChips);
   return (
     <View style={{ flex: 1 }}>
-      <ScrollView ref={box} onContentSizeChange={() => box.current?.scrollToEnd({ animated: true })} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 18, gap: 14, width: '100%', maxWidth: 760, alignSelf: 'center' }}>
+      <ScrollView ref={box} {...dragCloses} onContentSizeChange={() => box.current?.scrollToEnd({ animated: true })} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 18, gap: 14, width: '100%', maxWidth: 760, alignSelf: 'center' }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
           <Txt v="h1">{t('as.t')}</Txt>
           <View><Tag text={t('tutor.demo')} tone="gold" /></View>
@@ -82,7 +84,7 @@ export default function Assistant() {
           {chips.map((x) => <Chip key={x.en} text={l(x)} onPress={() => { if (!busy) void ask(x); }} />)}
         </ScrollView>
         <View style={{ flexDirection: 'row', gap: 9, paddingHorizontal: 14, alignItems: 'center' }}>
-          <TextInput accessibilityLabel={t('as.ph')} placeholder={t('as.ph')} placeholderTextColor="#6B7C87" value={draft} onChangeText={setDraft} onSubmitEditing={send} submitBehavior="submit" returnKeyType="send" style={{ flex: 1, minHeight: 48, borderRadius: radius.pill, backgroundColor: c.cream, borderWidth: 1, borderColor: '#C9D3DB', paddingHorizontal: 18, fontFamily: font.regular, fontSize: 16, color: c.ink }} />
+          <TextInput accessibilityLabel={t('as.ph')} placeholder={t('as.ph')} placeholderTextColor="#6B7C87" value={draft} onChangeText={setDraft} onSubmitEditing={send} submitBehavior={wide ? 'submit' : 'blurAndSubmit'} returnKeyType="send" style={{ flex: 1, minHeight: 48, borderRadius: radius.pill, backgroundColor: c.cream, borderWidth: 1, borderColor: '#C9D3DB', paddingHorizontal: 18, fontFamily: font.regular, fontSize: 16, color: c.ink }} />
           <IconBtn icon="send" size={48} label={t('send')} bg={c.navy} color={c.white} disabled={busy || !draft.trim()} onPress={send} />
         </View>
       </View>

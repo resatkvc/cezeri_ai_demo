@@ -8,7 +8,7 @@ import { useT } from '@/i18n';
 import { c, font, radius, shadow, type, WIDE } from '@/theme/tokens';
 import { formulaTokens } from '@/visuals/Visual';
 
-import { KeyboardRoom } from './keyboard';
+import { KeyboardRoom, dragCloses } from './keyboard';
 
 export const useWide = () => useWindowDimensions().width >= WIDE;
 
@@ -233,7 +233,7 @@ export function Page({ children, hero, narrow, bottom }: { children: React.React
   const place = useMemo(() => ({ scroll, content }), []);
   return (
     <View style={{ flex: 1, backgroundColor: c.cream }}>
-      <ScrollView ref={scroll} contentContainerStyle={{ paddingBottom: 36 }} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={scroll} contentContainerStyle={{ paddingBottom: 36 }} keyboardShouldPersistTaps="handled" {...dragCloses}>
         <View ref={content} collapsable={false}>
           {hero}
           <PageScroll.Provider value={place}>
@@ -289,7 +289,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
             <Txt v="h2" style={{ flex: 1 }}>{title}</Txt>
             <IconBtn icon="close" label={t('close')} onPress={onClose} />
           </View>
-          <ScrollView keyboardShouldPersistTaps="handled" style={{ flexGrow: 0 }} contentContainerStyle={{ gap: 16, paddingTop: 10, paddingBottom: 6 }}>
+          <ScrollView keyboardShouldPersistTaps="handled" {...dragCloses} style={{ flexGrow: 0 }} contentContainerStyle={{ gap: 16, paddingTop: 10, paddingBottom: 6 }}>
             {children}
           </ScrollView>
         </View>
