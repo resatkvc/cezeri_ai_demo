@@ -194,7 +194,7 @@ export const Head = ({ title, action, onAction, sub }: { title: string; action?:
 );
 
 /** Row used by every list in the product. */
-export function Row({ left, title, sub, right, onPress, last }: { left?: React.ReactNode; title: string; sub?: string; right?: React.ReactNode; onPress?: () => void; last?: boolean }) {
+export function Row({ left, title, sub, right, onPress, last, expanded }: { /** For rows that open in place. */ expanded?: boolean; left?: React.ReactNode; title: string; sub?: string; right?: React.ReactNode; onPress?: () => void; last?: boolean }) {
   const body = (
     <>
       {left}
@@ -207,7 +207,7 @@ export function Row({ left, title, sub, right, onPress, last }: { left?: React.R
     </>
   );
   const st = [styles.listRow, !last && { borderBottomWidth: 1, borderBottomColor: c.line }];
-  return onPress ? <Tap onPress={onPress} label={[title, sub].filter(Boolean).join(', ')} style={st}>{body}</Tap> : <View style={st}>{body}</View>;
+  return onPress ? <Tap onPress={onPress} accessibilityState={expanded === undefined ? undefined : { expanded }} label={[title, sub].filter(Boolean).join(', ')} style={st}>{body}</Tap> : <View style={st}>{body}</View>;
 }
 
 type Ref<T extends React.ElementType> = React.RefObject<React.ComponentRef<T> | null>;

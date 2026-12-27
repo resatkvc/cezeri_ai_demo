@@ -14,6 +14,8 @@ import type { GenQuestion } from '@/services/ai/generator';
 export type ChatMessage = { id: string; from: 'me' | 'teacher'; text?: string; blocks?: Block[]; say?: L; suggestions?: L[]; at: number; topicId?: string; pick?: number };
 export type Chat = { messages: ChatMessage[]; topicId?: string; simplerCount: number; lastQuestion?: GenQuestion };
 
+export type Recent = { topicId: string; kind: 'video' | 'tutor' | 'cards' | 'quiz' };
+
 type Data = {
   seededAt: number;
   users: User[];
@@ -28,6 +30,10 @@ type Data = {
   /** Where a student stopped in a lesson: "student:topic" to beat. */
   lessons: Record<string, number>;
   watched: Record<string, string[]>;
+  /** Topics whose flash cards a student has finished. */
+  carded: Record<string, string[]>;
+  /** The last activity of every student, for "continue where you stopped". */
+  recent: Record<string, Recent>;
   planDone: Record<string, string[]>;
   activeDays: string[];
   hiddenTopics: string[];
@@ -53,6 +59,8 @@ type Actions = {
   clearChat: (t: TeacherId) => void;
   saveLesson: (key: string, beat: number | null) => void;
   markWatched: (studentId: string, topicId: string) => void;
+  finishCards: (studentId: string, topicId: string) => void;
+  visit: (studentId: string, topicId: string, kind: Recent['kind']) => void;
   togglePlan: (day: string, id: string, on?: boolean) => void;
   toggleUser: (id: string) => void;
   addUser: (p: Pick<User, 'name' | 'role' | 'email' | 'classId' | 'subjectId'>) => User;
@@ -74,7 +82,7 @@ export function freshData(now = Date.now()): Data {
     seededAt: now, users, assignments,
     attempts: seedSubmissions(users, assignments, now),
     messages: seedMessages(now), notices: seedNotices(now), purchases: [], plans: [], chats: {}, lessons: {},
-    watched: { [DEMO.student]: ['m6-frac-basic'] }, planDone: {},
+    watched: { [DEMO.student]: ['m6-frac-basic'] }, carded: {}, recent: { [DEMO.student]: { topicId: 'm6-frac-add', kind: 'tutor' } }, planDone: {},
     activeDays: [1, 2, 3, 4].map((d) => dayKey(now - d * day)),
     hiddenTopics: [],
     aiUsage: Object.fromEntries([41, 58, 63, 52, 77, 34, 0].map((v, i) => [dayKey(now - (6 - i) * day), { tutor: v, parent: Math.round(v * 0.18), questions: Math.round(v * 0.22), plan: Math.round(v * 0.1), message: Math.round(v * 0.08) }])),
@@ -159,6 +167,8 @@ export const useStore = create<State>()(
         return { lessons: beat === null ? rest : { ...rest, [key]: beat } };
       }),
       markWatched: (studentId, topicId) => set((st) => (st.watched[studentId]?.includes(topicId) ? {} : { watched: { ...st.watched, [studentId]: [...(st.watched[studentId] ?? []), topicId] } })),
+      finishCards: (studentId, topicId) => set((st) => (st.carded[studentId]?.includes(topicId) ? {} : { carded: { ...st.carded, [studentId]: [...(st.carded[studentId] ?? []), topicId] } })),
+      visit: (studentId, topicId, kind) => set((st) => (st.recent[studentId]?.topicId === topicId && st.recent[studentId].kind === kind ? {} : { recent: { ...st.recent, [studentId]: { topicId, kind } } })),
       togglePlan: (day, id, on) => set((st) => {
         const cur = st.planDone[day] ?? [];
         const want = on ?? !cur.includes(id);

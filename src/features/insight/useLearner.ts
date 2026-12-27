@@ -12,7 +12,7 @@ export const useNow = () => useState(() => Date.now())[0];
 export function useLearner(studentId: string) {
   const opened = useNow();
   const attempts = useAttempts();
-  const { users, assignments, purchases, hiddenTopics, watched, planDone, activeDays, chats } = useStore();
+  const { users, assignments, purchases, hiddenTopics, watched, carded, recent, planDone, activeDays, chats } = useStore();
   return useMemo(() => {
     const user = users.find((u) => u.id === studentId);
     const cls = classes.find((k) => k.id === user?.classId);
@@ -40,8 +40,10 @@ export function useLearner(studentId: string) {
       level: levelOf(xpOf(attempts, studentId)),
       badges: badges({ attempts, studentId, tutorQuestions: asked, streakDays: days, openAssignments: tasks.filter((x) => x.state !== 'done').length }),
       watched: watched[studentId] ?? [],
+      carded: carded[studentId] ?? [],
+      recent: open.some((k) => k.id === recent[studentId]?.topicId) ? recent[studentId] : null,
       attempts,
     };
-  }, [attempts, users, assignments, purchases, hiddenTopics, watched, planDone, activeDays, chats, studentId, opened]);
+  }, [attempts, users, assignments, purchases, hiddenTopics, watched, carded, recent, planDone, activeDays, chats, studentId, opened]);
 }
 export type Learner = ReturnType<typeof useLearner>;
