@@ -6,7 +6,7 @@ import { getSubject, getTopic, subjects, topics, type L, type Lang, type Questio
 import { s } from '@/content/build';
 import { dayKey, grade } from '@/domain/analytics';
 import { packages, priceOf } from '@/domain/packages';
-import { classes, seedAssignments, seedAttempts, seedMessages, seedNotices, seedSubmissions, seedUsers } from '@/domain/seed';
+import { DEMO, classes, seedAssignments, seedAttempts, seedMessages, seedNotices, seedSubmissions, seedUsers } from '@/domain/seed';
 import type { AiFeature, Assignment, Attempt, LessonPlan, Message, Notice, PlanId, Purchase, User } from '@/domain/types';
 import type { Block } from '@/services/ai/types';
 import type { GenQuestion } from '@/services/ai/generator';
@@ -74,7 +74,7 @@ export function freshData(now = Date.now()): Data {
     seededAt: now, users, assignments,
     attempts: seedSubmissions(users, assignments, now),
     messages: seedMessages(now), notices: seedNotices(now), purchases: [], plans: [], chats: {}, lessons: {},
-    watched: { 'st-elif': ['m6-frac-basic'] }, planDone: {},
+    watched: { [DEMO.student]: ['m6-frac-basic'] }, planDone: {},
     activeDays: [1, 2, 3, 4].map((d) => dayKey(now - d * day)),
     hiddenTopics: [],
     aiUsage: Object.fromEntries([41, 58, 63, 52, 77, 34, 0].map((v, i) => [dayKey(now - (6 - i) * day), { tutor: v, parent: Math.round(v * 0.18), questions: Math.round(v * 0.22), plan: Math.round(v * 0.1), message: Math.round(v * 0.08) }])),
@@ -187,8 +187,8 @@ export const useStore = create<State>()(
     }),
     {
       name: 'cezeri-ai-demo',
-      version: 2,
-      // Older demo data had other passwords and prices; the story starts again and the settings stay.
+      version: 3,
+      // Older demo data had other people, passwords and prices; the story starts again and the settings stay.
       migrate: (old) => ({ ...(old as State), ...freshData(), userId: null }),
       storage: createJSONStorage(() => AsyncStorage),
       partialize: ({ hydrated: _h, ...st }) => Object.fromEntries(Object.entries(st).filter(([, v]) => typeof v !== 'function')) as unknown as State,

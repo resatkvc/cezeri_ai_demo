@@ -8,9 +8,9 @@ jest.mock('expo-speech', () => ({}));
 describe('lessons', () => {
   it('greets by name, asks one question and sums up in both languages for every topic', () => {
     for (const t of topics) {
-      const b = buildLesson(t, 'Elif', 11);
-      expect(b[0].say.tr).toContain('Elif');
-      expect(b[0].say.en).toContain('Elif');
+      const b = buildLesson(t, 'Nesrin', 11);
+      expect(b[0].say.tr).toContain('Nesrin');
+      expect(b[0].say.en).toContain('Nesrin');
       expect(b.filter((x) => x.ask).length).toBeGreaterThanOrEqual(1);
       for (const x of b) {
         expect(sentences(x.say.tr).length).toBeGreaterThan(0);
@@ -33,7 +33,7 @@ it('measures how far the voice has come', () => {
 
 describe('the fractions model lesson', () => {
   const topic = topics.find((t) => t.id === 'm6-frac-add')!;
-  const beats = buildLesson(topic, 'Elif', 11);
+  const beats = buildLesson(topic, 'Nesrin', 11);
 
   it('grows one pizza picture and asks two questions', () => {
     const cut = beats.find((b) => b.to !== undefined)!;
