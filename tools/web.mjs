@@ -3,6 +3,8 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { prepare } from './web/prepare.mjs';
+
 const ROOT = path.join(import.meta.dirname, '..');
 const LOG = path.join(ROOT, 'release', 'web-yayin.json'); // git-ignored
 const run = (args, quiet) => execFileSync('npx', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', quiet ? 'pipe' : 'inherit', 'inherit'], shell: process.platform === 'win32' });
@@ -15,8 +17,10 @@ if (!['open', 'close'].includes(mode)) {
 }
 const known = fs.existsSync(LOG) ? JSON.parse(fs.readFileSync(LOG, 'utf8')) : { ids: [] };
 let folder = 'dist';
-if (mode === 'open') run(['expo', 'export', '-p', 'web']);
-else {
+if (mode === 'open') {
+  run(['expo', 'export', '-p', 'web']);
+  prepare(path.join(ROOT, 'dist'));
+} else {
   // Every address of the demo has to show the notice, so the page is also the "not found" page.
   folder = 'release/web-closed';
   const page = fs.readFileSync(path.join(ROOT, 'tools/closed/index.html'));
