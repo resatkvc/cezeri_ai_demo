@@ -4,9 +4,9 @@ import { buildLesson, LESSON_SEEDS } from './lesson';
 import { judge, think, welcome } from './tutor';
 
 /** The name the recorded greetings use: the demo student. Other names are spoken by the device voice. */
-export const RECORDED_NAME = 'Kerem';
+const RECORDED_NAME = 'Kerem';
 
-/** Questions of docs/DEMO_GUIDE.md and of the sample photos, so a presentation keeps one voice throughout. */
+/** Questions that are asked in a presentation and on the sample photos, so the teacher keeps one voice throughout. */
 const ASKED: Record<TeacherId, string[]> = {
   mizan: ['3/4 + 1/6 kaç eder?', '2/3 x 3/5', '200’ün %15’i kaç?', '15% of 200', 'x + 7 = 15', '1/2 + 1/3'],
   damla: ['Yoğunluk nedir?'], divit: ['İsim nedir?'], echo: ['Simple present'],

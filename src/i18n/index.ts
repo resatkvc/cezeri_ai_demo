@@ -25,7 +25,7 @@ useStore.subscribe((s, p) => {
 
 const LOCALE: Record<Lang, string> = { tr: 'tr-TR', en: 'en-GB' };
 
-export function translator(lang: Lang) {
+function translator(lang: Lang) {
   const fixed = i18n.getFixedT(lang);
   const t = (key: Key, p?: Record<string, string | number>): string => fixed(key, p as never) as unknown as string;
   return {

@@ -1,0 +1,76 @@
+CEZERI AI – DEMO LİSANSI
+Telif hakkı © 2026 Reşat Kavcı. Tüm hakları saklıdır.
+
+(English text below. Türkçe metin esas alınır.)
+
+1. Kapsam
+   Bu lisans, bu depodaki kaynak kodunu, tasarımı, metinleri, ders içeriklerini,
+   görselleri, ses ve video dosyalarını ve derlenmiş uygulamaları ("Yazılım")
+   kapsar.
+
+2. İzin verilenler
+   Yazılımın herkese açık demosunu, hak sahibinin yayınladığı web adresi veya
+   uygulama dosyası üzerinden değerlendirme amacıyla açabilir ve
+   deneyebilirsiniz.
+
+3. İzin verilmeyenler
+   Hak sahibinin önceden verdiği yazılı izin olmadan Yazılımın tamamı veya bir
+   bölümü:
+   a) kullanılamaz, kopyalanamaz, değiştirilemez veya başka bir ürüne eklenemez;
+   b) dağıtılamaz, yayınlanamaz, satılamaz, kiralanamaz veya alt lisansla
+      verilemez;
+   c) ticari veya kurumsal amaçla, eğitim kurumlarındaki kullanım dâhil,
+      kullanılamaz;
+   d) yapay zekâ modellerinin eğitimi için kullanılamaz.
+
+4. Deponun herkese açık olması
+   Kaynak kodunun görüntülenebilir olması açık kaynak lisansı verildiği anlamına
+   gelmez. GitHub Hizmet Şartları'nın kullanıcılara tanıdığı haklar saklıdır.
+
+5. Üçüncü taraf bileşenler ve markalar
+   Üçüncü taraf bileşenler kendi lisanslarına tabidir (THIRD_PARTY_NOTICES.md).
+   Okul adları, ürün adları ve markalar sahiplerine aittir; bu lisans onlar
+   üzerinde bir hak vermez.
+
+6. Garanti ve sorumluluk
+   Yazılım bir tanıtım sürümüdür ve "olduğu gibi" sunulur. Yürürlükteki hukukun
+   izin verdiği ölçüde, hiçbir garanti verilmez ve kullanımından doğan
+   zararlardan sorumluluk kabul edilmez.
+
+7. İzin talepleri
+   https://github.com/resatkvc
+
+--------------------------------------------------------------------------------
+
+CEZERI AI – DEMO LICENCE
+Copyright © 2026 Reşat Kavcı. All rights reserved.
+
+1. Scope. This licence covers the source code, design, texts, lesson content,
+   images, audio, video and compiled applications in this repository (the
+   "Software").
+
+2. Permitted. You may open and try the public demo of the Software for
+   evaluation, through the web address or application file published by the
+   copyright holder.
+
+3. Not permitted. Without prior written permission of the copyright holder, no
+   part of the Software may be (a) used, copied, modified or included in another
+   product; (b) distributed, published, sold, rented or sublicensed; (c) used for
+   commercial or institutional purposes, including use in educational
+   institutions; or (d) used to train artificial intelligence models.
+
+4. Public repository. The fact that the source code can be viewed does not grant
+   an open source licence. Rights that the GitHub Terms of Service give to its
+   users remain unaffected.
+
+5. Third parties. Third party components are subject to their own licences
+   (THIRD_PARTY_NOTICES.md). School names, product names and trademarks belong to
+   their owners; this licence grants no rights to them.
+
+6. No warranty. The Software is a demo provided "as is". To the extent permitted
+   by law, no warranty is given and no liability is accepted for damages arising
+   from its use.
+
+7. Permission requests: https://github.com/resatkvc
+
+The Turkish text prevails.

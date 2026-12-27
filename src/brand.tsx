@@ -1,7 +1,6 @@
 import React from 'react';
 import { Circle, G, Path } from 'react-native-svg';
 
-import { gearPath } from '@/visuals/Visual';
 
 export const APP = { name: 'Cezeri AI', display: 'v.01', version: '0.1.0' };
 
@@ -41,4 +40,3 @@ function cGear() {
   return `M ${out.join(' L ')} L ${inner.join(' L ')} Z`;
 }
 
-export { gearPath };

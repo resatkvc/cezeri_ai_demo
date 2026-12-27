@@ -336,7 +336,7 @@ const StepLines = ({ list }: { list: L[] }) => {
 };
 
 /** How to get the app; also a page of its own at /indir, which the QR code opens. */
-export function GetApp({ alone }: { alone?: boolean }) {
+function GetApp({ alone }: { alone?: boolean }) {
   const { l } = useT();
   const { mid } = useSize();
   const enter = useEnter();

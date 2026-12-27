@@ -1,6 +1,6 @@
 import { getTopic, type L, type Question } from '@/content';
 import { s } from '@/content/build';
-import { gcd, lcm, simplify } from '@/domain/fraction';
+import { lcm, simplify } from '@/domain/fraction';
 import { rng } from '@/domain/seed';
 import type { VisualSpec } from '@/visuals/types';
 
@@ -159,4 +159,3 @@ export function generateSet(topicId: string, count: number, level: Level, seed: 
   }
   return out;
 }
-export { gcd };
